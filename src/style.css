@@ -93,7 +93,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .mnav { display: block; }
   .tools { margin-left: auto; }
 }
-@media (max-width: 420px) { .lang > summary span { display: none; } }
+@media (max-width: 420px) { .lang > summary .cur { display: none; } }
 
 /* Buttons and links */
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--r-btn); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; }

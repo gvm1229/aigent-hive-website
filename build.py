@@ -287,7 +287,7 @@ class Page:
     <a class="brandmark" href="{self.href(self.lang)}"><img src="/assets/hive-logo-64.png" alt="" width="28" height="28"><span>Aigent Hive</span></a>
     <nav class="nav" aria-label="{esc(t["navLabel"])}"><ul>{nav}</ul></nav>
     <div class="tools">
-      <details class="menu lang"><summary aria-label="{esc(t["langLabel"])}">{self.i("languages")}<span>{LANG_NAMES[self.lang]}</span></summary><ul>{langs}</ul></details>
+      <details class="menu lang"><summary>{self.i("languages")}<span class="sr-only">{esc(t["langLabel"])}: </span><span class="cur">{LANG_NAMES[self.lang]}</span></summary><ul>{langs}</ul></details>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="{esc(t["themeLabel"])}">{self.i("sun")}{self.i("moon")}</button>
       <details class="menu mnav"><summary aria-label="{esc(t["menu"])}">{self.i("menu")}</summary><ul>{nav}</ul></details>
       <a class="icon-btn" href="{esc(self.site["repo"])}" aria-label="GitHub">{self.i("github")}</a>
@@ -550,7 +550,7 @@ class Page:
         ) + f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}">'
         robots = '<meta name="robots" content="noindex">' if variant != "a" else ""
         jp_font = (
-            '<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/pretendard-jp@1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">'
+            '<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard-jp/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">'
             if self.lang == "ja" else ""
         )
         boot = (
