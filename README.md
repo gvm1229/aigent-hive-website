@@ -35,6 +35,7 @@ python -m http.server 8765 --directory dist
 3. `python build.py`가 통과하면 `main`에 push. Vercel이 바로 배포.
 
 - 사이트 버전 = 내용 파일이 있는 가장 높은 버전. 파일이 없으면 npm 번호가 올라가도 사이트는 그대로.
+- 기계 확인용 표시: 모든 페이지 `<meta name="aigent-hive-version" content="<버전>">`. 예: `curl -s https://aigent-hive-website.vercel.app/ | grep -o 'aigent-hive-version" content="[^"]*'`
 - 매일 예약 CI(`release-content`)가 npm 최신 정식판의 내용 파일이 없으면 실패로 알림. 빌드·배포는 막지 않음.
 - push·PR CI(`build`)는 `python build.py`만 실행(1분 이내).
 

@@ -573,6 +573,7 @@ class Page:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(t["htmlTitle"])}</title>
 <meta name="description" content="{esc(t["description"])}">
+<meta name="aigent-hive-version" content="{self.v}">
 {robots}
 <link rel="canonical" href="{canonical}">
 {alternates}
