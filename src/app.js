@@ -86,6 +86,11 @@
       const [n, imp, fix] = btn.dataset.counts.split(",");
       const set = (k, v) => { const el = document.querySelector(`[data-count="${k}"]`); if (el) el.textContent = v; };
       set("new", n); set("improved", imp); set("fix", fix);
+      document.querySelectorAll("[data-big]").forEach((el) => {
+        el.classList.toggle("is-zero", ({ new: n, improved: imp, fix })[el.dataset.big] === "0");
+      });
+      const status = document.querySelector("[data-up-status]");
+      if (status) status.textContent = picker.dataset.status.replace("{from}", btn.dataset.label).replace("{new}", n).replace("{improved}", imp).replace("{fix}", fix);
       const zero = document.querySelector("[data-zero]");
       if (zero) zero.hidden = n !== "0";
       document.querySelectorAll("#upgrade [data-version]").forEach((el) => { el.hidden = cmp(el.dataset.version, from) <= 0; });

@@ -17,8 +17,8 @@
 | P1 | GitHub `gvm1229/aigent-hive-website` 생성·push, Vercel 프로젝트를 새 저장소로 다시 연결(Root Directory 비움, 루트 밖 파일 포함 끔, 보존 4종 1일 유지 확인) | 새 저장소 `main` push로 운영 배포 | 완료 |
 | P2 | Hive 버전 이력 전수 조사 → [`docs/feature-inventory.md`](feature-inventory.md) | 현재 최신 안정판에 있는 기능마다 의도·도입 버전·버전별 개선·기본 Codex/Claude Code 대비 차이·근거 경로. 폐기 기능은 별도 "표시 금지" 목록 | 완료 |
 | P3 | 정보 구조와 문구 계획, Fable 5.2 검토 | 아래 "구성" 확정, 검토 지적 반영 기록 | 완료 |
-| P4 | 디자인 체계와 구현, Fable 5.2 검토 | 금지 규칙 0건, Lucide·제공자 아이콘 적용, 한·영·일 3개 언어 유지, 휴대폰 폭 가로 스크롤 0 | 대기 |
-| P5 | 버전 내용 데이터화와 가벼운 CI | 아래 "버전 갱신 구조" 동작, CI 1분 이내 | 대기 |
+| P4 | 디자인 체계와 구현, Fable 5.2 검토 | 금지 규칙 0건, Lucide·제공자 아이콘 적용, 한·영·일 3개 언어 유지, 휴대폰 폭 가로 스크롤 0 | 완료 |
+| P5 | 버전 내용 데이터화와 가벼운 CI | 아래 "버전 갱신 구조" 동작, CI 1분 이내 | 완료(CI 첫 실행은 push 뒤 확인) |
 | P6 | Hive 저장소 연동(그쪽 저장소 작업) | 아래 "Hive 저장소 쪽 변경" 반영, Hive에서 `website/` 삭제 | 대기 |
 | P7 | 브라우저 검증과 운영 배포 | 데스크톱·휴대폰 화면, 링크, 언어 전환, 운영 주소 확인 | 대기 |
 
@@ -54,3 +54,5 @@ Apple MacBook Pro 디스플레이 페이지처럼 "얼마나 좋아졌는지"를
 - 2026-11-28: P1 완료 — 새 저장소 커밋 `docs: record P1...`이 Production 배포(Ready), https://aigent-hive-website.vercel.app/ 응답 200·598,142바이트로 로컬 빌드와 일치.
 - 2026-11-28: P2 완료 — 하위 에이전트 3개(0.8~0.12, 0.13~0.16.1 출시 안내문, 0.16.1 현재 기능·폐기 목록)로 읽기 전용 조사 → `docs/feature-inventory.md`. 결정: 0.16.0 실험 기능 `hive msg`는 "진행 중 기능 표시 금지" 규칙에 따라 새 사이트에서 뺌.
 - 2026-11-28: P3 완료 — Fable 5.2 1차 검토(구성·시각 체계) 반영, 확정 구성과 반영·판단 기록은 `docs/site-structure.md`. 방향 A(편집형 사양서)를 운영 페이지로, B(작업대)를 `/variants/b/` 비교 페이지로 만들기로 함.
+- 2026-11-28: P4 — 방향 A로 구현, Fable 5.2 2차 검토(규칙 위반 2건·개선 10개) 반영, 기록은 `site-structure.md`. 페이지는 빌드 때 언어별(`/`, `/ko/`, `/ja/`) 정적 생성, B는 `/variants/b/`.
+- 2026-11-28: P5 — `content/releases/0.15.3·0.16.0·0.16.1.json`, `content/site.json`, `build.py` 내용 검사(언어 3개·장면 id·`previous` 연결), CI `build`(push·PR)와 `release-content`(매일, npm 최신 정식판 내용 파일 확인). 페이지마다 `<meta name="aigent-hive-version">`로 사이트 버전 표시(P6의 게시 뒤 확인용).

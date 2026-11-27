@@ -1,7 +1,7 @@
 /* Direction B: workbench. Same markup and content as A; dark first, monospace labels,
    app-window panes. Loaded after style.css, so only differences live here. */
 :root[data-variant="b"]:not([data-theme="light"]) {
-  --bg: #0b0d11; --surface: #151920; --raised: #12161c; --line: #2a313c; --line-strong: #5d6878;
+  --bg: #0c0d0f; --surface: #17191c; --raised: #131518; --line: #33373d; --line-strong: #6a6f78;
   --text: #e8ebf0; --muted: #a3acb9; --accent: #f5b544; --accent-text: #f5b544;
   --primary-bg: #f5b544; --primary-fg: #111317; --focus: #8ab4ff; --ok: #6fd08f; --bad: #ff8a80;
   --code-bg: #1b2028; --term-bg: #06080b; color-scheme: dark;
@@ -11,11 +11,11 @@
 :root[data-variant="b"] h1 { font-size: clamp(32px, 4.4vw, 50px); }
 :root[data-variant="b"] h2 { font-family: var(--mono); font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.01em; }
 :root[data-variant="b"] .block { padding: 88px 0; }
-:root[data-variant="b"] .latest { border: 1px solid var(--line-strong); border-radius: var(--r-box); padding: 0; overflow: hidden; background: var(--raised); }
+:root[data-variant="b"] .latest { border: 1px solid var(--line-strong); border-top: 0; border-radius: 0 0 var(--r-box) var(--r-box); padding: 0; background: var(--raised); }
 :root[data-variant="b"] .latest > * { padding-left: 20px; padding-right: 20px; }
 :root[data-variant="b"] .latest-k { font-family: var(--mono); padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); border-top: 3px solid var(--accent); margin: 0; }
 :root[data-variant="b"] .latest-v { font-family: var(--mono); font-size: clamp(44px, 5.5vw, 64px); margin-top: 20px; }
-:root[data-variant="b"] .latest-n { margin-left: 20px; margin-right: 20px; padding: 0; }
+:root[data-variant="b"] .latest-s { margin-left: 20px; margin-right: 20px; }
 :root[data-variant="b"] .latest .link { padding-bottom: 20px; }
 :root[data-variant="b"] .big dd, :root[data-variant="b"] .latest-n dd, :root[data-variant="b"] .rel header h3, :root[data-variant="b"] .steps .n { font-family: var(--mono); letter-spacing: -.02em; }
 :root[data-variant="b"] .bignums { border-top-width: 1px; border-top-color: var(--line-strong); }
@@ -26,5 +26,4 @@
 :root[data-variant="b"] .pane-head { background: var(--surface); border-radius: var(--r-box) var(--r-box) 0 0; }
 :root[data-variant="b"] .pane-head .tag, :root[data-variant="b"] .spk, :root[data-variant="b"] .type, :root[data-variant="b"] .st { font-family: var(--mono); }
 :root[data-variant="b"] .ln { font-size: 15px; }
-:root[data-variant="b"] .install { border-color: var(--accent); }
 :root[data-variant="b"] .steps li { border-top-color: var(--accent); }

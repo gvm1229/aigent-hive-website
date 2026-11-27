@@ -37,6 +37,7 @@ LANG_PATH = {"en": "", "ko": "ko/", "ja": "ja/"}
 SITE_URL = "https://aigent-hive-website.vercel.app/"
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 TYPES = ("new", "improved", "fix")
+STATUS_ICON = {"verified": "check-check", "works": "check", "unverified": "circle-dashed", "unsupported": "minus"}
 
 
 class ContentError(Exception):
@@ -229,14 +230,13 @@ class Page:
         hive = (
             f'<span class="plus">{esc(self.t["withHive"])}</span>' if plus_hive else ""
         )
-        mark = self.i("circle-x" if side == "before" else "circle-check")
         items = "".join(self.item(x) for x in data["items"])
         return (
             f'<article class="pane {side}">'
             f'<header class="pane-head"><span class="tag">{esc(tag)}</span>'
             f'<span class="who">{icon}{esc(data["who"])}{hive}</span></header>'
             f'<ol class="script">{items}</ol>'
-            f'<p class="outcome">{mark}<span class="lbl">{esc(self.t["result"])}</span><span>{esc(data["outcome"])}</span></p>'
+            f'<p class="outcome"><span class="lbl">{esc(self.t["result"])}</span><span>{esc(data["outcome"])}</span></p>'
             f"</article>"
         )
 
@@ -327,10 +327,8 @@ class Page:
         hosts = "".join(
             f'<li>{self.brand(h["id"])}<span>{esc(h["name"])}</span></li>' for h in self.site["apps"]["hosts"]
         )
-        nums = "".join(
-            f'<div><dt>{esc(t[label])}</dt><dd>{counts[k]}</dd></div>'
-            for k, label in (("new", "countNew"), ("improved", "countImproved"), ("fix", "countFix"))
-        )
+        summary_key = "latestNoNew" if counts["new"] == 0 else "latestCounts"
+        summary = self.tt(summary_key, new=str(counts["new"]), improved=str(counts["improved"]), fix=str(counts["fix"]))
         return f"""
 <section class="hero">
   <div class="wrap hero-in">
@@ -349,7 +347,7 @@ class Page:
       <p class="latest-v">{esc(latest["version"])}</p>
       <p class="latest-d"><time datetime="{latest["date"]}">{latest["date"]}</time></p>
       <p class="latest-h">{esc(latest["headline"][self.lang])}</p>
-      <dl class="latest-n">{nums}</dl>
+      <p class="latest-s">{esc(summary)}</p>
       <a class="link" href="#upgrade">{esc(t["latestMore"])}{self.i("arrow-right")}</a>
     </aside>
   </div>
@@ -371,14 +369,17 @@ class Page:
                         c[ch["type"]] += 1
             return c
 
+        default = len(options) - 1
         picker = "".join(
-            f'<button type="button" data-from="{v}" aria-pressed="{"true" if n == 0 else "false"}" '
+            f'<button type="button" data-from="{v}" data-label="{esc(label)}" aria-pressed="{"true" if n == default else "false"}" '
             f'data-counts="{",".join(str(x) for x in counts_from(v).values())}">{esc(label)}</button>'
             for n, (v, label) in enumerate(options)
         )
-        first = counts_from(options[0][0])
+        first = counts_from(options[default][0])
+        status = self.tt("upStatus", **{"from": options[default][1], "v": self.v, "new": str(first["new"]),
+                                        "improved": str(first["improved"]), "fix": str(first["fix"])})
         big = "".join(
-            f'<div class="big"><dd data-count="{k}">{first[k]}</dd><dt>{esc(t[label])}</dt></div>'
+            f'<div class="big{" is-zero" if first[k] == 0 else ""}" data-big="{k}"><dd data-count="{k}">{first[k]}</dd><dt>{esc(t[label])}</dt></div>'
             for k, label in (("new", "countNew"), ("improved", "countImproved"), ("fix", "countFix"))
         )
         zero = f'<p class="zero" data-zero{"" if first["new"] == 0 else " hidden"}>{esc(t["zeroNewNote"])}</p>'
@@ -427,12 +428,12 @@ class Page:
 <section class="block" id="upgrade" aria-labelledby="up-h">
   <div class="wrap">
     <h2 id="up-h">{esc(self.tt("upTitle", v=self.v))}</h2>
-    <p class="lead">{esc(t["upLead"])}</p>
     <div class="picker-row">
-      <div class="picker" role="group" aria-label="{esc(t["pickLabel"])}" data-picker><span class="picker-k">{esc(t["pickLabel"])}</span>{picker}</div>
+      <div class="picker" role="group" aria-label="{esc(t["pickLabel"])}" data-picker data-status="{esc(t["upStatus"]).replace("{v}", self.v)}"><span class="picker-k">{esc(t["pickLabel"])}</span>{picker}</div>
       <p class="fine">{esc(t["checkVersion"])} <code>hive --version</code></p>
     </div>
-    <dl class="bignums" aria-live="polite">{big}</dl>
+    <dl class="bignums">{big}</dl>
+    <p class="sr-only" role="status" data-up-status>{esc(status)}</p>
     {zero}
     <h3 class="sub">{esc(t["changesHead"])}</h3>
     <div class="rels">{"".join(groups)}</div>
@@ -474,11 +475,11 @@ class Page:
                 note_html = f'<span class="cell-note">{fmt(note[0])}</span>' if note else ""
                 host_name = next(h["name"] for h in hosts if h["id"] == {"c": "codex", "cl": "claude", "a": "antigravity"}[key])
                 cells.append(
-                    f'<td data-host="{esc(host_name)}"><span class="st {status}" title="{esc(t["statusHelp"][status])}">{esc(t["status"][status])}</span>{note_html}</td>'
+                    f'<td data-host="{esc(host_name)}"><span class="st {status}" title="{esc(t["statusHelp"][status])}">{self.i(STATUS_ICON[status])}{esc(t["status"][status])}</span>{note_html}</td>'
                 )
             rows.append(f'<tr><th scope="row">{esc(row["f"])}</th>{"".join(cells)}</tr>')
         legend = "".join(
-            f'<li><span class="st {k}">{esc(t["status"][k])}</span>{esc(t["statusHelp"][k])}</li>'
+            f'<li><span class="st {k}">{self.i(STATUS_ICON[k])}{esc(t["status"][k])}</span>{esc(t["statusHelp"][k])}</li>'
             for k in ("verified", "works", "unverified", "unsupported")
         )
         return f"""
@@ -490,7 +491,7 @@ class Page:
       <thead><tr><th scope="col">{esc(t["appsFeature"])}</th>{head}</tr></thead>
       <tbody>{"".join(rows)}</tbody></table></div>
     <ul class="legend">{legend}</ul>
-    <div class="callout"><span class="bar" aria-hidden="true"></span>{self.i("triangle-alert")}<p>{esc(self.site["apps"]["note"][self.lang])}</p></div>
+    <div class="callout"><span class="bar" aria-hidden="true"></span>{self.i("triangle-alert")}<div><b>{esc(t["appsNoteTitle"])}</b><p>{esc(self.site["apps"]["note"][self.lang])}</p></div></div>
   </div>
 </section>"""
 
