@@ -14,7 +14,7 @@
 | 단계 | 내용 | 완료 기준 | 상태 |
 | --- | --- | --- | --- |
 | P0 | 새 저장소 생성, `website/` 9개 커밋 이력 이전, 로고 복사, 단독 빌드, Hive 프로젝트 설정 | `python build.py` 결과가 현재 운영 사이트와 같은 크기(598,142바이트) | 완료 |
-| P1 | GitHub `gvm1229/aigent-hive-website` 생성·push, Vercel 프로젝트를 새 저장소로 다시 연결(Root Directory 비움, 루트 밖 파일 포함 끔, 보존 4종 1일 유지 확인) | 새 저장소 `main` push로 운영 배포 | 대기 |
+| P1 | GitHub `gvm1229/aigent-hive-website` 생성·push, Vercel 프로젝트를 새 저장소로 다시 연결(Root Directory 비움, 루트 밖 파일 포함 끔, 보존 4종 1일 유지 확인) | 새 저장소 `main` push로 운영 배포 | 진행 중 |
 | P2 | Hive 버전 이력 전수 조사 → [`docs/feature-inventory.md`](feature-inventory.md) | 현재 최신 안정판에 있는 기능마다 의도·도입 버전·버전별 개선·기본 Codex/Claude Code 대비 차이·근거 경로. 폐기 기능은 별도 "표시 금지" 목록 | 대기 |
 | P3 | 정보 구조와 문구 계획, Fable 5.2 검토 | 아래 "구성" 확정, 검토 지적 반영 기록 | 대기 |
 | P4 | 디자인 체계와 구현, Fable 5.2 검토 | 금지 규칙 0건, Lucide·제공자 아이콘 적용, 한·영·일 3개 언어 유지, 휴대폰 폭 가로 스크롤 0 | 대기 |
@@ -50,3 +50,4 @@ Apple MacBook Pro 디스플레이 페이지처럼 "얼마나 좋아졌는지"를
 ## 기록
 
 - 2026-11-28: P0 완료. 이력은 `git subtree split`이 너무 느려 9개 커밋을 원래 작성자·날짜·메시지로 재생해 이전(각 커밋 본문에 원래 커밋 해시 기록).
+- 2026-11-28: P1 — GitHub `gvm1229/aigent-hive-website`(public) 생성·`main` push. Vercel Git 연결을 `gvm1229/aigent-hive` → 새 저장소로 교체, Root Directory 비움, "Include files outside the root directory" 끔, 보존 4종 1일 확인.
