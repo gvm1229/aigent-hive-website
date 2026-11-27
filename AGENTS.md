@@ -14,6 +14,11 @@ User-editable rules and conventions belong here, outside the Hive markers.
 - This repository has its own light CI only. The Hive repository's branch rules, CI and release gates do not apply here; pushing to `main` is allowed.
 - Design, layout, styling and site code live only here, never in `aigent-hive`.
 - The Hive repository touches this site only when a Hive version ships or site content must follow a Hive change.
+- Hard deployment-independence rule (approved by the user on 2026-11-28):
+  - No branch protection or rulesets on `main` of `gvm1229/aigent-hive-website`; direct pushes stay allowed.
+  - Vercel must never wait for GitHub checks before deploying (keep Vercel "Deployment Checks" off).
+  - CI in this repo only reports (build check, daily npm-content check); it must never block a push, merge or deploy.
+  - Design and other changes unrelated to a Hive stable release ship from this repo alone at any time. The Hive repo steps in only to command the content update for a new stable release.
 
 ## Every Hive version release
 
