@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the self-contained marketing page.
 
-Reads website/src/index.html, embeds the canonical logo PNG as a data URI in place of
-{{HIVE_LOGO}}, and writes website/dist/index.html. The only remaining network reference is the
+Reads src/index.html, embeds the canonical logo PNG as a data URI in place of
+{{HIVE_LOGO}}, and writes dist/index.html. The only remaining network reference is the
 Pretendard web-font stylesheet; offline, the page falls back to system fonts.
 """
 
@@ -13,10 +13,10 @@ import hashlib
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "website" / "src" / "index.html"
-LOGO = ROOT / "docs" / "assets" / "branding" / "hive-logo-mark.png"
-OUTPUT = ROOT / "website" / "dist" / "index.html"
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "src" / "index.html"
+LOGO = ROOT / "assets" / "hive-logo-mark.png"
+OUTPUT = ROOT / "dist" / "index.html"
 PLACEHOLDER = "{{HIVE_LOGO}}"
 
 

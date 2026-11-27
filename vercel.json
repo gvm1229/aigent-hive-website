@@ -9,6 +9,5 @@
       "**": false,
       "main": true
     }
-  },
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ../docs/assets/branding/hive-logo-mark.png"
+  }
 }
