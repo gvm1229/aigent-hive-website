@@ -1,0 +1,297 @@
+{
+ "version": "0.16.1",
+ "date": "2026-11-26",
+ "previous": "0.16.0",
+ "kind": "reliability",
+ "notes": {
+  "ko": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.16.1.subscriber.ko.md",
+  "en": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.16.1.md",
+  "ja": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.16.1.md"
+ },
+ "summary": {
+  "ko": "지운 프로젝트 폴더·잡파일이 지식 작업을 막지 않음, 남은 잠금은 5분 뒤 자동 정리, 0.16.0에서 올려도 자료 보존",
+  "en": "Deleted project folders and stray files no longer block knowledge work; leftover locks clear after five minutes; your data is kept when updating from 0.16.0",
+  "ja": "削除したプロジェクトフォルダーや不要なファイルで知識の作業が止まらない、残ったロックは 5 分後に自動解除、0.16.0 からの更新でもデータを維持"
+ },
+ "headline": {
+  "ko": "지식 작업이 더 이상 막히지 않음",
+  "en": "Knowledge work no longer gets stuck",
+  "ja": "知識の作業がもう止まらない"
+ },
+ "changes": [
+  {
+   "type": "fix",
+   "ko": "지우거나 옮긴 프로젝트 폴더는 건너뛰고 다른 프로젝트의 기억은 그대로",
+   "en": "A deleted or moved project folder is skipped; every other project keeps its memory",
+   "ja": "削除・移動したプロジェクトフォルダーはスキップし、ほかのプロジェクトの記憶はそのまま"
+  },
+  {
+   "type": "fix",
+   "ko": "건너뛴 폴더가 돌아오면 자동 재연결",
+   "en": "A skipped folder reconnects automatically when it comes back",
+   "ja": "スキップしたフォルダーが戻ると自動で再接続"
+  },
+  {
+   "type": "fix",
+   "ko": "원본이 바뀐 검색 결과 하나만 빼고 나머지는 그대로 전달",
+   "en": "Only a search result whose source changed is dropped; the rest still return",
+   "ja": "元が変わった検索結果だけを除き、残りはそのまま返す"
+  },
+  {
+   "type": "fix",
+   "ko": "쓰기 전에 멈춘 지식 기록이 다음 명령을 막지 않음",
+   "en": "A knowledge write that stopped before writing no longer blocks the next command",
+   "ja": "書き込み前に止まった知識の記録が次のコマンドを妨げない"
+  },
+  {
+   "type": "fix",
+   "ko": "`Thumbs.db`·`desktop.ini` 같은 잡파일과 링크는 무시",
+   "en": "Stray files such as `Thumbs.db` and `desktop.ini`, and links, are ignored",
+   "ja": "`Thumbs.db`・`desktop.ini` のような不要なファイルとリンクは無視"
+  },
+  {
+   "type": "fix",
+   "ko": "충돌로 남은 세션 잠금은 5분 뒤 자동 정리",
+   "en": "A session lock left by a crash clears after five minutes",
+   "ja": "クラッシュで残ったセッションのロックは 5 分後に自動解除"
+  }
+ ],
+ "scenes": {
+  "ko": [
+   {
+    "id": "folders",
+    "tab": "지운 폴더",
+    "title": "지운 프로젝트 폴더가 기억을 멈추지 않게",
+    "lead": "등록한 프로젝트 폴더를 지우거나 옮겨도 그 폴더만 건너뛰고 다른 프로젝트의 기억 기록·찾기는 그대로. 폴더가 다시 생기면 자동 재연결.",
+    "host": "지식",
+    "memory": [
+     "패키지 관리자는 pnpm",
+     "커밋 메시지는 한국어"
+    ],
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "aside",
+       "s": "예전 프로젝트 폴더 old-landing을 지운 뒤"
+      },
+      {
+       "t": "user",
+       "s": "결제 화면 작업 이어서 해 줘."
+      },
+      {
+       "t": "warn",
+       "title": "Hive 지식 조회 실패",
+       "lines": [
+        "등록된 프로젝트 폴더를 읽지 못함: old-landing"
+       ]
+      },
+      {
+       "t": "agent",
+       "s": "저장된 선호를 불러오지 못했습니다. 기본 방식으로 진행할까요?"
+      },
+      {
+       "t": "user",
+       "s": "그 폴더는 지운 지 오래인데…"
+      }
+     ],
+     "outcome": "폴더 하나 때문에 모든 기억 조회 중단"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "aside",
+       "s": "예전 프로젝트 폴더 old-landing을 지운 뒤"
+      },
+      {
+       "t": "user",
+       "s": "결제 화면 작업 이어서 해 줘."
+      },
+      {
+       "t": "hive",
+       "title": "Hive 지식 자동 조회 · 일치 2건",
+       "list": [
+        "[preference] 패키지 관리자는 pnpm",
+        "[preference] 커밋 메시지는 한국어"
+       ]
+      },
+      {
+       "t": "aside",
+       "s": "old-landing은 건너뜀, 등록 목록에는 유지"
+      },
+      {
+       "t": "agent",
+       "s": "저장된 선호에 맞춰 이어서 작업하겠습니다."
+      }
+     ],
+     "outcome": "지운 폴더만 건너뛰고 기억은 그대로"
+    },
+    "notes": [
+     "지식 폴더의 `Thumbs.db`·`desktop.ini` 같은 잡파일과 링크는 무시. 비정상 종료로 남은 세션 잠금은 5분 뒤 자동 정리",
+     "바뀌거나 사라진 원본은 그 결과만 제외, 나머지 결과는 그대로 전달",
+     "업데이트: `npm install -g aigent-hive@0.16.1` 뒤 `hive update`"
+    ]
+   }
+  ],
+  "en": [
+   {
+    "id": "folders",
+    "tab": "Deleted folders",
+    "title": "A deleted project folder no longer breaks memory",
+    "lead": "If you delete or move a registered project folder, Hive skips just that folder and keeps recording and finding knowledge for every other project. It reconnects automatically when the folder is back.",
+    "host": "Knowledge",
+    "memory": [
+     "Package manager: pnpm",
+     "Commit messages: Conventional Commits with a scope"
+    ],
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "aside",
+       "s": "After deleting the old project folder old-landing"
+      },
+      {
+       "t": "user",
+       "s": "Continue the checkout page work."
+      },
+      {
+       "t": "warn",
+       "title": "Hive knowledge lookup failed",
+       "lines": [
+        "Could not read registered project folder: old-landing"
+       ]
+      },
+      {
+       "t": "agent",
+       "s": "I couldn't load your saved preferences. Should I continue with the defaults?"
+      },
+      {
+       "t": "user",
+       "s": "I deleted that folder ages ago…"
+      }
+     ],
+     "outcome": "One folder stops every knowledge lookup"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "aside",
+       "s": "After deleting the old project folder old-landing"
+      },
+      {
+       "t": "user",
+       "s": "Continue the checkout page work."
+      },
+      {
+       "t": "hive",
+       "title": "Hive automatic knowledge lookup · 2 matches",
+       "list": [
+        "[preference] Package manager: pnpm",
+        "[preference] Commit messages: Conventional Commits with a scope"
+       ]
+      },
+      {
+       "t": "aside",
+       "s": "old-landing skipped, still registered"
+      },
+      {
+       "t": "agent",
+       "s": "I'll continue, following your saved preferences."
+      }
+     ],
+     "outcome": "Only the deleted folder is skipped; your memory still works"
+    },
+    "notes": [
+     "Stray files such as `Thumbs.db` or `desktop.ini`, and links, inside knowledge folders are ignored. A session lock left by a crash is cleared after five minutes",
+     "A changed or missing source drops only its own result; the other results still return",
+     "To update: `npm install -g aigent-hive@0.16.1`, then `hive update`"
+    ]
+   }
+  ],
+  "ja": [
+   {
+    "id": "folders",
+    "tab": "削除したフォルダー",
+    "title": "削除したプロジェクトフォルダーで記憶が止まらない",
+    "lead": "登録したプロジェクトフォルダーを削除・移動しても、そのフォルダーだけをスキップし、他のプロジェクトの知識の記録・検索はそのまま。フォルダーが戻れば自動で再接続。",
+    "host": "知識",
+    "memory": [
+     "パッケージマネージャーは pnpm",
+     "コミットメッセージは日本語"
+    ],
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "aside",
+       "s": "以前のプロジェクトフォルダー old-landing を削除した後"
+      },
+      {
+       "t": "user",
+       "s": "決済画面の作業を続けて。"
+      },
+      {
+       "t": "warn",
+       "title": "Hive の知識検索に失敗",
+       "lines": [
+        "登録されたプロジェクトフォルダーを読み取れません: old-landing"
+       ]
+      },
+      {
+       "t": "agent",
+       "s": "保存済みの好みを読み込めませんでした。デフォルトの方法で進めますか？"
+      },
+      {
+       "t": "user",
+       "s": "そのフォルダー、だいぶ前に消したんだけど…"
+      }
+     ],
+     "outcome": "フォルダー 1 つのせいで知識の検索がすべて停止"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "aside",
+       "s": "以前のプロジェクトフォルダー old-landing を削除した後"
+      },
+      {
+       "t": "user",
+       "s": "決済画面の作業を続けて。"
+      },
+      {
+       "t": "hive",
+       "title": "Hive 知識の自動検索 · 一致 2 件",
+       "list": [
+        "[preference] パッケージマネージャーは pnpm",
+        "[preference] コミットメッセージは日本語"
+       ]
+      },
+      {
+       "t": "aside",
+       "s": "old-landing はスキップ、登録は維持"
+      },
+      {
+       "t": "agent",
+       "s": "保存済みの好みに合わせて作業を続けます。"
+      }
+     ],
+     "outcome": "削除したフォルダーだけをスキップし、記憶はそのまま"
+    },
+    "notes": [
+     "知識フォルダー内の `Thumbs.db`・`desktop.ini` などの不要なファイルやリンクは無視します。異常終了で残ったセッションのロックは 5 分後に自動解除されます",
+     "変更・削除された元データはその結果だけを除外し、他の結果はそのまま返します",
+     "アップデート: `npm install -g aigent-hive@0.16.1` の後に `hive update`"
+    ]
+   }
+  ]
+ },
+ "affects": [
+  "whats-new",
+  "history",
+  "install"
+ ]
+}

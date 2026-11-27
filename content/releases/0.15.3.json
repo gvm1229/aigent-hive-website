@@ -1,0 +1,80 @@
+{
+ "version": "0.15.3",
+ "date": "2026-11-20",
+ "previous": "0.15.2",
+ "kind": "feature",
+ "notes": {
+  "ko": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.15.3.subscriber.ko.md",
+  "en": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.15.3.md",
+  "ja": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.15.3.md"
+ },
+ "summary": {
+  "ko": "AI 에이전트에게 프로젝트 설정 요청, 사실 여러 개 한 번에 저장, 짧은 한국어 검색어 개선",
+  "en": "Ask your AI agent to set up a project, save several facts at once, better matching for short Korean search terms",
+  "ja": "AI エージェントにプロジェクト設定を依頼、複数の事実をまとめて保存、短い韓国語の検索語での検索精度を改善"
+ },
+ "headline": {
+  "ko": "대화로 설정하고, 한 번에 기억하기",
+  "en": "Set up by chat, remember in one go",
+  "ja": "会話で設定し、まとめて記憶"
+ },
+ "changes": [
+  {
+   "type": "new",
+   "ko": "한 번에 최대 8개 사실 저장. 하나라도 거부되면(예: 비밀 정보) 아무것도 저장하지 않음",
+   "en": "Save up to eight facts in one step; if any is rejected (for example a secret), nothing is saved",
+   "ja": "一度に最大 8 件の事実を保存。1 件でも拒否されると (例: 秘密情報) 何も保存しない"
+  },
+  {
+   "type": "new",
+   "ko": "사실마다 주제(예: `design/visual-style`)를 붙여 관련 사실을 최대 16개까지 함께 찾기",
+   "en": "Give each fact a subject (for example `design/visual-style`) so up to 16 related facts come back together",
+   "ja": "事実ごとにテーマ (例: `design/visual-style`) を付け、関連する事実を最大 16 件まとめて検索"
+  },
+  {
+   "type": "new",
+   "ko": "AI 에이전트에게 대화로 프로젝트 설정 요청: 빈 폴더는 질문 하나씩, 기존 프로젝트는 제안 하나",
+   "en": "Ask your AI agent to set up a project in chat: one question at a time in an empty folder, one proposal for an existing project",
+   "ja": "AI エージェントに会話でプロジェクト設定を依頼: 空のフォルダーは 1 問ずつ、既存のプロジェクトは提案を 1 つ"
+  },
+  {
+   "type": "new",
+   "ko": "앱마다 5시간 한도와 주간 한도를 따로 보호",
+   "en": "Guard the 5-hour and weekly limits separately for each app",
+   "ja": "アプリごとに 5 時間の上限と週間の上限を別々に保護"
+  },
+  {
+   "type": "new",
+   "ko": "잘못 친 명령에 비슷한 명령 제안(`hive instal` → `install`)",
+   "en": "Suggestions for mistyped commands (`hive instal` → `install`)",
+   "ja": "打ち間違えたコマンドに近いコマンドを提案 (`hive instal` → `install`)"
+  },
+  {
+   "type": "improved",
+   "ko": "짧은 한국어 검색어가 조사가 붙은 낱말도 찾음(시험 40문항 중 22 → 32)",
+   "en": "Short Korean search terms now match words with particles attached (22 → 32 of 40 test questions)",
+   "ja": "短い韓国語の検索語で助詞の付いた語も見つかる (テスト 40 問中 22 → 32)"
+  },
+  {
+   "type": "improved",
+   "ko": "터미널 설정 화면에 번호 질문·현재 값 표시·표 미리보기",
+   "en": "Numbered questions, current-value markers and table previews in terminal setup",
+   "ja": "ターミナルの設定画面に番号付きの質問・現在の値の表示・表のプレビュー"
+  },
+  {
+   "type": "fix",
+   "ko": "`npm install -g` 뒤 `hive update`, 새로 설정한 프로젝트 검사, 마지막 확인에서 '아니요'가 오류로 끝나던 문제 수정",
+   "en": "Fixed `hive update` after `npm install -g`, validation of a freshly set-up project, and \"No\" at the final confirmation ending as a failure",
+   "ja": "`npm install -g` 後の `hive update`、設定直後のプロジェクトの検査、最後の確認で「いいえ」がエラーになる問題を修正"
+  }
+ ],
+ "scenes": {
+  "ko": [],
+  "en": [],
+  "ja": []
+ },
+ "affects": [
+  "whats-new",
+  "history"
+ ]
+}

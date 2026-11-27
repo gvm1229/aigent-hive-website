@@ -1,0 +1,1190 @@
+{
+ "version": "0.16.0",
+ "date": "2026-11-25",
+ "previous": "0.15.3",
+ "kind": "feature",
+ "notes": {
+  "ko": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.16.0.subscriber.ko.md",
+  "en": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.16.0.md",
+  "ja": "https://github.com/gvm1229/aigent-hive/blob/main/docs/releases/0.16.0.md"
+ },
+ "summary": {
+  "ko": "바꾸기 전 자동 백업, 요청마다 지식 자동 조회(Claude Code), 앱 화면과 같은 사용량 숫자, 짧아진 Skill 목록",
+  "en": "Automatic backup before changes, knowledge lookup on every request (Claude Code), usage numbers that match each app, a shorter Skill list",
+  "ja": "変更前の自動バックアップ、依頼ごとの知識の自動検索 (Claude Code)、アプリと同じ使用量の数字、短くなった Skill 一覧"
+ },
+ "headline": {
+  "ko": "백업, 자동 기억 조회, 같은 숫자의 사용량",
+  "en": "Backups, automatic recall, usage in the same numbers",
+  "ja": "バックアップ、記憶の自動検索、同じ数字の使用量"
+ },
+ "changes": [
+  {
+   "type": "new",
+   "ko": "설치·갱신·제거 전에 설정과 바뀔 파일을 `~/hive-backups`에 자동 백업",
+   "en": "Automatic backup of settings and files about to change to `~/hive-backups` before install, update and uninstall",
+   "ja": "インストール・更新・削除の前に、設定と変更されるファイルを `~/hive-backups` に自動バックアップ"
+  },
+  {
+   "type": "new",
+   "ko": "Claude Code에서 요청마다 저장된 지식을 자동으로 함께 전달",
+   "en": "Saved knowledge is passed along with every request in Claude Code",
+   "ja": "Claude Code では依頼のたびに保存済みの知識を自動で一緒に渡す"
+  },
+  {
+   "type": "new",
+   "ko": "Claude Code 상태 표시줄을 연결해 사용량 읽기(승인 뒤, 되돌리기 가능)",
+   "en": "Usage read through the Claude Code status line (after approval, reversible)",
+   "ja": "Claude Code のステータスラインをつないで使用量を読み取り (承認後、元に戻せる)"
+  },
+  {
+   "type": "improved",
+   "ko": "사용량을 각 앱과 같은 숫자로: Claude는 사용한 %, Codex·Antigravity는 남은 %",
+   "en": "Usage in each app's own numbers: percent used for Claude, percent remaining for Codex and Antigravity",
+   "ja": "使用量を各アプリと同じ数字で: Claude は使用済み %、Codex・Antigravity は残り %"
+  },
+  {
+   "type": "fix",
+   "ko": "사용량을 읽지 못하면 원인과 해결 방법을 알리고 작업 계속",
+   "en": "When usage can't be read, Hive explains the cause and fix and work continues",
+   "ja": "使用量を読み取れないときは原因と解決方法を知らせて作業を継続"
+  },
+  {
+   "type": "fix",
+   "ko": "0.15.x에서 올려도 기존 설치와 프로젝트 목록 유지",
+   "en": "Updating from 0.15.x keeps existing installs and the project list",
+   "ja": "0.15.x から更新しても既存のインストールとプロジェクト一覧を維持"
+  },
+  {
+   "type": "improved",
+   "ko": "비슷한 Skill 8개를 3개로 통합",
+   "en": "Eight similar Skills merged into three",
+   "ja": "似た Skill 8 個を 3 個に統合"
+  },
+  {
+   "type": "improved",
+   "ko": "여러 앱을 쓰면 새 프로젝트 Skill을 모든 앱에 같은 내용으로 작성",
+   "en": "With several apps, new project Skills are written for all of them",
+   "ja": "複数のアプリを使うと、新しいプロジェクト Skill をすべてのアプリに同じ内容で作成"
+  },
+  {
+   "type": "new",
+   "ko": "커밋과 PR에 AI 공동 작성자 줄을 넣지 않는 기본 규칙",
+   "en": "No AI co-author lines in commits and PRs by default",
+   "ja": "コミットと PR に AI 共同作成者の行を入れない既定のルール"
+  }
+ ],
+ "scenes": {
+  "ko": [
+   {
+    "id": "memory",
+    "tab": "내 선호 기억",
+    "title": "말하지 않아도 지켜지는 내 선호",
+    "lead": "요청을 보낼 때마다 Hive가 저장된 선호·규칙을 찾아 함께 전달. 에이전트가 조회를 건너뛰어도 같은 결과.",
+    "host": "Claude Code",
+    "memory": [
+     "패키지 관리자는 pnpm",
+     "커밋 메시지는 한국어"
+    ],
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "user",
+       "s": "결제 화면에 쿠폰 입력칸 추가하고 커밋해 줘."
+      },
+      {
+       "t": "agent",
+       "s": "쿠폰 입력칸을 추가하고 커밋했습니다."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ npm install react-hook-form",
+        "$ git commit -m \"feat: add coupon field to checkout\""
+       ]
+      },
+      {
+       "t": "user",
+       "s": "우리 pnpm 쓰고, 커밋은 한국어로 쓰기로 했잖아."
+      },
+      {
+       "t": "agent",
+       "s": "죄송합니다. 저장된 선호를 확인하지 않았습니다. 되돌리고 다시 하겠습니다."
+      }
+     ],
+     "outcome": "저장해 둔 선호를 다시 설명하고 작업 되돌리기"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "user",
+       "s": "결제 화면에 쿠폰 입력칸 추가하고 커밋해 줘."
+      },
+      {
+       "t": "hive",
+       "title": "Hive 지식 자동 조회 · 일치 2건",
+       "list": [
+        "[preference] 패키지 관리자는 pnpm",
+        "[preference] 커밋 메시지는 한국어"
+       ]
+      },
+      {
+       "t": "agent",
+       "s": "저장된 선호에 맞춰 추가하고 커밋했습니다."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ pnpm add react-hook-form",
+        "$ git commit -m \"feat: 결제 화면에 쿠폰 입력칸 추가\""
+       ]
+      }
+     ],
+     "outcome": "첫 요청에서 바로 원하는 방식"
+    },
+    "notes": [
+     "Claude Code 전용 기능",
+     "읽기만 하고 저장·변경 없음. 일치하는 지식이 없으면 아무것도 추가하지 않음",
+     "끄기: 환경 변수 `HIVE_KNOWLEDGE_PROMPT_CONTEXT=off`"
+    ]
+   },
+   {
+    "id": "coauthor",
+    "tab": "깔끔한 커밋",
+    "title": "커밋에 AI 공동 작성자 줄 없이",
+    "lead": "사용자 지침의 기본 규칙으로 커밋과 PR에서 AI 공동 작성자 표시 제외. 매번 지울 필요 없음.",
+    "host": "Hive 사용자 지침",
+    "before": {
+     "who": "AI 에이전트",
+     "items": [
+      {
+       "t": "user",
+       "s": "로그인 오류 고친 거 커밋해 줘."
+      },
+      {
+       "t": "agent",
+       "s": "커밋했습니다."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ git log -1 --format=%B",
+        "fix: 로그인 세션 만료 오류 수정",
+        "",
+        "!Co-Authored-By: Claude <noreply@anthropic.com>"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "이 줄은 매번 지워야 해서 번거로워."
+      }
+     ],
+     "outcome": "커밋·PR마다 직접 정리"
+    },
+    "after": {
+     "who": "AI 에이전트",
+     "items": [
+      {
+       "t": "user",
+       "s": "로그인 오류 고친 거 커밋해 줘."
+      },
+      {
+       "t": "agent",
+       "s": "커밋했습니다. 사용자 설정에 따라 AI 공동 작성자 줄은 넣지 않았습니다."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ git log -1 --format=%B",
+        "fix: 로그인 세션 만료 오류 수정"
+       ]
+      }
+     ],
+     "outcome": "처음부터 내 이름만 남는 기록"
+    },
+    "notes": [
+     "기본값: 켜짐. 커밋과 PR 모두 적용",
+     "허용으로 바꾸기: `hive setup --scope user --section review`"
+    ]
+   },
+   {
+    "id": "backup",
+    "tab": "안전한 업데이트",
+    "title": "업데이트 뒤에도 그대로인 프로젝트와 설정",
+    "lead": "0.15.x에서 올라와도 기존 설치를 그대로 인식. 바꾸기 전에 설정·프로젝트 목록·바뀔 파일을 먼저 복사.",
+    "host": "Claude Code · Antigravity",
+    "before": {
+     "who": "AI 에이전트",
+     "items": [
+      {
+       "t": "user",
+       "s": "hive update 했더니 등록한 프로젝트가 안 보여."
+      },
+      {
+       "t": "agent",
+       "s": "업데이트 중 다시 설치되면서 프로젝트 목록이 비었습니다. 프로젝트를 하나씩 다시 등록해야 합니다."
+      },
+      {
+       "t": "user",
+       "s": "프로젝트가 열 개가 넘는데…"
+      }
+     ],
+     "outcome": "프로젝트를 하나씩 다시 등록"
+    },
+    "after": {
+     "who": "AI 에이전트",
+     "items": [
+      {
+       "t": "user",
+       "s": "hive update 해 줘."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive update",
+        "#바꾸기 전 사본 저장: ~/hive-backups/<id>",
+        "  설정 · 프로젝트 목록 · ~/.claude/settings.json",
+        "#갱신 완료 · 프로젝트 목록과 실행 상태 유지"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "혹시 모르니 이전 상태로 돌릴 수 있어?"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive storage backup list",
+        "$ hive storage backup restore --id <id>",
+        "#복원 미리보기 · 아직 아무것도 바꾸지 않음"
+       ]
+      }
+     ],
+     "outcome": "목록은 그대로, 되돌릴 사본까지 확보"
+    },
+    "notes": [
+     "지식 전체와 `hive setup` 변경은 백업 범위 밖",
+     "백업 사본은 자동 삭제 없음",
+     "0.15.x로 내리기 전에는 Claude 상태 표시줄 연결부터 되돌리기"
+    ]
+   },
+   {
+    "id": "usage",
+    "tab": "사용량 표시",
+    "title": "Claude 화면과 같은 숫자로 보는 사용량",
+    "lead": "Claude는 사용한 %, Codex·Antigravity는 남은 %로 각 앱과 같은 기준. 읽지 못하면 원인과 해결 방법을 알리고 작업 계속.",
+    "host": "사용량 보호",
+    "before": {
+     "who": "AI 에이전트",
+     "items": [
+      {
+       "t": "user",
+       "s": "Claude 주간 사용량 96%에서 멈추게 해 줘."
+      },
+      {
+       "t": "agent",
+       "s": "Hive는 남은 비율로 받기 때문에 4%로 입력해야 합니다. Claude 화면의 숫자와 반대로 계산해 주세요."
+      },
+      {
+       "t": "aside",
+       "s": "며칠 뒤, 사용량을 읽지 못한 상황"
+      },
+      {
+       "t": "warn",
+       "title": "Discord 알림",
+       "lines": [
+        "사용량이 회복되면 다시 시작하라는 안내"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "아직 여유 있는데 왜 기다리라는 거지?"
+      }
+     ],
+     "outcome": "숫자를 머릿속으로 뒤집고, 원인 모를 대기"
+    },
+    "after": {
+     "who": "AI 에이전트",
+     "items": [
+      {
+       "t": "user",
+       "s": "Claude 주간 사용량 96%에서 멈추게 해 줘."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive usage threshold --user-root ~ --host claude --window weekly --stop-used-percent 96",
+        "#Claude 주간: 사용 96%에서 중지"
+       ]
+      },
+      {
+       "t": "aside",
+       "s": "며칠 뒤, 사용량을 읽지 못한 상황"
+      },
+      {
+       "t": "warn",
+       "title": "사용량을 읽지 못함 · Claude 주간 한도",
+       "lines": [
+        "원인: 상태 표시줄 연결 없음",
+        "해결: `hive setup --scope user --section usage --claude-statusline preview`",
+        "작업은 경고와 함께 계속"
+       ]
+      }
+     ],
+     "outcome": "화면과 같은 숫자, 막히지 않는 작업"
+    },
+    "notes": [
+     "상태 표시줄 연결은 미리보기 뒤 승인. 기존 표시줄 유지, 되돌리기 가능",
+     "터미널의 Claude Code에서 사용. 데스크톱 앱 Code 탭은 미확인"
+    ]
+   },
+   {
+    "id": "skills",
+    "tab": "Skill 정리",
+    "title": "짧아진 Skill 목록, 여러 AI에 같은 Skill",
+    "lead": "비슷한 Skill 8개를 3개로 통합. Codex와 Claude를 함께 쓰면 새 프로젝트 Skill을 양쪽에 같은 내용으로 작성.",
+    "host": "Skill",
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "list",
+       "head": "/aigent-hive: 입력 시 목록",
+       "rows": [
+        [
+         "knowledge-maintain",
+         "지식 점검"
+        ],
+        [
+         "knowledge-promote",
+         "지식 공유"
+        ],
+        [
+         "knowledge-transfer",
+         "지식 이동"
+        ],
+        [
+         "run-checkpoint",
+         "진행 저장"
+        ],
+        [
+         "run-handoff",
+         "역할 넘기기"
+        ],
+        [
+         "run-resume",
+         "이어 하기"
+        ],
+        [
+         "adversarial-judge",
+         "독립 판정 요청"
+        ],
+        [
+         "judge-evidence",
+         "판정 근거 확인"
+        ]
+       ]
+      },
+      {
+       "t": "user",
+       "s": "배포 점검 Skill 하나 만들어 줘. Codex에서도 쓸 거야."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "+ .claude/skills/deploy-check/SKILL.md",
+        "#Codex 폴더에는 없음"
+       ]
+      }
+     ],
+     "outcome": "고를 Skill이 많고, 다른 AI에서는 안 보이는 새 Skill"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "list",
+       "head": "/aigent-hive: 입력 시 목록",
+       "rows": [
+        [
+         "knowledge-manage",
+         "지식 점검·정리·공유·이동"
+        ],
+        [
+         "run",
+         "진행 저장·넘기기·이어 하기"
+        ],
+        [
+         "judge",
+         "독립 판정 요청과 근거 확인"
+        ]
+       ]
+      },
+      {
+       "t": "user",
+       "s": "배포 점검 Skill 하나 만들어 줘. Codex에서도 쓸 거야."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "+ .claude/skills/deploy-check/SKILL.md",
+        "+ .agents/skills/deploy-check/SKILL.md",
+        "#두 파일 같은 내용"
+       ]
+      }
+     ],
+     "outcome": "짧은 목록, 설치한 모든 AI에서 같은 Skill"
+    },
+    "notes": [
+     "Claude Code에서 옛 `/aigent-hive:...` 이름은 실행되지 않으므로 새 이름 사용",
+     "직접 고친 Skill 파일은 유지. 한 AI에만 설치했다면 그 AI용만 작성"
+    ]
+   }
+  ],
+  "en": [
+   {
+    "id": "memory",
+    "tab": "Remembered preferences",
+    "title": "Your preferences, followed without a reminder",
+    "lead": "With every request, Hive looks up your saved preferences and rules and passes them along. Even if the agent skips its own lookup, the result is the same.",
+    "host": "Claude Code",
+    "memory": [
+     "Package manager: pnpm",
+     "Commit messages: Conventional Commits with a scope"
+    ],
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "user",
+       "s": "Add a coupon field to the checkout page and commit it."
+      },
+      {
+       "t": "agent",
+       "s": "I added the coupon field and committed it."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ npm install react-hook-form",
+        "$ git commit -m \"added coupon field\""
+       ]
+      },
+      {
+       "t": "user",
+       "s": "We use pnpm, and commits follow Conventional Commits with a scope. We agreed on this."
+      },
+      {
+       "t": "agent",
+       "s": "Sorry, I didn't check your saved preferences. I'll revert and redo it."
+      }
+     ],
+     "outcome": "Re-explain preferences you already saved, then undo the work"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "user",
+       "s": "Add a coupon field to the checkout page and commit it."
+      },
+      {
+       "t": "hive",
+       "title": "Hive automatic knowledge lookup · 2 matches",
+       "list": [
+        "[preference] Package manager: pnpm",
+        "[preference] Commit messages: Conventional Commits with a scope"
+       ]
+      },
+      {
+       "t": "agent",
+       "s": "Done, following your saved preferences."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ pnpm add react-hook-form",
+        "$ git commit -m \"feat(checkout): add coupon field\""
+       ]
+      }
+     ],
+     "outcome": "Done your way on the first request"
+    },
+    "notes": [
+     "Claude Code only",
+     "Read-only: nothing is saved or changed. If no knowledge matches, nothing is added",
+     "Turn off: environment variable `HIVE_KNOWLEDGE_PROMPT_CONTEXT=off`"
+    ]
+   },
+   {
+    "id": "coauthor",
+    "tab": "Clean commits",
+    "title": "Commits without an AI co-author line",
+    "lead": "A default rule in your user guidance keeps AI co-author lines out of commits and pull requests. No more deleting them by hand.",
+    "host": "Hive user guidance",
+    "before": {
+     "who": "AI agent",
+     "items": [
+      {
+       "t": "user",
+       "s": "Commit the login bug fix."
+      },
+      {
+       "t": "agent",
+       "s": "Committed."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ git log -1 --format=%B",
+        "fix: handle expired login sessions",
+        "",
+        "!Co-Authored-By: Claude <noreply@anthropic.com>"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "I have to delete this line every time."
+      }
+     ],
+     "outcome": "Clean up every commit and PR yourself"
+    },
+    "after": {
+     "who": "AI agent",
+     "items": [
+      {
+       "t": "user",
+       "s": "Commit the login bug fix."
+      },
+      {
+       "t": "agent",
+       "s": "Committed. Per your settings, I left out the AI co-author line."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ git log -1 --format=%B",
+        "fix: handle expired login sessions"
+       ]
+      }
+     ],
+     "outcome": "Only your name in the history, from the start"
+    },
+    "notes": [
+     "On by default, for both commits and PRs",
+     "To allow the line: `hive setup --scope user --section review`"
+    ]
+   },
+   {
+    "id": "backup",
+    "tab": "Safe updates",
+    "title": "Projects and settings intact after an update",
+    "lead": "When you update from 0.15.x, Hive recognizes your existing install as is. Settings, the project list and files about to change are copied first.",
+    "host": "Claude Code · Antigravity",
+    "before": {
+     "who": "AI agent",
+     "items": [
+      {
+       "t": "user",
+       "s": "After hive update, my registered projects are gone."
+      },
+      {
+       "t": "agent",
+       "s": "The update reinstalled Hive and the project list came back empty. You'll need to register each project again."
+      },
+      {
+       "t": "user",
+       "s": "I have more than ten projects…"
+      }
+     ],
+     "outcome": "Register every project again by hand"
+    },
+    "after": {
+     "who": "AI agent",
+     "items": [
+      {
+       "t": "user",
+       "s": "Run hive update."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive update",
+        "#Copied before changes: ~/hive-backups/<id>",
+        "  settings · project list · ~/.claude/settings.json",
+        "#Update complete · project list and runtime state kept"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "Just in case, can I go back to the previous state?"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive storage backup list",
+        "$ hive storage backup restore --id <id>",
+        "#Restore preview · nothing changed yet"
+       ]
+      }
+     ],
+     "outcome": "List intact, plus a copy to roll back to"
+    },
+    "notes": [
+     "The backup does not cover your whole knowledge store or changes made with `hive setup`",
+     "Backup copies are never deleted automatically",
+     "Before downgrading to 0.15.x, revert the Claude status-line connection first"
+    ]
+   },
+   {
+    "id": "usage",
+    "tab": "Usage display",
+    "title": "Usage in the same numbers Claude shows",
+    "lead": "Claude uses percent used; Codex and Antigravity use percent remaining, matching each app. If usage can't be read, Hive tells you the cause and the fix, and your work continues.",
+    "host": "Usage protection",
+    "before": {
+     "who": "AI agent",
+     "items": [
+      {
+       "t": "user",
+       "s": "Stop at 96% of my weekly Claude usage."
+      },
+      {
+       "t": "agent",
+       "s": "Hive takes the remaining percentage, so enter 4%. Please invert the number Claude shows."
+      },
+      {
+       "t": "aside",
+       "s": "A few days later, usage can't be read"
+      },
+      {
+       "t": "warn",
+       "title": "Discord notice",
+       "lines": [
+        "Tells you to resume once usage recovers"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "I still have room. Why is it telling me to wait?"
+      }
+     ],
+     "outcome": "Flip numbers in your head, then wait without knowing why"
+    },
+    "after": {
+     "who": "AI agent",
+     "items": [
+      {
+       "t": "user",
+       "s": "Stop at 96% of my weekly Claude usage."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive usage threshold --user-root ~ --host claude --window weekly --stop-used-percent 96",
+        "#Claude weekly: stop at 96% used"
+       ]
+      },
+      {
+       "t": "aside",
+       "s": "A few days later, usage can't be read"
+      },
+      {
+       "t": "warn",
+       "title": "Usage unreadable · Claude weekly limit",
+       "lines": [
+        "Cause: status line not connected",
+        "Fix: `hive setup --scope user --section usage --claude-statusline preview`",
+        "Work continues with a warning"
+       ]
+      }
+     ],
+     "outcome": "Same numbers as your app, and work keeps going"
+    },
+    "notes": [
+     "The status-line connection is previewed and needs your approval. Your existing status line keeps working and the change can be reverted",
+     "For Claude Code in a terminal. The desktop app's Code tab is not confirmed"
+    ]
+   },
+   {
+    "id": "skills",
+    "tab": "Fewer Skills",
+    "title": "A shorter Skill list, the same Skill in each AI you use",
+    "lead": "Eight similar Skills merged into three. If you use Codex and Claude together, a new project Skill is written for both with the same content.",
+    "host": "Skills",
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "list",
+       "head": "List after typing /aigent-hive:",
+       "rows": [
+        [
+         "knowledge-maintain",
+         "Check knowledge"
+        ],
+        [
+         "knowledge-promote",
+         "Share knowledge"
+        ],
+        [
+         "knowledge-transfer",
+         "Move knowledge"
+        ],
+        [
+         "run-checkpoint",
+         "Save progress"
+        ],
+        [
+         "run-handoff",
+         "Hand off a role"
+        ],
+        [
+         "run-resume",
+         "Resume"
+        ],
+        [
+         "adversarial-judge",
+         "Request an independent verdict"
+        ],
+        [
+         "judge-evidence",
+         "Check verdict evidence"
+        ]
+       ]
+      },
+      {
+       "t": "user",
+       "s": "Make a deploy-check Skill. I'll use it in Codex too."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "+ .claude/skills/deploy-check/SKILL.md",
+        "#Nothing in the Codex folder"
+       ]
+      }
+     ],
+     "outcome": "Too many Skills to pick from, and the new one is missing in other AIs"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "list",
+       "head": "List after typing /aigent-hive:",
+       "rows": [
+        [
+         "knowledge-manage",
+         "Check, clean up, share and move knowledge"
+        ],
+        [
+         "run",
+         "Save, hand off and resume"
+        ],
+        [
+         "judge",
+         "Request an independent verdict and check its evidence"
+        ]
+       ]
+      },
+      {
+       "t": "user",
+       "s": "Make a deploy-check Skill. I'll use it in Codex too."
+      },
+      {
+       "t": "term",
+       "lines": [
+        "+ .claude/skills/deploy-check/SKILL.md",
+        "+ .agents/skills/deploy-check/SKILL.md",
+        "#Both files have the same content"
+       ]
+      }
+     ],
+     "outcome": "A short list, and the same Skill in every AI you set up"
+    },
+    "notes": [
+     "Claude Code no longer runs the old `/aigent-hive:...` names; use the new ones",
+     "Skill files you edited are kept. If Hive is installed for only one AI, only that AI's copy is written"
+    ]
+   }
+  ],
+  "ja": [
+   {
+    "id": "memory",
+    "tab": "好みを記憶",
+    "title": "言わなくても守られるあなたの好み",
+    "lead": "依頼を送るたびに、Hive が保存済みの好みやルールを探して一緒に渡します。エージェントが検索を飛ばしても結果は同じ。",
+    "host": "Claude Code",
+    "memory": [
+     "パッケージマネージャーは pnpm",
+     "コミットメッセージは日本語"
+    ],
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "user",
+       "s": "決済画面にクーポン入力欄を追加してコミットして。"
+      },
+      {
+       "t": "agent",
+       "s": "クーポン入力欄を追加してコミットしました。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ npm install react-hook-form",
+        "$ git commit -m \"feat: add coupon field to checkout\""
+       ]
+      },
+      {
+       "t": "user",
+       "s": "うちは pnpm で、コミットは日本語って決めたよね。"
+      },
+      {
+       "t": "agent",
+       "s": "申し訳ありません。保存済みの好みを確認していませんでした。元に戻してやり直します。"
+      }
+     ],
+     "outcome": "保存した好みを説明し直して、作業を元に戻す"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "user",
+       "s": "決済画面にクーポン入力欄を追加してコミットして。"
+      },
+      {
+       "t": "hive",
+       "title": "Hive 知識の自動検索 · 一致 2 件",
+       "list": [
+        "[preference] パッケージマネージャーは pnpm",
+        "[preference] コミットメッセージは日本語"
+       ]
+      },
+      {
+       "t": "agent",
+       "s": "保存済みの好みに合わせて追加し、コミットしました。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ pnpm add react-hook-form",
+        "$ git commit -m \"feat: 決済画面にクーポン入力欄を追加\""
+       ]
+      }
+     ],
+     "outcome": "最初の依頼から思いどおりに"
+    },
+    "notes": [
+     "Claude Code 専用の機能",
+     "読み取りだけで、保存も変更もしません。一致する知識がなければ何も追加しません",
+     "オフにする: 環境変数 `HIVE_KNOWLEDGE_PROMPT_CONTEXT=off`"
+    ]
+   },
+   {
+    "id": "coauthor",
+    "tab": "きれいなコミット",
+    "title": "AI 共同作成者の行がないコミット",
+    "lead": "ユーザー指示のデフォルトルールで、コミットと PR から AI 共同作成者の表示を除外。毎回消す必要はありません。",
+    "host": "Hive ユーザー指示",
+    "before": {
+     "who": "AI エージェント",
+     "items": [
+      {
+       "t": "user",
+       "s": "ログインの不具合修正をコミットして。"
+      },
+      {
+       "t": "agent",
+       "s": "コミットしました。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ git log -1 --format=%B",
+        "fix: ログインのセッション切れ不具合を修正",
+        "",
+        "!Co-Authored-By: Claude <noreply@anthropic.com>"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "この行を毎回消すのが面倒なんだけど。"
+      }
+     ],
+     "outcome": "コミットや PR のたびに手作業で整理"
+    },
+    "after": {
+     "who": "AI エージェント",
+     "items": [
+      {
+       "t": "user",
+       "s": "ログインの不具合修正をコミットして。"
+      },
+      {
+       "t": "agent",
+       "s": "コミットしました。ユーザー設定に従い、AI 共同作成者の行は入れていません。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ git log -1 --format=%B",
+        "fix: ログインのセッション切れ不具合を修正"
+       ]
+      }
+     ],
+     "outcome": "最初から自分の名前だけが残る履歴"
+    },
+    "notes": [
+     "デフォルトでオン。コミットと PR の両方に適用",
+     "許可する場合: `hive setup --scope user --section review`"
+    ]
+   },
+   {
+    "id": "backup",
+    "tab": "安全なアップデート",
+    "title": "アップデート後もそのままのプロジェクトと設定",
+    "lead": "0.15.x からの更新でも既存のインストールをそのまま認識。変更前に設定・プロジェクト一覧・変更されるファイルを先にコピー。",
+    "host": "Claude Code · Antigravity",
+    "before": {
+     "who": "AI エージェント",
+     "items": [
+      {
+       "t": "user",
+       "s": "hive update したら、登録したプロジェクトが見えなくなった。"
+      },
+      {
+       "t": "agent",
+       "s": "更新中に再インストールされ、プロジェクト一覧が空になりました。プロジェクトを 1 つずつ登録し直す必要があります。"
+      },
+      {
+       "t": "user",
+       "s": "プロジェクトが 10 個以上あるんだけど…"
+      }
+     ],
+     "outcome": "プロジェクトを 1 つずつ登録し直し"
+    },
+    "after": {
+     "who": "AI エージェント",
+     "items": [
+      {
+       "t": "user",
+       "s": "hive update して。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive update",
+        "#変更前のコピーを保存: ~/hive-backups/<id>",
+        "  設定 · プロジェクト一覧 · ~/.claude/settings.json",
+        "#更新完了 · プロジェクト一覧と実行状態を維持"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "念のため、前の状態に戻せる？"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive storage backup list",
+        "$ hive storage backup restore --id <id>",
+        "#復元プレビュー · まだ何も変更していません"
+       ]
+      }
+     ],
+     "outcome": "一覧はそのまま、戻せるコピーも確保"
+    },
+    "notes": [
+     "知識全体と `hive setup` による変更はバックアップの対象外",
+     "バックアップのコピーは自動削除されません",
+     "0.15.x にダウングレードする前に、まず Claude のステータスライン接続を元に戻してください"
+    ]
+   },
+   {
+    "id": "usage",
+    "tab": "使用量の表示",
+    "title": "Claude の画面と同じ数字で見る使用量",
+    "lead": "Claude は使用済み %、Codex・Antigravity は残り % で、各アプリと同じ基準。読み取れないときは原因と対処法を知らせて作業を続行。",
+    "host": "使用量の保護",
+    "before": {
+     "who": "AI エージェント",
+     "items": [
+      {
+       "t": "user",
+       "s": "Claude の週間使用量が 96% になったら止めて。"
+      },
+      {
+       "t": "agent",
+       "s": "Hive は残りの割合で受け取るので、4% と入力してください。Claude の画面の数字とは逆に計算してください。"
+      },
+      {
+       "t": "aside",
+       "s": "数日後、使用量を読み取れない状況"
+      },
+      {
+       "t": "warn",
+       "title": "Discord 通知",
+       "lines": [
+        "使用量が回復したら再開するようにという案内"
+       ]
+      },
+      {
+       "t": "user",
+       "s": "まだ余裕があるのに、なんで待てって言うの？"
+      }
+     ],
+     "outcome": "数字を頭の中で読み替え、理由のわからない待機"
+    },
+    "after": {
+     "who": "AI エージェント",
+     "items": [
+      {
+       "t": "user",
+       "s": "Claude の週間使用量が 96% になったら止めて。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "$ hive usage threshold --user-root ~ --host claude --window weekly --stop-used-percent 96",
+        "#Claude 週間: 使用率 96% で停止"
+       ]
+      },
+      {
+       "t": "aside",
+       "s": "数日後、使用量を読み取れない状況"
+      },
+      {
+       "t": "warn",
+       "title": "使用量を読み取れません · Claude 週間上限",
+       "lines": [
+        "原因: ステータスラインが未接続",
+        "対処: `hive setup --scope user --section usage --claude-statusline preview`",
+        "警告を出しつつ作業は続行"
+       ]
+      }
+     ],
+     "outcome": "画面と同じ数字で、作業も止まらない"
+    },
+    "notes": [
+     "ステータスラインの接続はプレビューしてから承認。既存のステータスラインはそのまま使え、元に戻すことも可能",
+     "ターミナルの Claude Code で使用。デスクトップアプリの Code タブは未確認"
+    ]
+   },
+   {
+    "id": "skills",
+    "tab": "Skill の整理",
+    "title": "短くなった Skill 一覧、使っている AI に同じ Skill",
+    "lead": "似た Skill 8 つを 3 つに統合。Codex と Claude を併用していれば、新しいプロジェクト Skill を両方に同じ内容で作成。",
+    "host": "Skill",
+    "before": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "list",
+       "head": "/aigent-hive: 入力時の一覧",
+       "rows": [
+        [
+         "knowledge-maintain",
+         "知識の点検"
+        ],
+        [
+         "knowledge-promote",
+         "知識の共有"
+        ],
+        [
+         "knowledge-transfer",
+         "知識の移動"
+        ],
+        [
+         "run-checkpoint",
+         "進捗の保存"
+        ],
+        [
+         "run-handoff",
+         "役割の引き継ぎ"
+        ],
+        [
+         "run-resume",
+         "再開"
+        ],
+        [
+         "adversarial-judge",
+         "独立した判定の依頼"
+        ],
+        [
+         "judge-evidence",
+         "判定根拠の確認"
+        ]
+       ]
+      },
+      {
+       "t": "user",
+       "s": "デプロイ確認用の Skill を作って。Codex でも使うから。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "+ .claude/skills/deploy-check/SKILL.md",
+        "#Codex のフォルダーにはなし"
+       ]
+      }
+     ],
+     "outcome": "選ぶ Skill が多く、新しい Skill は他の AI から見えない"
+    },
+    "after": {
+     "who": "Claude Code",
+     "items": [
+      {
+       "t": "list",
+       "head": "/aigent-hive: 入力時の一覧",
+       "rows": [
+        [
+         "knowledge-manage",
+         "知識の点検・整理・共有・移動"
+        ],
+        [
+         "run",
+         "進捗の保存・引き継ぎ・再開"
+        ],
+        [
+         "judge",
+         "独立した判定の依頼と根拠の確認"
+        ]
+       ]
+      },
+      {
+       "t": "user",
+       "s": "デプロイ確認用の Skill を作って。Codex でも使うから。"
+      },
+      {
+       "t": "term",
+       "lines": [
+        "+ .claude/skills/deploy-check/SKILL.md",
+        "+ .agents/skills/deploy-check/SKILL.md",
+        "#2 つのファイルは同じ内容"
+       ]
+      }
+     ],
+     "outcome": "短い一覧で、設定したどの AI でも同じ Skill"
+    },
+    "notes": [
+     "Claude Code では旧 `/aigent-hive:...` の名前は実行されないため、新しい名前を使用",
+     "自分で編集した Skill ファイルは維持。1 つの AI にだけ入れている場合は、その AI 用だけを作成"
+    ]
+   }
+  ]
+ },
+ "affects": [
+  "whats-new",
+  "features",
+  "apps",
+  "faq",
+  "history"
+ ]
+}

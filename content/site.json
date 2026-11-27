@@ -1,0 +1,487 @@
+{
+ "repo": "https://github.com/gvm1229/aigent-hive",
+ "releasesUrl": "https://github.com/gvm1229/aigent-hive/releases",
+ "install": [
+  {"id": "npm", "cmd": "npm install -g aigent-hive@{v}"},
+  {"id": "curl", "cmd": "curl --proto '=https' --tlsv1.2 -LsSf https://unpkg.com/aigent-hive@{v}/install.sh | sh"},
+  {"id": "ps", "cmd": "irm https://unpkg.com/aigent-hive@{v}/install.ps1 | iex"},
+  {"id": "cmd", "cmd": "curl.exe -fLo install-aigent-hive.cmd https://unpkg.com/aigent-hive@{v}/install.cmd && install-aigent-hive.cmd"}
+ ],
+ "ui": {
+  "ko": {
+   "htmlTitle": "Aigent Hive — Codex·Claude Code·Antigravity가 같은 기억을 쓰게",
+   "description": "Aigent Hive는 Codex, Claude Code, Gemini Antigravity 위에 얹는 도구입니다. 프로젝트 지식과 내 선호를 모든 앱이 함께 쓰고, 사용량 한도와 업데이트를 안전하게 관리합니다.",
+   "skip": "본문으로 건너뛰기",
+   "navLabel": "페이지 탐색", "navUpgrade": "새 버전", "navCompare": "Hive가 하는 일", "navApps": "지원 앱", "navFaq": "질문", "navInstall": "설치",
+   "menu": "메뉴", "langLabel": "언어", "themeLabel": "밝은 화면·어두운 화면 전환", "logoAlt": "Aigent Hive 로고",
+   "heroTitle": "Codex, Claude Code, Antigravity가 <em>같은 기억</em>을 쓰게",
+   "heroLead": "쓰고 있는 AI 코딩 앱 위에 한 번 설치하면, 프로젝트 지식과 내 선호를 모든 앱이 함께 씁니다. 사용량 한도와 업데이트도 안전하게 관리합니다. API 키 없이, 지금 쓰는 구독 그대로.",
+   "worksWith": "함께 쓰는 앱",
+   "ctaNew": "처음이라면: Hive가 하는 일", "ctaUpdate": "업데이트하는 중이라면",
+   "installFor": {"mac": "macOS 터미널", "linux": "Linux 터미널", "windows": "Windows PowerShell", "other": "npm · 모든 OS"},
+   "otherMethods": "다른 설치 방법",
+   "copy": "복사", "copied": "복사했습니다", "copyFail": "직접 선택해 복사하세요",
+   "latestLabel": "최신 정식판", "latestMore": "달라진 점 보기",
+   "upTitle": "지금 쓰는 버전에서 {v}까지",
+   "upLead": "쓰고 있는 버전을 고르면 무엇이 얼마나 달라졌는지 먼저 보여 드립니다.",
+   "pickLabel": "지금 쓰는 버전", "orEarlier": "{v} 이하", "checkVersion": "내 버전 확인:",
+   "countNew": "새 기능", "countImproved": "개선", "countFix": "수정",
+   "zeroNewNote": "새 기능 없이 안정성만 고친 버전입니다.",
+   "changesHead": "달라진 점", "typeNew": "새 기능", "typeImproved": "개선", "typeFix": "수정",
+   "releaseNotes": "출시 안내문", "scenesHead": "같은 요청, 이전과 지금",
+   "historyHead": "버전 기록", "historyAll": "GitHub Releases 전체 보기",
+   "cmpTitle": "기본 앱만 쓸 때와 Hive를 얹었을 때",
+   "cmpLead": "같은 요청을 보냈을 때 어떻게 달라지는지 대화로 보여 드립니다.",
+   "illustrative": "대화는 기능을 설명하기 위한 연출 예시입니다. 실제 문구·모델·시간은 환경에 따라 다릅니다.",
+   "scenesLabel": "비교 장면", "before": "이전", "now": "지금", "plain": "기본 앱", "withHive": "+ Hive",
+   "me": "나", "agent": "AI 에이전트", "result": "결과", "limits": "알아 둘 점", "memoryHead": "저장된 지식",
+   "appsTitle": "앱마다 되는 것과 확인 중인 것",
+   "appsLead": "확인한 것과 아직 확인하지 못한 것을 구분해 그대로 적었습니다.",
+   "appsFeature": "기능",
+   "status": {"verified": "확인", "works": "동작", "unverified": "미검증", "unsupported": "미지원"},
+   "statusHelp": {"verified": "실제 앱에서 확인한 기록이 있음", "works": "들어 있고 쓸 수 있지만 이 버전에서 실제 앱 확인 기록은 없음", "unverified": "아직 확인하지 못함", "unsupported": "지원하지 않음"},
+   "faqTitle": "넘어오기 전에 묻는 것들",
+   "faqLead": "쓰던 앱을 그대로 두고, 필요한 것만 더합니다.",
+   "installTitle": "설치와 첫 설정",
+   "installLead": "npm 설치에만 Node.js와 npm이 필요합니다. 설치된 <code>hive</code>는 혼자 실행되는 프로그램입니다.",
+   "steps": [
+    ["설치", "아래 명령 중 하나를 터미널에서 실행합니다."],
+    ["앱 연결", "<code>hive update</code>를 실행하고 쓰는 AI 앱을 고릅니다. 여러 개를 함께 고를 수 있습니다."],
+    ["프로젝트 설정", "AI 에이전트에게 프로젝트 설정을 부탁합니다. 빈 폴더는 질문부터, 기존 프로젝트는 파일을 살펴본 뒤 제안 하나를 보여 줍니다."]
+   ],
+   "installMethods": {"npm": ["npm", "모든 OS · Node.js·npm 필요"], "curl": ["macOS · Linux", "터미널"], "ps": ["Windows PowerShell", "PowerShell 5.1 이상"], "cmd": ["Windows 명령 프롬프트", "cmd.exe"]},
+   "footer": "이 페이지 기준: 정식 {v}. 버전별 변경과 검증 범위는 GitHub Releases에 있습니다.",
+   "license": "Apache-2.0 오픈 소스",
+   "brandNote": "Codex, Claude Code, Gemini Antigravity는 각 회사의 상표입니다."
+  },
+  "en": {
+   "htmlTitle": "Aigent Hive — one memory for Codex, Claude Code and Antigravity",
+   "description": "Aigent Hive sits on top of Codex, Claude Code and Gemini Antigravity. Every app shares your project knowledge and preferences, and usage limits and updates are handled safely.",
+   "skip": "Skip to content",
+   "navLabel": "Page navigation", "navUpgrade": "New version", "navCompare": "What Hive does", "navApps": "Apps", "navFaq": "Questions", "navInstall": "Install",
+   "menu": "Menu", "langLabel": "Language", "themeLabel": "Switch light and dark", "logoAlt": "Aigent Hive logo",
+   "heroTitle": "Codex, Claude Code and Antigravity, <em>one memory</em>",
+   "heroLead": "Install once on top of the AI coding apps you use, and every app shares your project knowledge and preferences. Usage limits and updates are handled safely too. No API keys: your current subscription is all it uses.",
+   "worksWith": "Works with",
+   "ctaNew": "New here: what Hive does", "ctaUpdate": "Updating",
+   "installFor": {"mac": "macOS terminal", "linux": "Linux terminal", "windows": "Windows PowerShell", "other": "npm · any OS"},
+   "otherMethods": "Other install methods",
+   "copy": "Copy", "copied": "Copied", "copyFail": "Select and copy manually",
+   "latestLabel": "Latest stable", "latestMore": "See what changed",
+   "upTitle": "From your version to {v}",
+   "upLead": "Pick the version you use and see first how much has changed.",
+   "pickLabel": "The version you use", "orEarlier": "{v} or earlier", "checkVersion": "Check yours:",
+   "countNew": "New features", "countImproved": "Improvements", "countFix": "Fixes",
+   "zeroNewNote": "This version has no new features; it only fixes reliability.",
+   "changesHead": "What changed", "typeNew": "New", "typeImproved": "Improved", "typeFix": "Fixed",
+   "releaseNotes": "Release notes", "scenesHead": "Same request, before and now",
+   "historyHead": "Version history", "historyAll": "All GitHub Releases",
+   "cmpTitle": "The plain app, and the same app with Hive",
+   "cmpLead": "Conversations show what changes when you send the same request.",
+   "illustrative": "Conversations are illustrative examples. Actual wording, models and times vary by setup.",
+   "scenesLabel": "Comparison scenes", "before": "Before", "now": "Now", "plain": "Plain app", "withHive": "+ Hive",
+   "me": "You", "agent": "AI agent", "result": "Result", "limits": "Good to know", "memoryHead": "Saved knowledge",
+   "appsTitle": "What works in each app, and what is still being checked",
+   "appsLead": "What has been checked and what has not is written down as it is.",
+   "appsFeature": "Feature",
+   "status": {"verified": "Checked", "works": "Works", "unverified": "Unverified", "unsupported": "Not supported"},
+   "statusHelp": {"verified": "Checked in the real app", "works": "Included and usable, but not checked in the real app on this version", "unverified": "Not checked yet", "unsupported": "Not supported"},
+   "faqTitle": "Questions before switching",
+   "faqLead": "Keep the apps you use. Hive only adds what they are missing.",
+   "installTitle": "Install and first setup",
+   "installLead": "Only the npm method needs Node.js and npm. The installed <code>hive</code> is a standalone program.",
+   "steps": [
+    ["Install", "Run one of the commands below in a terminal."],
+    ["Connect your apps", "Run <code>hive update</code> and choose the AI apps you use. You can choose several."],
+    ["Set up a project", "Ask your AI agent to set up the project. In an empty folder it asks questions first; in an existing project it looks at the files and shows one proposal."]
+   ],
+   "installMethods": {"npm": ["npm", "Any OS · needs Node.js and npm"], "curl": ["macOS · Linux", "Terminal"], "ps": ["Windows PowerShell", "PowerShell 5.1 or later"], "cmd": ["Windows Command Prompt", "cmd.exe"]},
+   "footer": "This page reflects stable {v}. What changed and what was verified in each version is on GitHub Releases.",
+   "license": "Apache-2.0 open source",
+   "brandNote": "Codex, Claude Code and Gemini Antigravity are trademarks of their owners."
+  },
+  "ja": {
+   "htmlTitle": "Aigent Hive — Codex・Claude Code・Antigravity に同じ記憶を",
+   "description": "Aigent Hive は Codex、Claude Code、Gemini Antigravity に重ねて使うツールです。プロジェクトの知識とあなたの好みをすべてのアプリで共有し、使用量の上限とアップデートを安全に管理します。",
+   "skip": "本文へスキップ",
+   "navLabel": "ページ内ナビゲーション", "navUpgrade": "新しいバージョン", "navCompare": "Hive にできること", "navApps": "対応アプリ", "navFaq": "質問", "navInstall": "インストール",
+   "menu": "メニュー", "langLabel": "言語", "themeLabel": "ライト・ダーク表示の切り替え", "logoAlt": "Aigent Hive のロゴ",
+   "heroTitle": "Codex、Claude Code、Antigravity に<em>同じ記憶</em>を",
+   "heroLead": "いま使っている AI コーディングアプリに一度入れるだけで、プロジェクトの知識とあなたの好みをすべてのアプリで共有します。使用量の上限とアップデートも安全に管理します。API キーは不要で、今のサブスクリプションのまま使えます。",
+   "worksWith": "対応アプリ",
+   "ctaNew": "はじめての方: Hive にできること", "ctaUpdate": "アップデートする方",
+   "installFor": {"mac": "macOS のターミナル", "linux": "Linux のターミナル", "windows": "Windows PowerShell", "other": "npm · すべての OS"},
+   "otherMethods": "他のインストール方法",
+   "copy": "コピー", "copied": "コピーしました", "copyFail": "選択して手動でコピーしてください",
+   "latestLabel": "最新の正式版", "latestMore": "変更点を見る",
+   "upTitle": "いまのバージョンから {v} まで",
+   "upLead": "使っているバージョンを選ぶと、何がどれだけ変わったかを最初に表示します。",
+   "pickLabel": "使っているバージョン", "orEarlier": "{v} 以前", "checkVersion": "バージョンの確認:",
+   "countNew": "新機能", "countImproved": "改善", "countFix": "修正",
+   "zeroNewNote": "新機能はなく、安定性だけを直したバージョンです。",
+   "changesHead": "変更点", "typeNew": "新機能", "typeImproved": "改善", "typeFix": "修正",
+   "releaseNotes": "リリースノート", "scenesHead": "同じ依頼、以前といま",
+   "historyHead": "バージョン履歴", "historyAll": "GitHub Releases をすべて見る",
+   "cmpTitle": "アプリだけのときと、Hive を重ねたとき",
+   "cmpLead": "同じ依頼を送ったときに何が変わるかを会話で示します。",
+   "illustrative": "会話は機能を説明するためのイメージです。実際の文言・モデル・所要時間は環境によって異なります。",
+   "scenesLabel": "比較シーン", "before": "以前", "now": "いま", "plain": "アプリのみ", "withHive": "+ Hive",
+   "me": "あなた", "agent": "AI エージェント", "result": "結果", "limits": "知っておきたいこと", "memoryHead": "保存済みの知識",
+   "appsTitle": "アプリごとにできることと、確認中のこと",
+   "appsLead": "確認できたこととまだ確認していないことを分けて、そのまま記載しています。",
+   "appsFeature": "機能",
+   "status": {"verified": "確認済み", "works": "動作", "unverified": "未検証", "unsupported": "非対応"},
+   "statusHelp": {"verified": "実際のアプリで確認した記録あり", "works": "含まれていて使えるが、このバージョンでは実際のアプリでの確認記録なし", "unverified": "まだ確認していない", "unsupported": "対応していない"},
+   "faqTitle": "乗り換える前のよくある質問",
+   "faqLead": "いつものアプリはそのままで、足りないものだけを加えます。",
+   "installTitle": "インストールと初期設定",
+   "installLead": "Node.js と npm が必要なのは npm でのインストールだけです。インストールされた <code>hive</code> は単体で動くプログラムです。",
+   "steps": [
+    ["インストール", "下のコマンドのどれかをターミナルで実行します。"],
+    ["アプリを接続", "<code>hive update</code> を実行して、使っている AI アプリを選びます。複数を一緒に選べます。"],
+    ["プロジェクト設定", "AI エージェントにプロジェクトの設定を頼みます。空のフォルダーなら質問から、既存のプロジェクトならファイルを確認して提案を 1 つ示します。"]
+   ],
+   "installMethods": {"npm": ["npm", "すべての OS · Node.js と npm が必要"], "curl": ["macOS · Linux", "ターミナル"], "ps": ["Windows PowerShell", "PowerShell 5.1 以降"], "cmd": ["Windows コマンドプロンプト", "cmd.exe"]},
+   "footer": "このページは正式版 {v} に基づきます。バージョンごとの変更と検証範囲は GitHub Releases にあります。",
+   "license": "Apache-2.0 オープンソース",
+   "brandNote": "Codex、Claude Code、Gemini Antigravity は各社の商標です。"
+  }
+ },
+ "intro": {
+  "ko": [
+   {"id": "memory", "icon": "book-open", "tab": "앱을 바꿔도 남는 기억", "title": "어제 Codex에 한 말을 오늘 Claude Code가 기억",
+    "lead": "선호와 결정을 내 컴퓨터의 Markdown 지식으로 저장하고, 세 앱이 같은 지식을 읽습니다.",
+    "memory": ["패키지 관리자는 pnpm", "커밋 메시지는 한국어"],
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "어제 Codex에서 \"우리는 pnpm, 커밋은 한국어\"라고 말한 뒤"},
+     {"t": "user", "s": "결제 화면에 쿠폰 입력칸 추가하고 커밋해 줘."},
+     {"t": "term", "lines": ["$ npm install react-hook-form", "$ git commit -m \"feat: add coupon field\""]},
+     {"t": "user", "s": "pnpm 쓰고 커밋은 한국어로 하기로 했잖아…"}
+    ], "outcome": "앱이 바뀌면 처음부터 다시 설명"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "어제 Codex에서 말한 선호가 Hive 지식에 저장됨"},
+     {"t": "user", "s": "결제 화면에 쿠폰 입력칸 추가하고 커밋해 줘."},
+     {"t": "hive", "title": "Hive 지식 · 일치 2건", "list": ["[preference] 패키지 관리자는 pnpm", "[preference] 커밋 메시지는 한국어"]},
+     {"t": "term", "lines": ["$ pnpm add react-hook-form", "$ git commit -m \"feat: 결제 화면에 쿠폰 입력칸 추가\""]}
+    ], "outcome": "첫 요청부터 내 방식대로"},
+    "notes": ["요청마다 지식을 자동으로 함께 전달하는 기능은 Claude Code 전용. Codex·Antigravity에서는 에이전트가 Hive 지침에 따라 직접 조회", "지식은 읽고 고칠 수 있는 Markdown 파일. 비밀 정보와 대화 원문은 저장하지 않음"]},
+   {"id": "usage", "icon": "gauge", "tab": "사용량 보호", "title": "주간 한도를 화요일에 다 쓰지 않게",
+    "lead": "내가 정한 기준 아래로 내려가면, Hive가 새 자동 작업을 시작하기 전에 막습니다.",
+    "before": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "남은 테스트 전부 고치고 문서까지 정리해 줘."},
+     {"t": "agent", "s": "작업을 시작합니다. 테스트 42개 중 9개를 고쳤습니다…"},
+     {"t": "warn", "title": "사용량 한도에 도달", "lines": ["주간 한도가 다시 채워질 때까지 기다려야 합니다"]},
+     {"t": "user", "s": "아직 화요일인데…"}
+    ], "outcome": "작업 중간에 한도가 끝나고 한 주를 기다림"},
+    "after": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "주간 사용량이 20% 남으면 새 작업은 멈추게 해 줘."},
+     {"t": "term", "lines": ["$ hive usage threshold --user-root ~ --host codex --window weekly --stop-remaining-percent 20", "#Codex 주간: 남은 20%에서 중지"]},
+     {"t": "aside", "s": "며칠 뒤, 남은 사용량이 20% 아래로 내려감"},
+     {"t": "hive", "title": "Hive 사용량 보호", "list": ["Codex 주간 남은 18% · 기준 20%", "새 자동 작업을 시작하지 않음"]}
+    ], "outcome": "남은 사용량을 내가 정한 만큼 지킴"},
+    "notes": ["새 설치에서는 자동 중지가 꺼져 있어 기준을 직접 정해야 함", "Claude는 상태 표시줄 연결 뒤 사용한 %로 설정. Antigravity는 기준값 하나, 1.2 사용량 연동은 실제 앱 미검증", "추가 요금이 전혀 나가지 않는다고 보장하지는 않음"]},
+   {"id": "resume", "icon": "history", "tab": "이어 하기", "title": "세션이 끝나도 하던 일을 이어서",
+    "lead": "진행 상황과 다음 단계를 Markdown으로 저장해 두면, 새 세션이 그 기록을 읽고 이어 갑니다.",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "다음 날, 새 세션"},
+     {"t": "user", "s": "어제 하던 결제 작업 이어서 해 줘."},
+     {"t": "agent", "s": "이전 대화를 볼 수 없습니다. 어디까지 했는지 알려 주시겠어요?"},
+     {"t": "user", "s": "어디까지 했더라…"}
+    ], "outcome": "어제 한 일을 기억해 내서 다시 설명"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "어제 끝낼 때 \"진행 저장해 줘\"라고 요청해 둠"},
+     {"t": "user", "s": "어제 하던 결제 작업 이어서 해 줘."},
+     {"t": "hive", "title": "Hive 진행 기록 · RUN-42", "list": ["결제 화면: 5단계 중 3단계 완료", "다음: 쿠폰 코드 검증"]},
+     {"t": "agent", "s": "쿠폰 코드 검증부터 이어서 하겠습니다."}
+    ], "outcome": "기록을 읽고 바로 다음 단계부터"},
+    "notes": ["진행을 저장해 둔 작업만 이어 감(`run` Skill)", "세 앱 모두에 들어 있음. 이 버전에서 실제 앱 확인 기록은 없음"]},
+   {"id": "setup", "icon": "folder-search", "tab": "대화로 프로젝트 설정", "title": "AGENTS.md를 손으로 쓰지 않고",
+    "lead": "에이전트가 저장소를 살펴 언어·도구·명령을 찾고, 제안 하나를 미리 보여 준 뒤 적용합니다.",
+    "before": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "이 저장소에 맞는 AGENTS.md 만들어 줘."},
+     {"t": "term", "lines": ["+ AGENTS.md", "!테스트: npm test"]},
+     {"t": "user", "s": "우리는 pnpm 쓰고 테스트는 just test야. 그리고 내가 써 둔 규칙은 왜 지웠어?"}
+    ], "outcome": "틀린 명령을 고치고 지운 규칙을 되살림"},
+    "after": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "이 저장소 Hive 프로젝트 설정해 줘."},
+     {"t": "hive", "title": "프로젝트 살펴보기 · 내 컴퓨터에서만", "list": ["TypeScript · Next.js · pnpm", "테스트 `just test` · 빌드 `pnpm build`"]},
+     {"t": "agent", "s": "이 내용으로 지침을 만들겠습니다. 미리보기를 확인해 주세요. 직접 쓰신 규칙은 그대로 둡니다."},
+     {"t": "term", "lines": ["#미리보기 승인 뒤 적용 · Hive 표시 밖 내용 유지"]}
+    ], "outcome": "맞는 명령으로, 내 규칙은 그대로"},
+    "notes": ["빈 폴더는 질문을 하나씩, 기존 저장소는 제안 하나", "세 앱 모두에 들어 있음. 이 버전에서 실제 앱 확인 기록은 없음"]},
+   {"id": "update", "icon": "archive-restore", "tab": "되돌릴 수 있는 업데이트", "title": "업데이트가 잘못돼도 이전으로",
+    "lead": "설치·갱신·제거 전에 설정과 바뀔 파일을 먼저 복사합니다. 복원은 미리보기부터 시작합니다.",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "도구 업데이트하고 나서 설정이 이상해. 이전으로 돌릴 수 있어?"},
+     {"t": "agent", "s": "이전 설정 사본이 없어 기억나는 대로 다시 맞춰야 합니다."}
+    ], "outcome": "손으로 하나씩 다시 맞춤"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "hive update 해 줘."},
+     {"t": "term", "lines": ["$ hive update", "#바꾸기 전 사본 저장: ~/hive-backups/<id>", "  설정 · 프로젝트 목록 · ~/.claude/settings.json"]},
+     {"t": "user", "s": "이전 상태로 돌릴 수 있어?"},
+     {"t": "term", "lines": ["$ hive storage backup restore --id <id>", "#복원 미리보기 · 아직 아무것도 바꾸지 않음"]}
+    ], "outcome": "되돌릴 사본이 항상 있음"},
+    "notes": ["지식 전체와 `hive setup` 변경은 백업 범위 밖", "백업 사본은 자동으로 지우지 않음"]},
+   {"id": "commits", "icon": "git-commit-horizontal", "tab": "깔끔한 커밋", "title": "커밋에 AI 공동 작성자 줄 없이",
+    "lead": "Hive 사용자 지침의 기본 규칙으로 커밋과 PR에서 AI 공동 작성자 줄을 뺍니다.",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "로그인 오류 고친 거 커밋해 줘."},
+     {"t": "term", "lines": ["$ git log -1 --format=%B", "fix: 로그인 세션 만료 오류 수정", "", "!Co-Authored-By: Claude <noreply@anthropic.com>"]},
+     {"t": "user", "s": "이 줄은 매번 지워야 해서 번거로워."}
+    ], "outcome": "커밋·PR마다 직접 정리"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "로그인 오류 고친 거 커밋해 줘."},
+     {"t": "term", "lines": ["$ git log -1 --format=%B", "fix: 로그인 세션 만료 오류 수정"]},
+     {"t": "agent", "s": "사용자 설정에 따라 AI 공동 작성자 줄은 넣지 않았습니다."}
+    ], "outcome": "처음부터 내 이름만 남는 기록"},
+    "notes": ["기본값: 켜짐. 커밋과 PR 모두", "바꾸기: `hive setup --scope user --section review`"]}
+  ],
+  "en": [
+   {"id": "memory", "icon": "book-open", "tab": "Memory across apps", "title": "What you told Codex yesterday, Claude Code knows today",
+    "lead": "Preferences and decisions are saved as Markdown knowledge on your computer, and all three apps read the same knowledge.",
+    "memory": ["Package manager: pnpm", "Commit messages: Conventional Commits with a scope"],
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "Yesterday in Codex you said \"we use pnpm and scoped commits\""},
+     {"t": "user", "s": "Add a coupon field to the checkout page and commit it."},
+     {"t": "term", "lines": ["$ npm install react-hook-form", "$ git commit -m \"add coupon field\""]},
+     {"t": "user", "s": "We agreed on pnpm and scoped commits…"}
+    ], "outcome": "Explain everything again whenever you switch apps"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "The preferences from Codex are saved in Hive knowledge"},
+     {"t": "user", "s": "Add a coupon field to the checkout page and commit it."},
+     {"t": "hive", "title": "Hive knowledge · 2 matches", "list": ["[preference] Package manager: pnpm", "[preference] Commit messages: Conventional Commits with a scope"]},
+     {"t": "term", "lines": ["$ pnpm add react-hook-form", "$ git commit -m \"feat(checkout): add coupon field\""]}
+    ], "outcome": "Your way from the first request"},
+    "notes": ["Passing knowledge along with every request is Claude Code only. In Codex and Antigravity the agent looks it up itself, following Hive's guidance", "Knowledge is Markdown you can read and edit. Secrets and raw conversations are never saved"]},
+   {"id": "usage", "icon": "gauge", "tab": "Usage protection", "title": "Don't burn the weekly limit by Tuesday",
+    "lead": "When usage drops below the floor you set, Hive stops new automatic work before it starts.",
+    "before": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "Fix all the remaining tests and tidy up the docs."},
+     {"t": "agent", "s": "Starting. Fixed 9 of 42 tests so far…"},
+     {"t": "warn", "title": "Usage limit reached", "lines": ["Wait until the weekly limit refills"]},
+     {"t": "user", "s": "It's only Tuesday…"}
+    ], "outcome": "The limit runs out mid-task and you wait a week"},
+    "after": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "Stop new work when 20% of the weekly usage is left."},
+     {"t": "term", "lines": ["$ hive usage threshold --user-root ~ --host codex --window weekly --stop-remaining-percent 20", "#Codex weekly: stop at 20% remaining"]},
+     {"t": "aside", "s": "A few days later, remaining usage drops below 20%"},
+     {"t": "hive", "title": "Hive usage protection", "list": ["Codex weekly 18% left · floor 20%", "No new automatic work started"]}
+    ], "outcome": "You keep the usage you chose to keep"},
+    "notes": ["Automatic stops are off on new installs, so you set the floor yourself", "Claude is set in percent used after connecting the status line. Antigravity has one threshold; its 1.2 usage callbacks are not verified in the real app", "This does not guarantee that no extra credits are ever charged"]},
+   {"id": "resume", "icon": "history", "tab": "Pick up where you left off", "title": "Keep going after the session ends",
+    "lead": "Save progress and the next step as Markdown, and a new session reads that record and carries on.",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "Next day, new session"},
+     {"t": "user", "s": "Continue yesterday's checkout work."},
+     {"t": "agent", "s": "I can't see the previous conversation. Can you tell me where you got to?"},
+     {"t": "user", "s": "Where was I…"}
+    ], "outcome": "Remember yesterday's work and explain it again"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "Yesterday you finished with \"save progress\""},
+     {"t": "user", "s": "Continue yesterday's checkout work."},
+     {"t": "hive", "title": "Hive run record · RUN-42", "list": ["Checkout page: 3 of 5 steps done", "Next: validate coupon codes"]},
+     {"t": "agent", "s": "Picking up from coupon code validation."}
+    ], "outcome": "Straight to the next step from the record"},
+    "notes": ["Only work whose progress was saved is resumed (the `run` Skill)", "Included for all three apps. Not checked in the real apps on this version"]},
+   {"id": "setup", "icon": "folder-search", "tab": "Project setup by chat", "title": "No more hand-written AGENTS.md",
+    "lead": "The agent looks through the repository for languages, tools and commands, previews one proposal and then applies it.",
+    "before": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "Write an AGENTS.md for this repository."},
+     {"t": "term", "lines": ["+ AGENTS.md", "!Tests: npm test"]},
+     {"t": "user", "s": "We use pnpm and the tests run with just test. And why did you delete the rules I wrote?"}
+    ], "outcome": "Fix the wrong commands and restore deleted rules"},
+    "after": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "Set up Hive for this repository."},
+     {"t": "hive", "title": "Project scan · on your computer only", "list": ["TypeScript · Next.js · pnpm", "Tests `just test` · build `pnpm build`"]},
+     {"t": "agent", "s": "I'll write the guidance from this. Please check the preview. Your own rules stay as they are."},
+     {"t": "term", "lines": ["#Applied after you approve the preview · text outside Hive markers kept"]}
+    ], "outcome": "The right commands, your rules untouched"},
+    "notes": ["Questions one at a time in an empty folder, one proposal for an existing repository", "Included for all three apps. Not checked in the real apps on this version"]},
+   {"id": "update", "icon": "archive-restore", "tab": "Reversible updates", "title": "Roll back a bad update",
+    "lead": "Before an install, update or uninstall, Hive copies your settings and the files about to change. Restores start with a preview.",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "My settings look wrong after updating the tool. Can we go back?"},
+     {"t": "agent", "s": "There is no copy of the old settings, so we'll have to set them up again from memory."}
+    ], "outcome": "Rebuild settings by hand"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "Run hive update."},
+     {"t": "term", "lines": ["$ hive update", "#Copy saved before changes: ~/hive-backups/<id>", "  settings · project list · ~/.claude/settings.json"]},
+     {"t": "user", "s": "Can we go back to how it was?"},
+     {"t": "term", "lines": ["$ hive storage backup restore --id <id>", "#Restore preview · nothing changed yet"]}
+    ], "outcome": "There is always a copy to go back to"},
+    "notes": ["The backup does not cover your whole knowledge store or changes made with `hive setup`", "Backups are never deleted automatically"]},
+   {"id": "commits", "icon": "git-commit-horizontal", "tab": "Clean commits", "title": "Commits without an AI co-author line",
+    "lead": "A default rule in Hive's user guidance keeps AI co-author lines out of commits and PRs.",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "Commit the login fix."},
+     {"t": "term", "lines": ["$ git log -1 --format=%B", "fix: handle expired login sessions", "", "!Co-Authored-By: Claude <noreply@anthropic.com>"]},
+     {"t": "user", "s": "I have to delete this line every time."}
+    ], "outcome": "Clean up every commit and PR yourself"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "Commit the login fix."},
+     {"t": "term", "lines": ["$ git log -1 --format=%B", "fix: handle expired login sessions"]},
+     {"t": "agent", "s": "As your settings ask, I left out the AI co-author line."}
+    ], "outcome": "Only your name in the history"},
+    "notes": ["On by default, for commits and PRs", "Change it: `hive setup --scope user --section review`"]}
+  ],
+  "ja": [
+   {"id": "memory", "icon": "book-open", "tab": "アプリを変えても残る記憶", "title": "昨日 Codex に伝えたことを、今日の Claude Code が覚えている",
+    "lead": "好みや決定をあなたのコンピューター上の Markdown の知識として保存し、3 つのアプリが同じ知識を読みます。",
+    "memory": ["パッケージマネージャーは pnpm", "コミットメッセージはスコープ付きの Conventional Commits"],
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "昨日 Codex で「pnpm とスコープ付きコミットで」と伝えたあと"},
+     {"t": "user", "s": "決済画面にクーポン入力欄を追加してコミットして。"},
+     {"t": "term", "lines": ["$ npm install react-hook-form", "$ git commit -m \"add coupon field\""]},
+     {"t": "user", "s": "pnpm とスコープ付きコミットにするって決めたよね…"}
+    ], "outcome": "アプリを変えるたびに一から説明"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "Codex で伝えた好みが Hive の知識に保存済み"},
+     {"t": "user", "s": "決済画面にクーポン入力欄を追加してコミットして。"},
+     {"t": "hive", "title": "Hive の知識 · 一致 2 件", "list": ["[preference] パッケージマネージャーは pnpm", "[preference] コミットメッセージはスコープ付きの Conventional Commits"]},
+     {"t": "term", "lines": ["$ pnpm add react-hook-form", "$ git commit -m \"feat(checkout): add coupon field\""]}
+    ], "outcome": "最初の依頼からあなたのやり方で"},
+    "notes": ["依頼のたびに知識を自動で一緒に渡す機能は Claude Code のみ。Codex・Antigravity ではエージェントが Hive の指示に従って自分で検索", "知識は読んで編集できる Markdown ファイル。秘密情報や会話の原文は保存しない"]},
+   {"id": "usage", "icon": "gauge", "tab": "使用量の保護", "title": "週間の上限を火曜日に使い切らないように",
+    "lead": "あなたが決めた基準を下回ると、Hive が新しい自動作業を始める前に止めます。",
+    "before": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "残りのテストを全部直して、ドキュメントも整理して。"},
+     {"t": "agent", "s": "作業を始めます。42 件のテストのうち 9 件を直しました…"},
+     {"t": "warn", "title": "使用量の上限に到達", "lines": ["週間の上限が回復するまで待つ必要があります"]},
+     {"t": "user", "s": "まだ火曜日なのに…"}
+    ], "outcome": "作業の途中で上限が尽き、1 週間待つ"},
+    "after": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "週間の使用量が残り 20% になったら新しい作業は止めて。"},
+     {"t": "term", "lines": ["$ hive usage threshold --user-root ~ --host codex --window weekly --stop-remaining-percent 20", "#Codex 週間: 残り 20% で停止"]},
+     {"t": "aside", "s": "数日後、残りの使用量が 20% を下回る"},
+     {"t": "hive", "title": "Hive 使用量の保護", "list": ["Codex 週間 残り 18% · 基準 20%", "新しい自動作業を開始しない"]}
+    ], "outcome": "残したい分の使用量を守れる"},
+    "notes": ["新規インストールでは自動停止がオフなので、基準は自分で設定", "Claude はステータスラインをつないだあと使用済み % で設定。Antigravity はしきい値 1 つで、1.2 の使用量連携は実際のアプリで未検証", "追加料金がまったく発生しないことは保証しない"]},
+   {"id": "resume", "icon": "history", "tab": "続きから再開", "title": "セッションが終わっても作業の続きを",
+    "lead": "進み具合と次の手順を Markdown に保存しておけば、新しいセッションがその記録を読んで続けます。",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "翌日、新しいセッション"},
+     {"t": "user", "s": "昨日の決済の作業の続きをやって。"},
+     {"t": "agent", "s": "前の会話は見られません。どこまで進んだか教えていただけますか？"},
+     {"t": "user", "s": "どこまでやったっけ…"}
+    ], "outcome": "昨日の作業を思い出して説明し直す"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "aside", "s": "昨日の終わりに「進捗を保存して」と頼んでおいた"},
+     {"t": "user", "s": "昨日の決済の作業の続きをやって。"},
+     {"t": "hive", "title": "Hive の進捗記録 · RUN-42", "list": ["決済画面: 5 手順中 3 手順完了", "次: クーポンコードの検証"]},
+     {"t": "agent", "s": "クーポンコードの検証から続けます。"}
+    ], "outcome": "記録を読んで、すぐ次の手順から"},
+    "notes": ["進捗を保存した作業だけを再開 (`run` Skill)", "3 つのアプリすべてに含まれる。このバージョンでは実際のアプリでの確認記録なし"]},
+   {"id": "setup", "icon": "folder-search", "tab": "会話でプロジェクト設定", "title": "AGENTS.md を手で書かずに",
+    "lead": "エージェントがリポジトリを調べて言語・ツール・コマンドを見つけ、提案を 1 つプレビューしてから適用します。",
+    "before": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "このリポジトリに合う AGENTS.md を作って。"},
+     {"t": "term", "lines": ["+ AGENTS.md", "!テスト: npm test"]},
+     {"t": "user", "s": "うちは pnpm で、テストは just test だよ。それに、書いておいたルールはなぜ消したの？"}
+    ], "outcome": "間違ったコマンドを直し、消えたルールを戻す"},
+    "after": {"app": "codex", "who": "Codex", "items": [
+     {"t": "user", "s": "このリポジトリに Hive のプロジェクト設定をして。"},
+     {"t": "hive", "title": "プロジェクトの確認 · このコンピューター内のみ", "list": ["TypeScript · Next.js · pnpm", "テスト `just test` · ビルド `pnpm build`"]},
+     {"t": "agent", "s": "この内容で指示を作ります。プレビューを確認してください。ご自身で書いたルールはそのまま残します。"},
+     {"t": "term", "lines": ["#プレビュー承認後に適用 · Hive の目印の外側は維持"]}
+    ], "outcome": "正しいコマンドで、自分のルールはそのまま"},
+    "notes": ["空のフォルダーは 1 問ずつ、既存のリポジトリは提案を 1 つ", "3 つのアプリすべてに含まれる。このバージョンでは実際のアプリでの確認記録なし"]},
+   {"id": "update", "icon": "archive-restore", "tab": "元に戻せるアップデート", "title": "アップデートに失敗しても元どおりに",
+    "lead": "インストール・更新・削除の前に、設定と変更されるファイルを先にコピーします。復元はプレビューから始まります。",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "ツールを更新したら設定がおかしい。元に戻せる？"},
+     {"t": "agent", "s": "以前の設定のコピーがないため、覚えている範囲で設定し直す必要があります。"}
+    ], "outcome": "手作業で 1 つずつ設定し直す"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "hive update をして。"},
+     {"t": "term", "lines": ["$ hive update", "#変更前のコピーを保存: ~/hive-backups/<id>", "  設定 · プロジェクト一覧 · ~/.claude/settings.json"]},
+     {"t": "user", "s": "前の状態に戻せる？"},
+     {"t": "term", "lines": ["$ hive storage backup restore --id <id>", "#復元のプレビュー · まだ何も変更していない"]}
+    ], "outcome": "戻せるコピーがいつもある"},
+    "notes": ["知識全体と `hive setup` による変更はバックアップの対象外", "バックアップのコピーは自動で削除しない"]},
+   {"id": "commits", "icon": "git-commit-horizontal", "tab": "すっきりしたコミット", "title": "コミットに AI 共同作成者の行を入れずに",
+    "lead": "Hive のユーザー指示の既定ルールで、コミットと PR から AI 共同作成者の行を外します。",
+    "before": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "ログインの不具合の修正をコミットして。"},
+     {"t": "term", "lines": ["$ git log -1 --format=%B", "fix: handle expired login sessions", "", "!Co-Authored-By: Claude <noreply@anthropic.com>"]},
+     {"t": "user", "s": "この行を毎回消すのが面倒。"}
+    ], "outcome": "コミット・PR のたびに自分で整理"},
+    "after": {"app": "claude", "who": "Claude Code", "items": [
+     {"t": "user", "s": "ログインの不具合の修正をコミットして。"},
+     {"t": "term", "lines": ["$ git log -1 --format=%B", "fix: handle expired login sessions"]},
+     {"t": "agent", "s": "ユーザー設定に従い、AI 共同作成者の行は入れていません。"}
+    ], "outcome": "最初から自分の名前だけが残る履歴"},
+    "notes": ["既定: オン。コミットと PR の両方", "変更: `hive setup --scope user --section review`"]}
+  ]
+ },
+ "apps": {
+  "hosts": [
+   {"id": "codex", "name": "Codex", "brand": "brand-codex-color"},
+   {"id": "claude", "name": "Claude Code", "brand": "brand-claude-color"},
+   {"id": "antigravity", "name": "Gemini Antigravity", "brand": "brand-antigravity-color"}
+  ],
+  "ko": [
+   {"f": "설치와 업데이트", "c": ["verified", "Windows 11 PC 1대"], "cl": ["verified", "Windows 11 PC 1대"], "a": ["verified", "Windows 11 PC 1대"]},
+   {"f": "여러 앱 한 번에 설정", "c": ["works"], "cl": ["works"], "a": ["works", "Antigravity CLI 1.1.7 이상 2.0 미만"]},
+   {"f": "Hive Skill과 프로젝트 지식", "c": ["works"], "cl": ["works", "`/aigent-hive:` 아래"], "a": ["works"]},
+   {"f": "요청마다 지식 자동 전달", "c": ["unsupported"], "cl": ["works"], "a": ["unsupported"]},
+   {"f": "사용량 보호", "c": ["works", "남은 % 기준"], "cl": ["works", "사용한 % 기준, 상태 표시줄 연결 필요, 터미널에서만"], "a": ["works", "남은 % 기준, 기준값 하나, 1.2는 미검증"]},
+   {"f": "작업 중 멈춤", "c": ["works", "Windows 11 x64 Codex 앱만, 선택"], "cl": ["unsupported"], "a": ["unsupported"]},
+   {"f": "새 프로젝트 Skill을 모든 앱에", "c": ["works"], "cl": ["works"], "a": ["unverified", "경로 미검증, 만들지 않고 알림"]}
+  ],
+  "en": [
+   {"f": "Install and update", "c": ["verified", "one Windows 11 PC"], "cl": ["verified", "one Windows 11 PC"], "a": ["verified", "one Windows 11 PC"]},
+   {"f": "Set up several apps at once", "c": ["works"], "cl": ["works"], "a": ["works", "Antigravity CLI 1.1.7 or later, below 2.0"]},
+   {"f": "Hive Skills and project knowledge", "c": ["works"], "cl": ["works", "under `/aigent-hive:`"], "a": ["works"]},
+   {"f": "Knowledge passed with every request", "c": ["unsupported"], "cl": ["works"], "a": ["unsupported"]},
+   {"f": "Usage protection", "c": ["works", "percent remaining"], "cl": ["works", "percent used; needs the status-line connection; terminal only"], "a": ["works", "percent remaining; one threshold; 1.2 unverified"]},
+   {"f": "Stop work mid-run", "c": ["works", "Windows 11 x64 Codex app only, opt-in"], "cl": ["unsupported"], "a": ["unsupported"]},
+   {"f": "New project Skills in every app", "c": ["works"], "cl": ["works"], "a": ["unverified", "path unverified; agents report instead of creating"]}
+  ],
+  "ja": [
+   {"f": "インストールと更新", "c": ["verified", "Windows 11 PC 1 台"], "cl": ["verified", "Windows 11 PC 1 台"], "a": ["verified", "Windows 11 PC 1 台"]},
+   {"f": "複数のアプリを一度に設定", "c": ["works"], "cl": ["works"], "a": ["works", "Antigravity CLI 1.1.7 以上 2.0 未満"]},
+   {"f": "Hive の Skill とプロジェクトの知識", "c": ["works"], "cl": ["works", "`/aigent-hive:` の下"], "a": ["works"]},
+   {"f": "依頼ごとに知識を自動で渡す", "c": ["unsupported"], "cl": ["works"], "a": ["unsupported"]},
+   {"f": "使用量の保護", "c": ["works", "残り % 基準"], "cl": ["works", "使用済み % 基準、ステータスラインの接続が必要、ターミナルのみ"], "a": ["works", "残り % 基準、しきい値 1 つ、1.2 は未検証"]},
+   {"f": "作業中の停止", "c": ["works", "Windows 11 x64 の Codex アプリのみ、任意"], "cl": ["unsupported"], "a": ["unsupported"]},
+   {"f": "新しいプロジェクト Skill をすべてのアプリに", "c": ["works"], "cl": ["works"], "a": ["unverified", "パス未検証、作成せずに通知"]}
+  ],
+  "note": {
+   "ko": "0.16.1 확인 범위: 실제 Codex·Claude Code·Antigravity 설치의 업데이트를 Windows 11 PC 1대에서 확인. Codex 실행 자체, Claude Code 구독 동작, macOS·Linux 실제 앱 업데이트, 실제 앱 안에서 Skill이 보이는지는 아직 증명하지 못했습니다.",
+   "en": "Checked for 0.16.1: updating real Codex, Claude Code and Antigravity installs on one Windows 11 PC. Codex runs themselves, Claude Code subscription behavior, real-app updates on macOS and Linux, and Skills showing inside the real apps are not proven yet.",
+   "ja": "0.16.1 の確認範囲: 実際の Codex・Claude Code・Antigravity のインストールの更新を Windows 11 PC 1 台で確認。Codex の実行そのもの、Claude Code のサブスクリプション動作、macOS・Linux での実際のアプリの更新、実際のアプリ内で Skill が表示されるかはまだ証明していません。"
+  }
+ },
+ "faq": {
+  "ko": [
+   {"icon": "layers", "q": "쓰던 AI 앱을 바꿔야 하나요?", "a": "아니요. Hive가 Codex·Claude Code·Antigravity 위에 얹힙니다.", "more": "모델과 작업 실행은 각 앱이 그대로 맡고, Hive는 지식·설정·사용량 보호·업데이트만 관리합니다. 여러 앱을 한 번의 설정으로 함께 고를 수 있습니다."},
+   {"icon": "shield-check", "q": "비용이 드나요? API 키가 필요한가요?", "a": "Hive는 무료 오픈 소스(Apache-2.0)이고 API 키를 묻지 않습니다.", "more": "지금 쓰는 AI 앱의 구독 로그인 그대로 동작하고, 모델 회사 API를 직접 부르지 않습니다. 각 앱 구독 요금은 그대로입니다."},
+   {"icon": "hard-drive", "q": "내 지식과 설정은 어디에 저장되나요?", "a": "내 컴퓨터의 텍스트 파일입니다.", "more": "지식과 설정은 Markdown·YAML·TOML 파일이라 직접 읽고 고칠 수 있습니다. 검색 색인은 언제든 다시 만들 수 있습니다. Discord 알림 같은 외부 연결은 따로 동의할 때만 씁니다."},
+   {"icon": "gauge", "q": "구독 한도를 모르는 사이 다 써 버리지 않을까요?", "a": "기준을 정해 두면 Hive가 새 자동 작업을 시작 전에 막습니다.", "more": "앱마다 5시간 한도와 주간 한도를 따로 정할 수 있습니다. 새 설치에서는 자동 중지가 꺼져 있어 직접 켜야 합니다. 추가 요금이 전혀 나가지 않는다고 보장하지는 않습니다."},
+   {"icon": "archive-restore", "q": "업데이트가 잘못되면 되돌릴 수 있나요?", "a": "바꾸기 전에 사본을 만들고, 복원은 미리보기부터 합니다.", "more": "설치·갱신·제거 전에 설정·프로젝트 목록·바뀔 파일을 `~/hive-backups`에 복사합니다. `hive storage backup list`로 보고 `hive storage backup restore --id <id>`로 복원을 미리 봅니다. 지식 전체와 `hive setup` 변경은 백업 범위 밖입니다."},
+   {"icon": "refresh-cw", "q": "다른 컴퓨터에서도 같은 기억을 쓸 수 있나요?", "a": "지식을 파일 하나로 묶어 옮길 수 있습니다.", "more": "`.hivekb` 묶음에는 확인값이 붙고, 가져올 때 미리보기와 충돌 검토를 거칩니다. 비밀 정보·검색 색인·절대 경로는 넣지 않습니다."},
+   {"icon": "terminal", "q": "설치에 무엇이 필요한가요?", "a": "macOS·Windows·Linux 중 하나면 됩니다.", "more": "npm으로 설치할 때만 Node.js와 npm이 필요합니다. curl·PowerShell·명령 프롬프트 설치는 필요 없습니다. 설치된 `hive`는 혼자 실행되는 프로그램입니다."},
+   {"icon": "rotate-ccw", "q": "그만 쓰고 싶으면요?", "a": "`hive uninstall --dry-run`으로 먼저 미리 봅니다.", "more": "프로그램을 지워도 다시 설치할 때를 위해 설정·지식·기록·프로젝트 자료는 남습니다."}
+  ],
+  "en": [
+   {"icon": "layers", "q": "Do I have to change the AI apps I use?", "a": "No. Hive sits on top of Codex, Claude Code and Antigravity.", "more": "Each app keeps running its own models and work. Hive only manages knowledge, settings, usage protection and updates. You can pick several apps in one setup."},
+   {"icon": "shield-check", "q": "Does it cost anything? Do I need an API key?", "a": "Hive is free and open source (Apache-2.0), and it never asks for an API key.", "more": "It works with the subscription login of the AI apps you already use and never calls a model provider's API itself. Your app subscriptions stay as they are."},
+   {"icon": "hard-drive", "q": "Where are my knowledge and settings stored?", "a": "In text files on your computer.", "more": "Knowledge and settings are Markdown, YAML and TOML files you can read and edit. The search index can be rebuilt at any time. External connections such as Discord notices are used only with your separate consent."},
+   {"icon": "gauge", "q": "Could I burn through my subscription limit without noticing?", "a": "Set a floor and Hive stops new automatic work before it starts.", "more": "Each app can have separate floors for the 5-hour and weekly limits. Automatic stops are off on new installs, so you turn them on yourself. This does not guarantee that no extra credits are ever charged."},
+   {"icon": "archive-restore", "q": "Can I roll back a bad update?", "a": "Hive makes a copy before changing anything, and restores start with a preview.", "more": "Before an install, update or uninstall, Hive copies your settings, the project list and the files about to change to `~/hive-backups`. List them with `hive storage backup list` and preview a restore with `hive storage backup restore --id <id>`. The backup does not cover your whole knowledge store or changes made with `hive setup`."},
+   {"icon": "refresh-cw", "q": "Can I use the same memory on another computer?", "a": "You can move your knowledge as a single file.", "more": "A `.hivekb` bundle carries checksums, and importing goes through a preview and a conflict review. Secrets, search indexes and absolute paths are never included."},
+   {"icon": "terminal", "q": "What do I need to install it?", "a": "macOS, Windows or Linux.", "more": "Only the npm method needs Node.js and npm; the curl, PowerShell and Command Prompt installers don't. The installed `hive` is a standalone program."},
+   {"icon": "rotate-ccw", "q": "What if I want to stop using it?", "a": "Preview with `hive uninstall --dry-run` first.", "more": "Removing the program keeps your settings, knowledge, history and project data for a later reinstall."}
+  ],
+  "ja": [
+   {"icon": "layers", "q": "使っている AI アプリを変える必要はありますか？", "a": "いいえ。Hive は Codex・Claude Code・Antigravity に重ねて使います。", "more": "モデルや作業の実行はこれまでどおり各アプリが担当し、Hive は知識・設定・使用量の保護・アップデートだけを管理します。一度の設定で複数のアプリを選べます。"},
+   {"icon": "shield-check", "q": "費用はかかりますか？ API キーは必要ですか？", "a": "Hive は無料のオープンソース (Apache-2.0) で、API キーを求めることはありません。", "more": "いま使っている AI アプリのサブスクリプションのログインのまま動き、モデル提供元の API を自分で呼び出すことはありません。各アプリのサブスクリプション料金はそのままです。"},
+   {"icon": "hard-drive", "q": "知識や設定はどこに保存されますか？", "a": "あなたのコンピューター上のテキストファイルです。", "more": "知識と設定は Markdown・YAML・TOML のファイルなので、直接読んで編集できます。検索インデックスはいつでも作り直せます。Discord 通知などの外部接続は、別途同意したときだけ使います。"},
+   {"icon": "gauge", "q": "気づかないうちにサブスクリプションの上限を使い切りませんか？", "a": "基準を決めておけば、Hive が新しい自動作業を始める前に止めます。", "more": "アプリごとに 5 時間の上限と週間の上限を別々に決められます。新規インストールでは自動停止がオフなので、自分でオンにします。追加料金がまったく発生しないことは保証しません。"},
+   {"icon": "archive-restore", "q": "アップデートに失敗したら元に戻せますか？", "a": "変更の前にコピーを作り、復元はプレビューから始めます。", "more": "インストール・更新・削除の前に、設定・プロジェクト一覧・変更されるファイルを `~/hive-backups` にコピーします。`hive storage backup list` で確認し、`hive storage backup restore --id <id>` で復元をプレビューします。知識全体と `hive setup` による変更は対象外です。"},
+   {"icon": "refresh-cw", "q": "別のコンピューターでも同じ記憶を使えますか？", "a": "知識を 1 つのファイルにまとめて移せます。", "more": "`.hivekb` にはチェックサムが付き、取り込むときはプレビューと競合の確認を行います。秘密情報・検索インデックス・絶対パスは含めません。"},
+   {"icon": "terminal", "q": "インストールに何が必要ですか？", "a": "macOS・Windows・Linux のいずれかがあれば使えます。", "more": "Node.js と npm が必要なのは npm でのインストールだけで、curl・PowerShell・コマンドプロンプトのインストーラーでは不要です。インストールされた `hive` は単体で動くプログラムです。"},
+   {"icon": "rotate-ccw", "q": "使うのをやめたいときは？", "a": "まず `hive uninstall --dry-run` でプレビューします。", "more": "プログラムを削除しても、再インストールに備えて設定・知識・履歴・プロジェクトのデータは残ります。"}
+  ]
+ }
+}

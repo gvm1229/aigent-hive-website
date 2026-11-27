@@ -1,0 +1,23 @@
+name: release-content
+
+# Daily check: npm `aigent-hive` latest stable must have content/releases/<version>.json.
+# A failure only reports the gap; builds and deploys are not blocked.
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare npm latest with release content files
+        run: python scripts/check_npm_release.py
