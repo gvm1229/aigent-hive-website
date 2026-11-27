@@ -1,0 +1,23 @@
+# Generated from a read-only active-host capability probe.
+# evidence_digest binds this normalized object except the evidence_digest field itself.
+schema_version: 1
+host: "claude"
+host_version: "2.1.330"
+surface: "cli"
+detection: "unknown"
+external_runtime: null
+resolved_owner: "host-native"
+capabilities:
+  continuous-loop: unverified
+  independent-judge: unverified
+  instructions: unverified
+  persistent-role-binding: unverified
+  simple-question-isolation: unverified
+  subagents: unverified
+  usage-sensor: unverified
+evidence_digest: "sha256:701309ef427d4a4110332f3aa9f3df6e9b322c076d76aa673e85426b60c22e00"
+evidence:
+  -   digest: sha256:82583a09bc87d9e3b2eb7e18d78f398e0a46fe28ea8c59f5118cee0ba46e4b76
+      locator: hive:project-setup:no-runtime-qualification
+      outcome: unavailable
+      source: host-catalog

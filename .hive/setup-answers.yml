@@ -1,0 +1,259 @@
+# Generated from setup answers. Change values through a validated Hive reconfigure action.
+schema_version: 2
+project_name: "aigent-hive-website"
+project_identity: "aigent-hive-website"
+setup_mode: "expedited"
+project_kind: "coding"
+primary_host: "claude"
+usage_stop_remaining_percent: 40
+elevated_judge_quorum: "2/3"
+critical_judge_quorum: "3/3+human"
+compact_layout:
+  true
+project_profile:
+  languages:
+  - name: HTML
+    confidence: high
+    evidence:
+    - src/index.html
+  frameworks: []
+  package_managers: []
+  test_tools: []
+  commands: {}
+  structure: []
+  category: web
+persistent_roles:
+  []
+knowledge_include_paths:
+  []
+knowledge_exclude_paths:
+  - .env
+  - '**/.env'
+  - '**/.env.*'
+  - '**/credentials*'
+  - '**/secrets/**'
+root_knowledge_promotion_categories:
+  []
+confidential_knowledge_categories:
+  []
+user_store_binding: ""
+approved_optional_skills:
+  []
+approved_fallback_hooks:
+  []
+preference_decisions:
+  /approved_fallback_hooks:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  /approved_optional_skills:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  /confidential_knowledge_categories:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  /critical_judge_quorum:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:1b154043f2e862222da977f6bfaa87684ab53ebaa23ac4c1bc7bd9667427b036
+  /elevated_judge_quorum:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:3684165863577be7435065815a043cf35ad7052de39c1623d5974b155d299a48
+  /interface_language:
+    origin: inherited
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:55f416a6548d5a418ab1ead53bec55166ca24fcc86ff82c0ae3bf4c4289fb92f
+    inherited_from:
+      scope: user
+      key: /interface_language
+  /knowledge_exclude_paths:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:4f6bdb71c5f52052ef3173728a1c2a26af1245b6eb29a8e3350c9d0ad0681800
+  /knowledge_include_paths:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  /persistent_roles:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  /persona:
+    origin: inherited
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:6da997fffc4942da21246e53c0a6e4587a7ce1583280333ebab1c40d2bc8e8f5
+    inherited_from:
+      scope: user
+      key: /persona
+  /primary_host:
+    origin: external-change
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:389432cbf83f3d1b64029a75864ec96f8fd06451b4c99d7b28385d395d480bfa
+  /project_identity:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:86df4c334ebbad467125de0fcdbf2fd4116b699b7f9d1142066415064c5996fa
+  /project_kind:
+    origin: external-change
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:ac34c4a367830d919e1206c4190bf4d642e7437485048e7130ade630c56b5b1a
+  /project_name:
+    origin: external-change
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:86df4c334ebbad467125de0fcdbf2fd4116b699b7f9d1142066415064c5996fa
+  /project_profile:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:6eb8552c32077edddfed828fbe227bbf4039b5d2158fdc11326d2a0520d2648d
+  /root_knowledge_promotion_categories:
+    origin: default
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  /setup_mode:
+    origin: external-change
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:54e4fc66d52ec79aa98224db729c64e1bd4e23d4035500ffa38f85d7ee9c906c
+  /skills:
+    origin: inherited
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:89100cbab725a72b39714d2de99c10cb4514ada40b928eb4d43083ff01ab8c2b
+    inherited_from:
+      scope: user
+      key: /project_defaults/skills
+  /usage_stop_remaining_percent:
+    origin: inherited
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:26a70ee5624d5c566d80524650f0cd955eeb5986cad9e50bab91b830596899e3
+    inherited_from:
+      scope: user
+      key: /usage_guard/stop_remaining_percent
+  /wiki:
+    origin: inherited
+    input_channel: agent
+    scope: project
+    question_id: null
+    question_revision: null
+    policy_version: 0.16.1
+    changed_in_version: 0.16.1
+    decided_at: null
+    value_digest: sha256:9032c83ff09a89ffc882758fc55fc4f921a0bae3cc62ca2fcaf0c3b54e198710
+    inherited_from:
+      scope: user
+      key: /wiki

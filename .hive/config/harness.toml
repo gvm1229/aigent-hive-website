@@ -1,0 +1,68 @@
+schema_version = 1
+harness_version = "0.16.1"
+source_release_version = "0.16.1"
+project_name = "aigent-hive-website"
+project_kind = "coding"
+primary_host = "claude"
+external_capability_detection = "unknown"
+resolved_owner = "host-native"
+resolution_evidence_digest = "sha256:701309ef427d4a4110332f3aa9f3df6e9b322c076d76aa673e85426b60c22e00"
+usage_stop_remaining_percent = 40
+elevated_judge_quorum = "2/3"
+critical_judge_quorum = "3/3+human"
+
+# Optional Skills are inert until each entry is explicitly approved.
+approved_optional_skills_file = ".hive/config/approved-skills.yml"
+capability_resolution_file = ".hive/config/capability-resolution.yml"
+project_skill_policy_version = 1
+setup_mode = "expedited"
+preference_provenance = "global-inherited"
+interface_language = "ko"
+wiki_enabled = true
+wiki_backend = "markdown"
+wiki_language = "both"
+persona_id = "strict"
+usage_guard_enabled = true
+codexbar_fallback_enabled = false
+discord_guard_enabled = true
+discord_message_fields = ["remaining-usage", "project", "request", "progress", "host", "resume"]
+selected_project_skills = ["aither", "amend-directive", "apollon", "artemis", "athena", "code-polish", "demeter", "eileithyia", "hades", "hephaistos", "humanize-kor", "judge", "knowledge-capture", "knowledge-manage", "knowledge-recall", "multi-goal", "poseidon", "product-update", "project-refresh", "prompt-refine", "quick-answer", "research-best-practices", "run", "ship", "team-execution", "usage-guard", "verified-workflow"]
+discord_webhook_url_env = "AIGENT_HIVE_DISCORD_WEBHOOK_URL"
+role_seed_file = ".hive/config/role-seeds.yml"
+knowledge_scope_file = ".hive/config/knowledge-scope.yml"
+
+[skill_providers]
+schema_version = 1
+product_version = "0.16.1"
+provider = "aigent-hive:claude"
+
+[skill_providers.skills]
+aither = "sha256:835f536f3cb9495775d6c5c5724d9472f61c3bf41a809d931aeefe7b906ca41e"
+amend-directive = "sha256:af1c1abdadd35b4d4e541114e43be4308ee18fe8d8088dc8c5aeb8a5010bef01"
+apollon = "sha256:e3902daf727601bbd76b99ae123ae0cc07ab6c534a8cd25abf3e326f9f2f0fac"
+artemis = "sha256:cad3df4e8a5dc474c804a176bf828af44e852b962c56c2b44bc74899a86fe4ad"
+athena = "sha256:a4cad0d97b2992e642cccba79d553b144f77713328936f934776fd57cf9f6f04"
+code-polish = "sha256:36922e13eaabde8dc3e4bf72e09c37b2d3e94c2ba22d0b1c5e678e6d16fb79dc"
+demeter = "sha256:4311f8b3d992d370d2150de2d2f171b6dfee9f8aeb79f036795b4ec8c0529d58"
+eileithyia = "sha256:3f36f7115ad3541a8c9139b91405ca9b0a41da549fc3fe7657f98902c413d7d6"
+hades = "sha256:7e16faa75cf7c2ef44dda499178b089c1cbebfb2c1a88b00fb6ca930541a3b9a"
+hephaistos = "sha256:2bb19443f9400dc330865841e3bb2ee87879435d9f2c6bfd70a3af59b02525d6"
+humanize-kor = "sha256:fe32802f4e66120b0f61948d015750a8c4774d8e18f52513438b121faa9ce740"
+judge = "sha256:d933ac3d3848a7d7df33f75a40cdc946e2e8d535ac12b23031326956ce9540dd"
+knowledge-capture = "sha256:74b7dcf78929ac8a88b2b8f0ea14593c55622f236f3365bb53a330b2d737b474"
+knowledge-manage = "sha256:bc8f03e627db41fe977624f98ff792d5ffaf943ff203cc350101924976d7fd5f"
+knowledge-recall = "sha256:ae5ff3427e22b1feecd4f9da3d3d2e05a8e1421be15fa5aad8f04051784c36ae"
+multi-goal = "sha256:a8deab9ef2d21f7670a91cca9d3758c9d1dd63b3936999c92c97de5abc236dd6"
+poseidon = "sha256:3b92abb60f1267a25c1b41b23799a5c55c21a98bc49237e89d59fe50e9b82e9b"
+product-update = "sha256:243a44f9cad26916ebdca45637bcf4b34c7d69b129a4c7e638ad9ddf34d3e3be"
+project-refresh = "sha256:7af2b1a00f98ca4595840ee0bc20ee7d2d2209677e7e06d3f0ed44967a8d2112"
+prompt-refine = "sha256:94fc06044818dcec304e7a95b625fd88a9ec087a135d24fb2f7a3a6837fdbbe8"
+quick-answer = "sha256:1f9616a9170899aaa57600054dd48b0937d9f7dc5ea6b82e679564cfeae5c94f"
+research-best-practices = "sha256:2e2492b76babaae222a5edb224e1521532eb0f7c53b00275dba4d27c6eb878c3"
+run = "sha256:d4fe236b7d88015de259f300895cee65054f3af103995f0af2d27074eaf49ac5"
+ship = "sha256:060f1b433b8d6b33c9e9d72d119425b05d2bd972a2e194cf220721f88d068069"
+team-execution = "sha256:aecb4ee083c5bff2a89f911fd36e5b3f7ba116036e31d0c17917a1f558c86a82"
+usage-guard = "sha256:7c27611072eef630c4d718251b6366a6081292d3c472d15af7535cc17c280c78"
+verified-workflow = "sha256:68393e6c745feb18a08858f74d30ee0960be424075ea3e9f9f996cfb642c2504"
+
+[skill_providers.local_skills]
