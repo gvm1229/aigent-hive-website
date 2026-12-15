@@ -37,6 +37,7 @@ PAGE_CSS = """
 .help-steps > li { position: relative; padding: 0 0 48px 52px; scroll-margin-top: calc(var(--nav-h) + 16px); }
 .help-steps > li::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: 8px; width: 1px; background: var(--line-strong); }
 .help-steps > li:last-child::before { display: none; }
+.help-steps > li:last-child { padding-bottom: 0; }
 .help-steps .n { position: absolute; left: 0; top: 2px; width: 31px; height: 31px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--well); border: 1px solid var(--line-strong); font-size: 14px; font-weight: 700; color: var(--head); font-variant-numeric: tabular-nums; }
 .help-steps > li.is-case .n, .help-steps > li:target .n { background: var(--accent); color: var(--on-accent); border-color: var(--accent-edge); }
 .help-steps h2 { font-size: 24px; line-height: 1.4; }

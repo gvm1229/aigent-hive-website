@@ -11,10 +11,13 @@ import json
 import build as site
 
 CSS = """
-/* Starlight-style guide layout: sidebar, content, "On this page". */
-.doc { display: grid; grid-template-columns: 18.75rem minmax(0, 1fr) 16rem; min-height: calc(100vh - var(--nav-h)); }
-.doc.no-toc { grid-template-columns: 18.75rem minmax(0, 1fr); }
-.side { position: sticky; top: var(--nav-h); align-self: start; height: calc(100vh - var(--nav-h)); overflow-y: auto; padding: 24px 16px 40px; background: var(--surface); border-right: 1px solid var(--line); }
+/* Starlight-style guide layout. On wide screens the sidebar is fixed to the window from the
+   header to the bottom edge, so it never scrolls away; the content and the footer sit to its
+   right. On phones the sidebar is hidden and the header menu takes over. */
+:root { --side-w: 18.75rem; }
+.doc { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; min-height: calc(100vh - var(--nav-h)); padding-left: var(--side-w); }
+.doc.no-toc { grid-template-columns: minmax(0, 1fr); }
+.side { position: fixed; top: var(--nav-h); bottom: 0; left: 0; z-index: 10; width: var(--side-w); overflow-y: auto; overscroll-behavior: contain; padding: 24px 16px 40px; background: var(--surface); border-right: 1px solid var(--line); }
 .side h2 { font-size: 15px; margin: 8px 8px 6px; color: var(--head); }
 .side h2 + ul { margin-bottom: 20px; }
 .side a { display: block; padding: 6px 10px; border-radius: var(--r-btn); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -22,7 +25,7 @@ CSS = """
 .side a[aria-current="page"] { background: var(--well); color: var(--accent-text); }
 .side ol { display: none; margin: 4px 0 4px 18px; padding-left: 8px; border-left: 1px solid var(--line); }
 .side ol a { font-size: 14px; font-weight: 500; padding: 5px 10px; color: var(--muted); }
-.doc-main { min-width: 0; padding: 48px clamp(24px, 4vw, 64px) 80px; }
+.doc-main { min-width: 0; padding: 48px clamp(24px, 4vw, 64px) 56px; }
 .doc.no-toc .doc-main { max-width: 64rem; }
 .doc-main > h1 { font-size: 35px; line-height: 1.2; }
 .doc-main > .lead { margin-top: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
@@ -31,15 +34,18 @@ CSS = """
 .toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--muted); text-decoration: none; line-height: 1.5; }
 .toc a:hover { color: var(--head); }
 .toc a.is-case { color: var(--accent-text); font-weight: 700; }
+.has-side .foot { margin-top: 0; margin-left: var(--side-w); }
 @media (max-width: 1150px) {
-  .doc { grid-template-columns: 16rem minmax(0, 1fr); }
+  :root { --side-w: 16rem; }
+  .doc, .doc.no-toc { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
   .side ol { display: block; }
 }
 @media (max-width: 800px) {
-  .doc, .doc.no-toc { grid-template-columns: 1fr; }
+  .doc, .doc.no-toc { padding-left: 0; }
   .side { display: none; }
-  .doc-main { padding: 32px 16px 64px; }
+  .has-side .foot { margin-left: 0; }
+  .doc-main { padding: 32px 16px 48px; }
 }
 """
 
@@ -122,7 +128,7 @@ def page(*, lang: str, current: str, slug: str, icons: dict, css: str, js: str, 
 {jp_font}
 <style>{css}{CSS}{extra_css}</style>
 </head>
-<body>
+<body class="has-side">
 <a class="skip" href="#main">{esc(ui["skip"])}</a>
 <header class="top">
   <div class="wrap top-in">
