@@ -36,6 +36,7 @@ LANGS = ("ko", "en", "ja")
 LANG_NAMES = {"ko": "한국어", "en": "English", "ja": "日本語"}
 LANG_PATH = {"en": "", "ko": "ko/", "ja": "ja/"}
 SITE_URL = "https://aigent-hive-website.vercel.app/"
+REPO = "https://github.com/gvm1229/aigent-hive"
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 TYPES = ("new", "improved", "fix")
 STATUS_ICON = {"verified": "check-check", "works": "check", "unverified": "circle-dashed", "unsupported": "minus"}
@@ -69,6 +70,27 @@ def check_scenes(scenes: object, where: str) -> None:
             for key in ("id", "tab", "title", "lead", "before", "after", "notes"):
                 if key not in s:
                     raise ContentError(f"{where}.{lang}.{s.get('id')}: missing {key}")
+
+
+def top_nav(lang: str, ui: dict, icon, current: str | None = None) -> str:
+    """Header links to the site's pages: the update guide, the developer docs and GitHub releases."""
+    base = "/" + LANG_PATH[lang]
+    pages = (("guide", base + "update/", ui["navGuide"]), ("docs", base + "docs/", ui["navDocs"]))
+    items = "".join(
+        f'<li><a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{esc(label)}</a></li>'
+        for key, href, label in pages
+    )
+    return items + f'<li><a href="{REPO}/releases">{esc(ui["navReleases"])}{icon("external-link")}</a></li>'
+
+
+def apps_table(apps: dict, version: str) -> dict:
+    """The apps table for a site version: the newest entry in apps["versions"] at or below it.
+
+    A table prepared for an upcoming release waits there and shows once that release's file is
+    added; before that the base table is used.
+    """
+    ready = [k for k in apps.get("versions", {}) if vkey(k) <= vkey(version)]
+    return apps["versions"][max(ready, key=vkey)] if ready else apps
 
 
 def load_releases() -> list[dict]:
@@ -284,11 +306,7 @@ class Page:
 
     def header(self) -> str:
         t = self.t
-        nav = "".join(
-            f'<li><a href="#{sid}">{esc(t[key])}</a></li>'
-            for sid, key in (("upgrade", "navUpgrade"), ("compare", "navCompare"), ("apps", "navApps"),
-                             ("faq", "navFaq"), ("install", "navInstall"))
-        )
+        nav = top_nav(self.lang, t, self.i)
         langs = "".join(
             f'<li><a href="{self.href(code)}" hreflang="{code}" lang="{code}" data-lang="{code}"'
             f'{" aria-current=\"true\"" if code == self.lang else ""}>{LANG_NAMES[code]}</a></li>'
@@ -483,8 +501,9 @@ class Page:
         t = self.t
         hosts = self.site["apps"]["hosts"]
         head = "".join(f'<th scope="col"><span class="hcell">{self.brand(h["id"])}{esc(h["name"])}</span></th>' for h in hosts)
+        table = apps_table(self.site["apps"], self.v)
         rows = []
-        for row in self.site["apps"][self.lang]:
+        for row in table[self.lang]:
             cells = []
             for key in ("c", "cl", "a"):
                 status, *note = row[key]
@@ -507,7 +526,7 @@ class Page:
       <thead><tr><th scope="col">{esc(t["appsFeature"])}</th>{head}</tr></thead>
       <tbody>{"".join(rows)}</tbody></table></div>
     <ul class="legend">{legend}</ul>
-    <div class="callout"><span class="bar" aria-hidden="true"></span>{self.i("triangle-alert")}<div><b>{esc(t["appsNoteTitle"])}</b><p>{esc(self.site["apps"]["note"][self.lang])}</p></div></div>
+    <div class="callout"><span class="bar" aria-hidden="true"></span>{self.i("triangle-alert")}<div><b>{esc(t["appsNoteTitle"])}</b><p>{esc(table["note"][self.lang])}</p></div></div>
   </div>
 </section>"""
 
@@ -629,6 +648,16 @@ def main() -> int:
         for key in ("ui", "faq", "intro"):
             need_langs(site.get(key), f"content/site.json.{key}")
         need_langs(site["apps"], "content/site.json.apps")
+        for ver, table in site["apps"].get("versions", {}).items():
+            need_langs(table, f"content/site.json.apps.versions.{ver}")
+            need_langs(table["note"], f"content/site.json.apps.versions.{ver}.note")
+            for lang in LANGS:
+                if len(table[lang]) != len(site["apps"][lang]):
+                    raise ContentError(f"apps.versions.{ver}.{lang}: row count differs from the base table")
+                for row in table[lang]:
+                    for key in ("c", "cl", "a"):
+                        if row[key][0] not in STATUS_ICON:
+                            raise ContentError(f"apps.versions.{ver}.{lang}: unknown status {row[key][0]!r}")
         check_scenes(site["intro"], "content/site.json.intro")
         icons = load_icons()
         css_a = (SRC / "style.css").read_text(encoding="utf-8")
@@ -647,6 +676,9 @@ def main() -> int:
         import update_page  # the update help page (OV170-103 in aigent-hive)
 
         written += update_page.build(icons, css_a, js, releases[0]["version"])
+        import docs_page  # the developer docs index
+
+        written += docs_page.build(icons, css_a, js, releases[0]["version"])
         (DIST / "assets").mkdir(parents=True, exist_ok=True)
         for name in ("hive-logo-64.png", "hive-logo-192.png"):
             shutil.copyfile(ASSETS / name, DIST / "assets" / name)

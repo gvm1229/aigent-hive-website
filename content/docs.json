@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "branch": "main",
+  "groups": [
+    {
+      "id": "start",
+      "title": {
+        "ko": "시작하기",
+        "en": "Getting started",
+        "ja": "はじめに"
+      },
+      "items": [
+        {
+          "path": "README.md",
+          "ko": [
+            "저장소 소개",
+            "Hive가 무엇이고 무엇을 하는지, 설치 방법"
+          ],
+          "en": [
+            "Repository overview",
+            "What Hive is, what it does and how to install it"
+          ],
+          "ja": [
+            "リポジトリの紹介",
+            "Hive とは何か、何をするか、インストール方法"
+          ]
+        },
+        {
+          "path": "docs/guides/development.md",
+          "ko": [
+            "개발과 검증",
+            "소스에서 빌드하고 시험을 돌리는 방법"
+          ],
+          "en": [
+            "Develop and verify",
+            "Build from source and run the checks"
+          ],
+          "ja": [
+            "開発と検証",
+            "ソースからビルドしてテストを実行する方法"
+          ]
+        },
+        {
+          "path": "AGENTS.md",
+          "ko": [
+            "저장소 규칙",
+            "기여하는 사람과 AI 에이전트가 따르는 규칙"
+          ],
+          "en": [
+            "Repository rules",
+            "The rules contributors and AI agents follow"
+          ],
+          "ja": [
+            "リポジトリのルール",
+            "貢献者と AI エージェントが従うルール"
+          ]
+        },
+        {
+          "path": "docs/guides/commit-rules.md",
+          "ko": [
+            "커밋 규칙",
+            "커밋 메시지를 쓰는 방법"
+          ],
+          "en": [
+            "Commit rules",
+            "How commit messages are written"
+          ],
+          "ja": [
+            "コミットのルール",
+            "コミットメッセージの書き方"
+          ]
+        },
+        {
+          "path": "docs/guides/branching-rules.md",
+          "ko": [
+            "브랜치 규칙",
+            "브랜치 이름과 합치는 순서"
+          ],
+          "en": [
+            "Branch rules",
+            "Branch names and the merge order"
+          ],
+          "ja": [
+            "ブランチのルール",
+            "ブランチ名とマージの順序"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "title": {
+        "ko": "구조",
+        "en": "Architecture",
+        "ja": "構造"
+      },
+      "items": [
+        {
+          "path": "docs/architecture/README.md",
+          "ko": [
+            "구조 안내",
+            "지금 동작하는 구조와 신뢰 경계 문서 목록"
+          ],
+          "en": [
+            "Architecture index",
+            "How Hive works today and where its trust boundaries are"
+          ],
+          "ja": [
+            "構造の案内",
+            "現在の仕組みと信頼境界のドキュメント一覧"
+          ]
+        },
+        {
+          "path": "docs/architecture/source-layout.md",
+          "ko": [
+            "소스 구조",
+            "폴더와 crate가 맡는 일"
+          ],
+          "en": [
+            "Source layout",
+            "What each folder and crate is for"
+          ],
+          "ja": [
+            "ソースの構成",
+            "各フォルダーと crate の役割"
+          ]
+        },
+        {
+          "path": "docs/architecture/release-update-trust-boundary.md",
+          "ko": [
+            "출시와 업데이트 신뢰 경계",
+            "출시 파일을 어떻게 검증하고 업데이트하는지"
+          ],
+          "en": [
+            "Release and update trust",
+            "How release files are verified and updated"
+          ],
+          "ja": [
+            "リリースと更新の信頼境界",
+            "リリースファイルの検証と更新の方法"
+          ]
+        },
+        {
+          "path": "docs/architecture/hook-consent.md",
+          "ko": [
+            "훅 동의 규약",
+            "AI 앱 훅을 언제 어떻게 켜는지"
+          ],
+          "en": [
+            "Hook consent",
+            "When and how AI app hooks are turned on"
+          ],
+          "ja": [
+            "フックの同意",
+            "AI アプリのフックをいつどう有効にするか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": {
+        "ko": "결정",
+        "en": "Decisions",
+        "ja": "決定"
+      },
+      "items": [
+        {
+          "path": "docs/decisions/README.md",
+          "ko": [
+            "결정 기록",
+            "제품 결정과 그 이유(ADR)"
+          ],
+          "en": [
+            "Decision records",
+            "Product decisions and why they were made (ADRs)"
+          ],
+          "ja": [
+            "決定の記録",
+            "製品の決定とその理由 (ADR)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "title": {
+        "ko": "시험과 출시",
+        "en": "Testing and releases",
+        "ja": "テストとリリース"
+      },
+      "items": [
+        {
+          "path": "docs/guides/test-lanes.md",
+          "ko": [
+            "시험 묶음",
+            "어떤 시험을 언제 돌리는지"
+          ],
+          "en": [
+            "Test lanes",
+            "Which checks run when"
+          ],
+          "ja": [
+            "テストのまとまり",
+            "どのテストをいつ実行するか"
+          ]
+        },
+        {
+          "path": "docs/guides/release-update.md",
+          "ko": [
+            "출시와 업데이트 운영",
+            "출시 파일을 검증하고 배포하는 절차"
+          ],
+          "en": [
+            "Release and update operations",
+            "How releases are checked and shipped"
+          ],
+          "ja": [
+            "リリースと更新の運用",
+            "リリースを検証して配布する手順"
+          ]
+        },
+        {
+          "path": "docs/01-index.md",
+          "ko": [
+            "전체 문서 목록",
+            "저장소에 있는 모든 문서"
+          ],
+          "en": [
+            "Full document index",
+            "Every document in the repository"
+          ],
+          "ja": [
+            "すべてのドキュメント",
+            "リポジトリにあるすべてのドキュメント"
+          ]
+        }
+      ]
+    }
+  ],
+  "ko": {
+    "htmlTitle": "개발 문서 · Aigent Hive",
+    "description": "Aigent Hive를 고치거나 기여하려는 개발자를 위한 문서 안내.",
+    "title": "개발 문서",
+    "lead": "Hive를 고치거나 기여하려는 개발자를 위한 안내입니다. 문서는 GitHub 저장소에 있고, 아래 링크는 정식판 브랜치(main)의 문서로 갑니다.",
+    "langNote": "",
+    "footer": "문서의 정본은 GitHub 저장소입니다."
+  },
+  "en": {
+    "htmlTitle": "Developer docs · Aigent Hive",
+    "description": "Where to start reading if you want to change or contribute to Aigent Hive.",
+    "title": "Developer docs",
+    "lead": "For developers who want to change or contribute to Hive. The documents live in the GitHub repository; these links open the stable branch (main).",
+    "langNote": "Most documents in the repository are written in Korean; the README is in English.",
+    "footer": "The GitHub repository holds the canonical documents."
+  },
+  "ja": {
+    "htmlTitle": "開発ドキュメント · Aigent Hive",
+    "description": "Aigent Hive を変更・貢献したい開発者のためのドキュメント案内。",
+    "title": "開発ドキュメント",
+    "lead": "Hive を変更したり貢献したりしたい開発者向けの案内です。ドキュメントは GitHub リポジトリにあり、下のリンクは正式版のブランチ (main) を開きます。",
+    "langNote": "リポジトリのドキュメントの多くは韓国語で書かれています。README は英語です。",
+    "footer": "ドキュメントの正本は GitHub リポジトリです。"
+  }
+}

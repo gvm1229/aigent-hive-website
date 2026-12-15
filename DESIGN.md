@@ -35,7 +35,8 @@
 - The three window dots on code frames.
 - Starlight asides with a colored border on a rounded box: callouts keep a straight separate
   bar with square corners on the bar side.
-- Search: the site has two pages; the chip copies the install command instead.
+- Search: the site has three small pages (home, update guide, developer docs); the chip copies
+  the install command instead.
 
 ## Palette (primary, secondary, background, accent + 3 status)
 
@@ -59,8 +60,14 @@ Light: `--bg #ffffff`, `--surface #f6f7f9`, `--well #edeef3`, `--line #d5d7dd`,
 `--head #17181c`, `--accent #e09a12` fill with a 1px `#b37700` border (the fill alone is 2.4 on
 white), `--accent-text #8a5a00` for links and gold text (5.9), `--on-accent #17181c` (7.4).
 
-Status colors: green `#6fd08f`/`#1d6b3a`, yellow is the accent, red `#ff8a80`/`#a3271f`. Green
-and red mark status only, never change types.
+Status colors (text and inline status): green `#6fd08f`/`#1d6b3a`, red `#ff8a80`/`#a3271f`.
+Green and red mark status only, never change types.
+
+Support-table badges (user request 2026-12-15): fixed fills, the same in light and dark mode, each
+with a 1px edge for the light page. Checked = dark green `#1d7a4c` with white text (5.3); works =
+green `#4cc38a` with `#17181c` (8.0); not known yet = lemon yellow `#f7e05a` with `#17181c` (13.3),
+kept lemon so it does not read as the gold accent; not supported = red `#f47c70` with `#17181c`
+(6.7). Icon plus word on every badge.
 
 ## Fill rules (replace direction A's outlines)
 
@@ -103,6 +110,16 @@ and red mark status only, never change types.
 6. "Hive does that": 2-column feature cards with `details` for the long answer.
 7. Install: numbered steps, then the install card.
 8. Footer on `--surface` with a 1px top line.
+
+Header (user request 2026-12-15): page links, as on Tauri: update guide, developer docs, GitHub
+releases (external icon). The home page's sections are no longer header links; they sit in the
+guide pages' sidebar under "Start".
+
+Guide pages (`doc_shell.py`): one frame for /update/ and /docs/: sidebar groups Start (home
+sections), Guides, Developers; content column; "On this page" on wide screens. /docs/ is an index
+of repository documents on GitHub `main`, as one-column link rows split by 1px lines (no cards).
+A support table for an upcoming release waits in `site.json` `apps.versions` and shows once that
+release file exists.
 
 ## Motion
 

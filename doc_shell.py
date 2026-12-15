@@ -1,0 +1,158 @@
+"""The shared frame of the guide and docs pages: header, sidebar, content column, "On this page".
+
+update_page.py (/update/) and docs_page.py (/docs/) fill the content column; this module owns
+everything around it so both pages keep the same header and sidebar.
+"""
+
+from __future__ import annotations
+
+import json
+
+import build as site
+
+CSS = """
+/* Starlight-style guide layout: sidebar, content, "On this page". */
+.doc { display: grid; grid-template-columns: 18.75rem minmax(0, 1fr) 16rem; min-height: calc(100vh - var(--nav-h)); }
+.doc.no-toc { grid-template-columns: 18.75rem minmax(0, 1fr); }
+.side { position: sticky; top: var(--nav-h); align-self: start; height: calc(100vh - var(--nav-h)); overflow-y: auto; padding: 24px 16px 40px; background: var(--surface); border-right: 1px solid var(--line); }
+.side h2 { font-size: 15px; margin: 8px 8px 6px; color: var(--head); }
+.side h2 + ul { margin-bottom: 20px; }
+.side a { display: block; padding: 6px 10px; border-radius: var(--r-btn); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.side a:hover { color: var(--head); background: var(--well); }
+.side a[aria-current="page"] { background: var(--well); color: var(--accent-text); }
+.side ol { display: none; margin: 4px 0 4px 18px; padding-left: 8px; border-left: 1px solid var(--line); }
+.side ol a { font-size: 14px; font-weight: 500; padding: 5px 10px; color: var(--muted); }
+.doc-main { min-width: 0; padding: 48px clamp(24px, 4vw, 64px) 80px; }
+.doc.no-toc .doc-main { max-width: 64rem; }
+.doc-main > h1 { font-size: 35px; line-height: 1.2; }
+.doc-main > .lead { margin-top: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.toc { position: sticky; top: var(--nav-h); align-self: start; max-height: calc(100vh - var(--nav-h)); overflow-y: auto; padding: 32px 16px 40px; border-left: 1px solid var(--line); }
+.toc h2 { font-size: 16px; margin-bottom: 10px; }
+.toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--muted); text-decoration: none; line-height: 1.5; }
+.toc a:hover { color: var(--head); }
+.toc a.is-case { color: var(--accent-text); font-weight: 700; }
+@media (max-width: 1150px) {
+  .doc { grid-template-columns: 16rem minmax(0, 1fr); }
+  .toc { display: none; }
+  .side ol { display: block; }
+}
+@media (max-width: 800px) {
+  .doc, .doc.no-toc { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .doc-main { padding: 32px 16px 64px; }
+}
+"""
+
+BOOT = (
+    "(function(){var d=document.documentElement;try{var s=localStorage.getItem('aigent-hive-theme');"
+    "if(s==='light'||s==='dark')d.dataset.theme=s;}catch(e){}})();"
+)
+SECTIONS = (("upgrade", "navUpgrade"), ("compare", "navCompare"), ("apps", "navApps"),
+            ("faq", "navFaq"), ("install", "navInstall"))
+
+
+def site_data() -> dict:
+    return json.loads((site.CONTENT / "site.json").read_text(encoding="utf-8"))
+
+
+def side(lang: str, ui: dict, current: str, sub: str = "") -> str:
+    """Sidebar groups: the home page's sections, the guides, and the developer docs.
+
+    `sub` is an <ol> of the current page's own sections, shown under its link on narrow screens.
+    """
+    esc = site.esc
+    base = "/" + site.LANG_PATH[lang]
+    start = "".join(f'<li><a href="{base}#{sid}">{esc(ui[key])}</a></li>' for sid, key in SECTIONS)
+
+    def page(key: str, href: str, label: str) -> str:
+        cur = ' aria-current="page"' if key == current else ""
+        return f'<li><a href="{href}"{cur}>{esc(label)}</a>{sub if key == current else ""}</li>'
+
+    return (
+        f'<nav class="side" aria-label="{esc(ui["sideLabel"])}">'
+        f'<h2>{esc(ui["sideStart"])}</h2><ul>{start}</ul>'
+        f'<h2>{esc(ui["sideGuides"])}</h2><ul>{page("guide", base + "update/", ui["navGuide"])}</ul>'
+        f'<h2>{esc(ui["sideDevs"])}</h2><ul>{page("docs", base + "docs/", ui["navDocs"])}</ul>'
+        f"</nav>"
+    )
+
+
+def page(*, lang: str, current: str, slug: str, icons: dict, css: str, js: str, version: str,
+         title: str, description: str, main: str, toc: str = "", toc_title: str = "", sub: str = "", extra_css: str = "",
+         extra_js: str = "", head_extra: str = "", foot: str = "") -> str:
+    """A whole guide-style page. `slug` is the page's folder, such as "update/"."""
+    esc = site.esc
+    data = site_data()
+    ui = data["ui"][lang]
+    icon = lambda name: icons[name]  # noqa: E731
+    url = lambda code: site.SITE_URL + site.LANG_PATH[code] + slug  # noqa: E731
+    href = lambda code: "/" + site.LANG_PATH[code] + slug  # noqa: E731
+    langs = "".join(
+        f'<li><a href="{href(code)}" hreflang="{code}" lang="{code}" data-lang="{code}"'
+        f'{" aria-current=\"true\"" if code == lang else ""}>{site.LANG_NAMES[code]}</a></li>'
+        for code in site.LANGS
+    )
+    alternates = "".join(f'<link rel="alternate" hreflang="{c}" href="{url(c)}">' for c in site.LANGS)
+    jp_font = (
+        '<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard-jp/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">'
+        if lang == "ja" else ""
+    )
+    install = data["install"][0]["cmd"].replace("{v}", version)
+    chip = site.chip_html(install, ui["copy"], ui["copied"], ui["copyFail"], icon)
+    nav = site.top_nav(lang, ui, icon, current)
+    toc_html = (
+        f'<aside class="toc" aria-labelledby="toc-h"><h2 id="toc-h">{esc(toc_title or ui["onThisPage"])}</h2><ol>{toc}</ol></aside>'
+        if toc else ""
+    )
+    home = "/" + site.LANG_PATH[lang]
+    return f"""<!doctype html>
+<html lang="{lang}" data-variant="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="aigent-hive-version" content="{version}">
+<link rel="canonical" href="{url(lang)}">
+{alternates}<link rel="alternate" hreflang="x-default" href="{url("en")}">
+{head_extra}<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/hive-logo-64.png">
+<script>{BOOT}</script>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+{jp_font}
+<style>{css}{CSS}{extra_css}</style>
+</head>
+<body>
+<a class="skip" href="#main">{esc(ui["skip"])}</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brandmark" href="{home}"><img src="/assets/hive-logo-64.png" alt="" width="28" height="28"><span>Aigent Hive</span></a>
+    <nav class="nav" aria-label="{esc(ui["navLabel"])}"><ul>{nav}</ul></nav>
+    <div class="tools">
+      {chip}
+      <span class="sep" aria-hidden="true"></span>
+      <a class="icon-btn" href="{site.REPO}" aria-label="GitHub">{icon("github")}</a>
+      <span class="sep" aria-hidden="true"></span>
+      <details class="menu lang"><summary>{icon("languages")}<span class="sr-only">{esc(ui["langLabel"])}: </span><span class="cur">{site.LANG_NAMES[lang]}</span>{icon("chevron-down")}</summary><ul>{langs}</ul></details>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="{esc(ui["themeLabel"])}">{icon("sun")}{icon("moon")}</button>
+      <details class="menu mnav"><summary aria-label="{esc(ui["menu"])}">{icon("menu")}</summary><ul><li><a href="{home}">{esc(ui["navHome"])}</a></li>{nav}</ul></details>
+    </div>
+  </div>
+</header>
+<div class="doc{"" if toc else " no-toc"}">
+  {side(lang, ui, current, sub)}
+  <main id="main" class="doc-main" tabindex="-1">
+{main}
+  </main>
+  {toc_html}
+</div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    {foot}
+  </div>
+</footer>
+<script>{js}</script>
+{f"<script>{extra_js}</script>" if extra_js else ""}
+</body>
+</html>
+"""

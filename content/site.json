@@ -30,6 +30,15 @@
    "navApps": "지원 앱",
    "navFaq": "질문",
    "navInstall": "설치",
+   "navHome": "처음",
+   "navGuide": "업데이트 안내",
+   "navDocs": "개발 문서",
+   "navReleases": "출시 기록",
+   "sideLabel": "사이트 탐색",
+   "sideStart": "시작",
+   "sideGuides": "안내",
+   "sideDevs": "개발자",
+   "onThisPage": "이 페이지",
    "menu": "메뉴",
    "langLabel": "언어",
    "themeLabel": "밝은 화면·어두운 화면 전환",
@@ -92,7 +101,7 @@
    "statusHelp": {
     "verified": "실제 앱에서 확인한 기록이 있음",
     "works": "들어 있고 쓸 수 있지만 이 버전에서 실제 앱 확인 기록은 없음",
-    "unverified": "아직 확인하지 못함",
+    "unverified": "동작하는지 아직 모름",
     "unsupported": "지원하지 않음"
    },
    "faqTitle": "넘어오기 전에 묻는 것들",
@@ -149,6 +158,15 @@
    "navApps": "Apps",
    "navFaq": "Questions",
    "navInstall": "Install",
+   "navHome": "Home",
+   "navGuide": "Update guide",
+   "navDocs": "Developer docs",
+   "navReleases": "Releases",
+   "sideLabel": "Site",
+   "sideStart": "Start",
+   "sideGuides": "Guides",
+   "sideDevs": "Developers",
+   "onThisPage": "On this page",
    "menu": "Menu",
    "langLabel": "Language",
    "themeLabel": "Switch light and dark",
@@ -211,7 +229,7 @@
    "statusHelp": {
     "verified": "Checked in the real app",
     "works": "Included and usable, but not checked in the real app on this version",
-    "unverified": "Not checked yet",
+    "unverified": "Not known to work yet",
     "unsupported": "Not supported"
    },
    "faqTitle": "Questions before switching",
@@ -268,6 +286,15 @@
    "navApps": "対応アプリ",
    "navFaq": "質問",
    "navInstall": "インストール",
+   "navHome": "ホーム",
+   "navGuide": "アップデート案内",
+   "navDocs": "開発ドキュメント",
+   "navReleases": "リリース",
+   "sideLabel": "サイト内の移動",
+   "sideStart": "はじめに",
+   "sideGuides": "ガイド",
+   "sideDevs": "開発者",
+   "onThisPage": "このページ",
    "menu": "メニュー",
    "langLabel": "言語",
    "themeLabel": "ライト・ダーク表示の切り替え",
@@ -330,7 +357,7 @@
    "statusHelp": {
     "verified": "実際のアプリで確認した記録あり",
     "works": "含まれていて使えるが、このバージョンでは実際のアプリでの確認記録なし",
-    "unverified": "まだ確認していない",
+    "unverified": "動くかまだ分からない",
     "unsupported": "対応していない"
    },
    "faqTitle": "乗り換える前のよくある質問",
@@ -1595,14 +1622,14 @@
     ],
     "a": [
      "works",
-     "남은 % 기준, 기준값 하나, 1.2는 미검증"
+     "남은 % 기준, 멈추는 기준은 하나만, CLI 1.2에서는 미확인"
     ]
    },
    {
     "f": "작업 중 멈춤",
     "c": [
      "works",
-     "Windows 11 x64 Codex 앱만, 선택"
+     "Windows 11 x64 Codex 앱만, 직접 켜야 함"
     ],
     "cl": [
      "unsupported"
@@ -1817,6 +1844,300 @@
     ]
    }
   ],
+  "versions": {
+    "0.17.0": {
+      "note": {
+        "ko": "0.17.0은 Antigravity 2.0 버전도 받도록 범위를 넓히고 플러그인 훅을 더했습니다. 설치와 훅 등록은 따로 떼어 둔 시험용 Antigravity CLI 1.5.21에서 확인했습니다. 2.0 앱, 실제 Antigravity 앱 대화에서 훅이 동작하는지, 세 앱의 실제 업데이트는 아직 확인하지 못했습니다.",
+        "en": "0.17.0 widens the accepted range to include Antigravity 2.0 and adds plugin hooks. Install and hook registration were checked on a separate test copy of Antigravity CLI 1.5.21. The 2.0 app, hooks firing in real Antigravity app chats and real updates of the three apps are not checked yet.",
+        "ja": "0.17.0 では Antigravity 2.0 も受け付けるよう範囲を広げ、プラグインフックを追加しました。インストールとフックの登録は、別に用意したテスト用の Antigravity CLI 1.5.21 で確認しました。2.0 アプリ、実際の Antigravity アプリの会話でフックが動くか、3 つのアプリの実際の更新はまだ確認していません。"
+      },
+      "ko": [
+        {
+          "f": "설치와 업데이트",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works"
+          ]
+        },
+        {
+          "f": "여러 앱 한 번에 설정",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works",
+            "Antigravity CLI 1.1.7 이상 3.0 미만, 2.0 앱은 미확인"
+          ]
+        },
+        {
+          "f": "Hive Skill과 프로젝트 지식",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works",
+            "`/aigent-hive:` 아래"
+          ],
+          "a": [
+            "works"
+          ]
+        },
+        {
+          "f": "요청마다 지식 자동 전달",
+          "c": [
+            "unsupported"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "unverified",
+            "플러그인 훅 추가, 실제 앱에서 동작 미확인"
+          ]
+        },
+        {
+          "f": "사용량 보호",
+          "c": [
+            "works",
+            "남은 % 기준"
+          ],
+          "cl": [
+            "works",
+            "사용한 % 기준, 상태 표시줄 연결 필요, 터미널에서만"
+          ],
+          "a": [
+            "works",
+            "남은 % 기준, CLI 1.1.18 이상, 상태 표시줄 연결은 동의 뒤, 연결 뒤 실제 기록 미확인"
+          ]
+        },
+        {
+          "f": "작업 중 멈춤",
+          "c": [
+            "works",
+            "Windows 11 x64 Codex 앱만, 직접 켜야 함"
+          ],
+          "cl": [
+            "unsupported"
+          ],
+          "a": [
+            "unverified",
+            "플러그인 훅으로 멈춤, 실제 앱에서 동작 미확인"
+          ]
+        },
+        {
+          "f": "새 프로젝트 Skill을 모든 앱에",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works",
+            "Codex와 같은 `.agents/skills/`"
+          ]
+        }
+      ],
+      "en": [
+        {
+          "f": "Install and update",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works"
+          ]
+        },
+        {
+          "f": "Set up several apps at once",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works",
+            "Antigravity CLI 1.1.7 or later, below 3.0; 2.0 app not checked"
+          ]
+        },
+        {
+          "f": "Hive Skills and project knowledge",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works",
+            "under `/aigent-hive:`"
+          ],
+          "a": [
+            "works"
+          ]
+        },
+        {
+          "f": "Knowledge passed with every request",
+          "c": [
+            "unsupported"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "unverified",
+            "plugin hook added; not yet seen working in the real app"
+          ]
+        },
+        {
+          "f": "Usage protection",
+          "c": [
+            "works",
+            "percent remaining"
+          ],
+          "cl": [
+            "works",
+            "percent used; needs the status-line connection; terminal only"
+          ],
+          "a": [
+            "works",
+            "percent remaining; CLI 1.1.18 or later; status-line connection only with consent; real readings after connecting not checked"
+          ]
+        },
+        {
+          "f": "Stop work mid-run",
+          "c": [
+            "works",
+            "Windows 11 x64 Codex app only, opt-in"
+          ],
+          "cl": [
+            "unsupported"
+          ],
+          "a": [
+            "unverified",
+            "stops through the plugin hook; not yet seen working in the real app"
+          ]
+        },
+        {
+          "f": "New project Skills in every app",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works",
+            "same `.agents/skills/` as Codex"
+          ]
+        }
+      ],
+      "ja": [
+        {
+          "f": "インストールと更新",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works"
+          ]
+        },
+        {
+          "f": "複数のアプリを一度に設定",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works",
+            "Antigravity CLI 1.1.7 以上 3.0 未満、2.0 アプリは未確認"
+          ]
+        },
+        {
+          "f": "Hive の Skill とプロジェクトの知識",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works",
+            "`/aigent-hive:` の下"
+          ],
+          "a": [
+            "works"
+          ]
+        },
+        {
+          "f": "依頼ごとに知識を自動で渡す",
+          "c": [
+            "unsupported"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "unverified",
+            "プラグインフックを追加、実際のアプリでの動作は未確認"
+          ]
+        },
+        {
+          "f": "使用量の保護",
+          "c": [
+            "works",
+            "残り % 基準"
+          ],
+          "cl": [
+            "works",
+            "使用済み % 基準、ステータスラインの接続が必要、ターミナルのみ"
+          ],
+          "a": [
+            "works",
+            "残り % 基準、CLI 1.1.18 以上、ステータスラインの接続は同意後、接続後の実際の記録は未確認"
+          ]
+        },
+        {
+          "f": "作業中の停止",
+          "c": [
+            "works",
+            "Windows 11 x64 の Codex アプリのみ、任意"
+          ],
+          "cl": [
+            "unsupported"
+          ],
+          "a": [
+            "unverified",
+            "プラグインフックで停止、実際のアプリでの動作は未確認"
+          ]
+        },
+        {
+          "f": "新しいプロジェクト Skill をすべてのアプリに",
+          "c": [
+            "works"
+          ],
+          "cl": [
+            "works"
+          ],
+          "a": [
+            "works",
+            "Codex と同じ `.agents/skills/`"
+          ]
+        }
+      ]
+    }
+  },
   "note": {
    "ko": "0.16.1에서 실제 Codex·Claude Code·Antigravity 설치의 업데이트를 Windows 11 PC 1대에서 확인했습니다. Codex 실행 자체, Claude Code 구독 동작, macOS·Linux 실제 앱 업데이트, 실제 앱 안에서 Skill이 보이는지는 아직 증명하지 못했습니다.",
    "en": "For 0.16.1, updating real Codex, Claude Code and Antigravity installs was checked on one Windows 11 PC. Codex runs themselves, Claude Code subscription behavior, real-app updates on macOS and Linux, and Skills showing inside the real apps are not proven yet.",

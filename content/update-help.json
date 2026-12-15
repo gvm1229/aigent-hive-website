@@ -231,9 +231,7 @@
         ],
         "cmds": []
       }
-    ],
-    "groupStart": "Start",
-    "groupGuides": "Guides"
+    ]
   },
   "ko": {
     "skip": "본문으로 건너뛰기",
@@ -464,9 +462,7 @@
         ],
         "cmds": []
       }
-    ],
-    "groupStart": "시작",
-    "groupGuides": "안내"
+    ]
   },
   "ja": {
     "skip": "本文へスキップ",
@@ -697,8 +693,6 @@
         ],
         "cmds": []
       }
-    ],
-    "groupStart": "はじめに",
-    "groupGuides": "ガイド"
+    ]
   }
 }
