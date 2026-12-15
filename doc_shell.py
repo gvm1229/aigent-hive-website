@@ -14,9 +14,10 @@ CSS = """
 /* Starlight-style guide layout. On wide screens the sidebar is fixed to the window from the
    header to the bottom edge, so it never scrolls away; the content and the footer sit to its
    right. On phones the sidebar is hidden and the header menu takes over. */
-:root { --side-w: 18.75rem; --pad-x: clamp(24px, 4vw, 64px); --title-h: 150px; }
+:root { --side-w: 18.75rem; --toc-w: 16rem; --pad-x: clamp(24px, 4vw, 64px); --title-h: 150px; }
 html:has(body.has-side) { scroll-padding-top: calc(var(--nav-h) + var(--title-h) + 16px); }
-.doc { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; min-height: calc(100vh - var(--nav-h)); padding-left: var(--side-w); }
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - var(--nav-h)); padding-left: var(--side-w); }
+.has-toc .doc { padding-right: var(--toc-w); }
 .doc.no-toc { grid-template-columns: minmax(0, 1fr); }
 .side { position: fixed; top: var(--nav-h); bottom: 0; left: 0; z-index: 10; width: var(--side-w); overflow-y: auto; overscroll-behavior: contain; padding: 24px 16px 40px; background: var(--surface); border-right: 1px solid var(--line); }
 .side h2 { font-size: 15px; margin: 8px 8px 6px; color: var(--head); }
@@ -34,15 +35,18 @@ html:has(body.has-side) { scroll-padding-top: calc(var(--nav-h) + var(--title-h)
 .doc-head { position: sticky; top: var(--nav-h); z-index: 5; margin: 0 calc(-1 * var(--pad-x)); padding: 16px var(--pad-x) 18px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .doc-head h1 { font-size: 35px; line-height: 1.2; }
 .doc-head .lead { margin-top: 10px; font-size: 16px; line-height: 1.65; }
-.toc { position: sticky; top: var(--nav-h); align-self: start; max-height: calc(100vh - var(--nav-h)); overflow-y: auto; padding: 32px 16px 40px; border-left: 1px solid var(--line); }
+/* Fixed to the window like the sidebar, so its border always runs to the bottom edge. */
+.toc { position: fixed; top: var(--nav-h); bottom: 0; right: 0; z-index: 10; width: var(--toc-w); overflow-y: auto; overscroll-behavior: contain; padding: 32px 16px 40px; background: var(--bg); border-left: 1px solid var(--line); }
 .toc h2 { font-size: 16px; margin-bottom: 10px; }
 .toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--muted); text-decoration: none; line-height: 1.5; }
 .toc a:hover { color: var(--head); }
 .toc a.is-case { color: var(--accent-text); font-weight: 700; }
 .has-side .foot { margin-top: 0; margin-left: var(--side-w); }
+.has-toc .foot { margin-right: var(--toc-w); }
 @media (max-width: 1150px) {
   :root { --side-w: 16rem; }
-  .doc, .doc.no-toc { grid-template-columns: minmax(0, 1fr); }
+  .has-toc .doc { padding-right: 0; }
+  .has-toc .foot { margin-right: 0; }
   .toc { display: none; }
   .side ol { display: block; }
 }
@@ -137,7 +141,7 @@ def page(*, lang: str, current: str, slug: str, icons: dict, css: str, js: str, 
 {jp_font}
 <style>{css}{CSS}{extra_css}</style>
 </head>
-<body class="has-side">
+<body class="has-side{" has-toc" if toc else ""}">
 <a class="skip" href="#main">{esc(ui["skip"])}</a>
 <header class="top">
   <div class="wrap top-in">
