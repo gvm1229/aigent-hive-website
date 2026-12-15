@@ -208,30 +208,34 @@ class Page:
         return "\n".join(out)
 
     def item(self, it: dict) -> str:
+        """One chat message. The person is on the right, the app and Hive on the left."""
         t = self.t
         kind = it["t"]
-        if kind in ("user", "agent"):
-            who = it.get("label") or (t["me"] if kind == "user" else t["agent"])
-            return f'<li class="ln {kind}"><span class="spk">{esc(who)}</span><div class="txt">{fmt(it["s"])}</div></li>'
+        if kind == "user":
+            who = it.get("label") or t["me"]
+            return f'<li class="msg me"><span class="sr-only">{esc(who)}: </span><div class="bubble">{fmt(it["s"])}</div></li>'
+        if kind == "agent":
+            who = it.get("label") or t["agent"]
+            return f'<li class="msg bot"><span class="name">{esc(who)}</span><div class="bubble">{fmt(it["s"])}</div></li>'
         if kind == "term":
-            return f'<li class="ln term"><pre>{self.term(it["lines"])}</pre></li>'
+            return f'<li class="msg bot tool"><div class="bubble"><pre>{self.term(it["lines"])}</pre></div></li>'
         if kind == "hive":
             items = "".join(f"<li>{fmt(x)}</li>" for x in it["list"])
             return (
-                f'<li class="ln hive"><span class="spk"><img src="/assets/hive-logo-64.png" alt="" width="16" height="16">Hive</span>'
-                f'<div class="txt"><b>{esc(it["title"])}</b><ul>{items}</ul></div></li>'
+                f'<li class="msg bot hive"><span class="name"><img src="/assets/hive-logo-64.png" alt="" width="16" height="16">Hive</span>'
+                f'<div class="bubble"><b>{esc(it["title"])}</b><ul>{items}</ul></div></li>'
             )
         if kind == "warn":
             body = "".join(f"<span>{fmt(x)}</span>" for x in it["lines"])
             return (
-                f'<li class="ln warn"><span class="spk">{self.i("triangle-alert")}</span>'
-                f'<div class="txt"><b>{esc(it["title"])}</b>{body}</div></li>'
+                f'<li class="msg bot warn"><span class="name">{self.i("triangle-alert")}{esc(it["title"])}</span>'
+                f'<div class="bubble">{body}</div></li>'
             )
         if kind == "aside":
-            return f'<li class="ln aside"><span class="txt">{fmt(it["s"])}</span></li>'
+            return f'<li class="msg note"><span>{fmt(it["s"])}</span></li>'
         if kind == "list":
             rows = "".join(f"<tr><td><code>{esc(n)}</code></td><td>{esc(d)}</td></tr>" for n, d in it["rows"])
-            return f'<li class="ln list"><table class="palette"><caption>{esc(it["head"])}</caption>{rows}</table></li>'
+            return f'<li class="msg bot"><div class="bubble"><table class="palette"><caption>{esc(it["head"])}</caption>{rows}</table></div></li>'
         raise ContentError(f"unknown scene item type {kind!r}")
 
     def pane(self, side: str, data: dict, tag: str, plus_hive: bool) -> str:
@@ -245,7 +249,7 @@ class Page:
             f'<article class="pane {side}">'
             f'<header class="pane-head"><span class="tag">{esc(tag)}</span>'
             f'<span class="who">{icon}{esc(data["who"])}{hive}</span></header>'
-            f'<ol class="script">{items}</ol>'
+            f'<ol class="chat">{items}</ol>'
             f'<p class="outcome"><span class="lbl">{esc(self.t["result"])}</span><span>{esc(data["outcome"])}</span></p>'
             f"</article>"
         )

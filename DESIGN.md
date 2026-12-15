@@ -3,7 +3,7 @@
 > Direction C (2026-12-15): Tauri v2 documentation look (https://v2.tauri.app/, built on Astro
 > Starlight), adapted to the house rules in `AGENTS.md` and the recorded Hive design preferences.
 > Replaces direction A (editorial spec sheet). Direction B stays at `/variants/b/` for comparison.
-> Advisor: Opus 5.5 (user decision 2026-12-15: Fable calls are off for cost until further notice).
+> Advisor: Fable 5.2 (turned back on by the user on 2026-12-15; Opus 5.5 reviewed while it was off).
 
 ## Subject, audience, job
 
@@ -94,8 +94,11 @@ and red mark status only, never change types.
 2. Hero: logo + wordmark H1, tagline, gold pill and quiet link, install card.
 3. Upgrade size: filled segmented picker (selected = gold), three filled number cards, one filled
    card per release, scenes with underline tabs, history in a filled `details`.
-4. Compare scenes: underline tabs; panes as code frames; the "before" pane has muted text, the
-   "now" pane head is a solid gold bar with square corners; limits in a callout.
+4. Compare scenes (user request 2026-12-15, replaces the old script format): each pane is a chat
+   window. The person's messages sit on the right in dark filled bubbles (`--me`, white text);
+   the app, Hive and terminal messages sit on the left; context is a centered note; the result is
+   the pane footer. Bubbles use the 8px card radius with no tail corners. Both panes in a row
+   stretch to the same height. The "now" pane head is a solid gold bar; limits in a callout.
 5. Support table inside a card, head row on `--well`, status chips filled with icon and word.
 6. "Hive does that": 2-column feature cards with `details` for the long answer.
 7. Install: numbered steps, then the install card.
@@ -109,5 +112,6 @@ and red mark status only, never change types.
 
 - Tauri multi-hue tiles vs palette rule: palette rule wins.
 - Tauri system font vs readability rule: Pretendard wins for ko/ja.
-- Fable advisor rule in `AGENTS.md` vs user cost decision (2026-12-15): Opus 5.5 reviews until
-  the user turns Fable back on.
+- Fable advisor rule in `AGENTS.md`: Fable 5.2 reviews; Opus 5.5 stood in only while the user
+  had Fable off for cost (2026-12-15).
+- Old script-format scenes (`docs/site-structure.md`) vs the user's chat request: the chat wins.
