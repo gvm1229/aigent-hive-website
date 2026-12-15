@@ -14,7 +14,7 @@ CSS = """
 /* Starlight-style guide layout. On wide screens the sidebar is fixed to the window from the
    header to the bottom edge, so it never scrolls away; the content and the footer sit to its
    right. On phones the sidebar is hidden and the header menu takes over. */
-:root { --side-w: 18.75rem; --pad-x: clamp(24px, 4vw, 64px); --title-h: 76px; }
+:root { --side-w: 18.75rem; --pad-x: clamp(24px, 4vw, 64px); --title-h: 150px; }
 html:has(body.has-side) { scroll-padding-top: calc(var(--nav-h) + var(--title-h) + 16px); }
 .doc { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; min-height: calc(100vh - var(--nav-h)); padding-left: var(--side-w); }
 .doc.no-toc { grid-template-columns: minmax(0, 1fr); }
@@ -29,8 +29,11 @@ html:has(body.has-side) { scroll-padding-top: calc(var(--nav-h) + var(--title-h)
 .doc-main { min-width: 0; padding: 24px var(--pad-x) 56px; }
 .doc.no-toc .doc-main { max-width: 64rem; }
 /* The page title stays pinned under the header while the page scrolls. */
-.doc-main > h1 { position: sticky; top: var(--nav-h); z-index: 5; margin: 0 calc(-1 * var(--pad-x)); padding: 16px var(--pad-x); background: var(--bg); border-bottom: 1px solid var(--line); font-size: 35px; line-height: 1.2; }
-.doc-main > .lead { margin-top: 20px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+/* The page title and its description stay pinned together under the header. --title-h is set
+   from the real height by a small script so jump links land below it. */
+.doc-head { position: sticky; top: var(--nav-h); z-index: 5; margin: 0 calc(-1 * var(--pad-x)); padding: 16px var(--pad-x) 18px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.doc-head h1 { font-size: 35px; line-height: 1.2; }
+.doc-head .lead { margin-top: 10px; font-size: 16px; line-height: 1.65; }
 .toc { position: sticky; top: var(--nav-h); align-self: start; max-height: calc(100vh - var(--nav-h)); overflow-y: auto; padding: 32px 16px 40px; border-left: 1px solid var(--line); }
 .toc h2 { font-size: 16px; margin-bottom: 10px; }
 .toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--muted); text-decoration: none; line-height: 1.5; }
@@ -49,7 +52,9 @@ html:has(body.has-side) { scroll-padding-top: calc(var(--nav-h) + var(--title-h)
   .has-side .foot { margin-left: 0; }
   :root { --pad-x: 16px; --title-h: 64px; }
   .doc-main { padding: 16px var(--pad-x) 48px; }
-  .doc-main > h1 { font-size: 26px; padding: 12px var(--pad-x); }
+  .doc-head { padding: 12px var(--pad-x) 14px; }
+  .doc-head h1 { font-size: 24px; }
+  .doc-head .lead { margin-top: 6px; font-size: 14px; line-height: 1.6; }
 }
 """
 
@@ -162,6 +167,7 @@ def page(*, lang: str, current: str, slug: str, icons: dict, css: str, js: str, 
   </div>
 </footer>
 <script>{js}</script>
+<script>(function(){{var h=document.querySelector("[data-doc-head]");if(!h)return;var r=document.documentElement;function s(){{r.style.setProperty("--title-h",h.offsetHeight+"px");}}s();if(window.ResizeObserver)new ResizeObserver(s).observe(h);}})();</script>
 {f"<script>{extra_js}</script>" if extra_js else ""}
 </body>
 </html>

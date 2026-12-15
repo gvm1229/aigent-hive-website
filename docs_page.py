@@ -66,8 +66,8 @@ def render(lang: str, docs: dict, icons: dict, css: str, js: str, version: str) 
             f'<ul class="docs-links">{links}</ul></section>'
         )
     note = f'<p class="docs-note">{esc(t["langNote"])}</p>' if t["langNote"] else ""
-    main = f"""    <h1>{esc(t["title"])}</h1>
-    <p class="lead">{esc(t["lead"])}</p>
+    main = f"""    <header class="doc-head" data-doc-head><h1>{esc(t["title"])}</h1>
+    <p class="lead">{esc(t["lead"])}</p></header>
     {note}
     {"".join(groups)}"""
     toc = "".join(f'<li><a href="#{g["id"]}">{esc(g["title"][lang])}</a></li>' for g in docs["groups"])

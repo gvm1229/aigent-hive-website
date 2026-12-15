@@ -184,8 +184,8 @@ def render(lang: str, help_text: dict, icons: dict, css: str, js: str, version: 
             f"{body}{cmd_block}{extra}</li>"
         )
     step_links = "".join(f'<li><a href="#{s["id"]}">{fmt(s["title"])}</a></li>' for s in t["sections"])
-    main = f"""    <h1>{fmt(t["title"])}</h1>
-    <p class="lead">{fmt(t["lead"])}</p>
+    main = f"""    <header class="doc-head" data-doc-head><h1>{fmt(t["title"])}</h1>
+    <p class="lead">{fmt(t["lead"])}</p></header>
     <div class="callout help-case" data-case data-codes="{esc(json.dumps(codes["codes"]))}" hidden><span class="bar" aria-hidden="true"></span>{icons["circle-help"]}<div><b>{esc(t["yourCase"])}</b><dl>{case_rows}</dl><a class="btn small primary" href="#" data-case-jump hidden>{esc(t["caseJump"])}{icons["arrow-down"]}</a></div></div>
     <ol class="help-steps">{"".join(steps)}</ol>"""
     home = "/" + site.LANG_PATH[lang]
