@@ -12,6 +12,7 @@ Inputs
 Output
   dist/index.html (en), dist/ko/index.html, dist/ja/index.html
   dist/variants/b/...            design direction B with the same content, for comparison
+  dist/<lang>/update/, dist/update.md   update help page (update_page.py)
 
 The site's version is the highest version with a release content file, so a new npm version
 never appears on the site until its content exists. Standard library only (Vercel runs this).
@@ -140,6 +141,15 @@ def fmt(s: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(s))
 
 
+def chip_html(cmd: str, copy: str, copied: str, fail: str, icon) -> str:
+    """Header command chip in the place of Tauri's search box: copies the npm install command."""
+    return (
+        f'<button type="button" class="chip" data-copy-text="{esc(cmd)}" data-copied="{esc(copied)}" '
+        f'data-fail="{esc(fail)}" aria-label="{esc(copy)}: {esc(cmd)}">{icon("terminal")}<code>{esc(cmd)}</code>'
+        f'<kbd>{icon("copy")}{icon("check")}<span data-copy-label>{esc(copy)}</span></kbd></button>'
+    )
+
+
 class Page:
     def __init__(self, lang: str, site: dict, releases: list[dict], icons: dict[str, str], base: str):
         self.lang = lang
@@ -253,7 +263,7 @@ class Page:
             f"{memory}"
             f'<div class="compare">{self.pane("before", sc["before"], before_tag, False)}'
             f'{self.pane("after", sc["after"], after_tag, intro)}</div>'
-            f'<div class="notes"><h4>{self.i("circle-help")}{esc(t["limits"])}</h4><ul>{notes}</ul></div>'
+            f'<div class="callout notes"><span class="bar" aria-hidden="true"></span>{self.i("circle-help")}<div><b>{esc(t["limits"])}</b><ul>{notes}</ul></div></div>'
             f"</div>"
         )
 
@@ -287,13 +297,21 @@ class Page:
     <a class="brandmark" href="{self.href(self.lang)}"><img src="/assets/hive-logo-64.png" alt="" width="28" height="28"><span>Aigent Hive</span></a>
     <nav class="nav" aria-label="{esc(t["navLabel"])}"><ul>{nav}</ul></nav>
     <div class="tools">
-      <details class="menu lang"><summary>{self.i("languages")}<span class="sr-only">{esc(t["langLabel"])}: </span><span class="cur">{LANG_NAMES[self.lang]}</span></summary><ul>{langs}</ul></details>
+      {self.chip()}
+      <span class="sep" aria-hidden="true"></span>
+      <a class="icon-btn" href="{esc(self.site["repo"])}" aria-label="GitHub">{self.i("github")}</a>
+      <span class="sep" aria-hidden="true"></span>
+      <details class="menu lang"><summary>{self.i("languages")}<span class="sr-only">{esc(t["langLabel"])}: </span><span class="cur">{LANG_NAMES[self.lang]}</span>{self.i("chevron-down")}</summary><ul>{langs}</ul></details>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="{esc(t["themeLabel"])}">{self.i("sun")}{self.i("moon")}</button>
       <details class="menu mnav"><summary aria-label="{esc(t["menu"])}">{self.i("menu")}</summary><ul>{nav}</ul></details>
-      <a class="icon-btn" href="{esc(self.site["repo"])}" aria-label="GitHub">{self.i("github")}</a>
     </div>
   </div>
 </header>"""
+
+    def chip(self) -> str:
+        t = self.t
+        cmd = self.site["install"][0]["cmd"].replace("{v}", self.v)
+        return chip_html(cmd, t["copy"], t["copied"], t["copyFail"], self.i)
 
     def install_box(self, compact: bool) -> str:
         t = self.t
@@ -331,25 +349,20 @@ class Page:
         summary = self.tt(summary_key, new=str(counts["new"]), improved=str(counts["improved"]), fix=str(counts["fix"]))
         return f"""
 <section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-main">
-      <h1>{t["heroTitle"]}</h1>
-      <p class="lead">{esc(t["heroLead"])}</p>
+  <div class="wrap">
+    <h1 class="hero-name"><img src="/assets/hive-logo-192.png" alt="" width="88" height="88"><span>Aigent Hive</span></h1>
+    <p class="tagline">{t["heroTitle"]}</p>
+    <p class="lead">{esc(t["heroLead"])}</p>
+    <div class="ctas">
+      <a class="btn primary pill" href="#compare"><span>{esc(t["ctaNew"])}</span>{self.i("arrow-right")}</a>
+      <a class="link" href="#upgrade">{self.i("refresh-cw")}<span>{esc(t["ctaUpdate"])}</span></a>
+    </div>
+    <div class="card install-card" id="get">
+      <div class="card-head"><span class="tile">{self.i("terminal")}</span><h2>{esc(t["navInstall"])}</h2>
+        <div class="end"><span class="fine">{esc(t["latestLabel"])}</span><a class="badge gold" href="#upgrade" title="{esc(latest["headline"][self.lang])} · {esc(summary)}">{esc(latest["version"])}</a></div></div>
       {self.install_box(True)}
-      <div class="ctas">
-        <a class="btn primary" href="#compare">{self.i("arrow-down")}<span>{esc(t["ctaNew"])}</span></a>
-        <a class="btn" href="#upgrade">{self.i("refresh-cw")}<span>{esc(t["ctaUpdate"])}</span></a>
-      </div>
       <div class="hosts"><span>{esc(t["worksWith"])}</span><ul>{hosts}</ul></div>
     </div>
-    <aside class="latest" aria-label="{esc(t["latestLabel"])}">
-      <p class="latest-k">{esc(t["latestLabel"])}</p>
-      <p class="latest-v">{esc(latest["version"])}</p>
-      <p class="latest-d"><time datetime="{latest["date"]}">{latest["date"]}</time></p>
-      <p class="latest-h">{esc(latest["headline"][self.lang])}</p>
-      <p class="latest-s">{esc(summary)}</p>
-      <a class="link" href="#upgrade">{esc(t["latestMore"])}{self.i("arrow-right")}</a>
-    </aside>
   </div>
 </section>"""
 
@@ -415,7 +428,6 @@ class Page:
         if panels:
             scenes = (
                 f'<div class="scenes" data-scenes data-uid="u"><h3 class="sub">{esc(t["scenesHead"])}</h3>'
-                f'<p class="fine">{esc(t["illustrative"])}</p>'
                 f'{self.tabs("u", scene_entries)}{"".join(panels)}</div>'
             )
 
@@ -448,7 +460,7 @@ class Page:
     def compare(self) -> str:
         t = self.t
         scenes = self.site["intro"][self.lang]
-        entries = [(sc["id"], sc["tab"], sc.get("icon", ""), "") for sc in scenes]
+        entries = [(sc["id"], sc["tab"], "", "") for sc in scenes]
         panels = "".join(
             self.scene_panel(sc, f"c-{sc['id']}", t["plain"], t["withHive"], False)
             for sc in scenes
@@ -487,7 +499,7 @@ class Page:
   <div class="wrap">
     <h2 id="apps-h">{esc(t["appsTitle"])}</h2>
     <p class="lead">{esc(t["appsLead"])}</p>
-    <div class="table-wrap"><table class="support">
+    <div class="table-wrap card"><table class="support">
       <thead><tr><th scope="col">{esc(t["appsFeature"])}</th>{head}</tr></thead>
       <tbody>{"".join(rows)}</tbody></table></div>
     <ul class="legend">{legend}</ul>
@@ -498,7 +510,7 @@ class Page:
     def faq(self) -> str:
         t = self.t
         items = "".join(
-            f'<details class="qa"><summary><span class="qa-i">{self.i(f["icon"])}</span>'
+            f'<details class="qa"><summary><span class="tile plain">{self.i(f["icon"])}</span>'
             f'<span class="qa-q"><b>{esc(f["q"])}</b><span>{fmt(f["a"])}</span></span>{self.i("chevron-down")}</summary>'
             f'<p>{fmt(f["more"])}</p></details>'
             for f in self.site["faq"][self.lang]
@@ -524,7 +536,6 @@ class Page:
     <h2 id="ins-h">{esc(t["installTitle"])}</h2>
     <p class="lead">{t["installLead"]}</p>
     <ol class="steps">{steps}</ol>
-    {self.install_box(False)}
   </div>
 </section>"""
 
@@ -629,6 +640,9 @@ def main() -> int:
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_text(page, encoding="utf-8")
                 written.append((out, len(page.encode("utf-8"))))
+        import update_page  # the update help page (OV170-103 in aigent-hive)
+
+        written += update_page.build(icons, css_a, js, releases[0]["version"])
         (DIST / "assets").mkdir(parents=True, exist_ok=True)
         for name in ("hive-logo-64.png", "hive-logo-192.png"):
             shutil.copyfile(ASSETS / name, DIST / "assets" / name)

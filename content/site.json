@@ -102,7 +102,7 @@
    "steps": [
     [
      "설치",
-     "아래 명령 중 하나를 터미널에서 실행합니다."
+     "<a href=\"#get\">맨 위 설치 상자</a>에서 운영체제에 맞는 명령을 골라 터미널에서 실행합니다."
     ],
     [
      "앱 연결",
@@ -221,7 +221,7 @@
    "steps": [
     [
      "Install",
-     "Run one of the commands below in a terminal."
+     "Pick the command for your system in the <a href=\"#get\">install box at the top</a> and run it in a terminal."
     ],
     [
      "Connect your apps",
@@ -340,7 +340,7 @@
    "steps": [
     [
      "インストール",
-     "下のコマンドのどれかをターミナルで実行します。"
+     "<a href=\"#get\">ページ上部のインストール欄</a>からお使いの OS のコマンドを選び、ターミナルで実行します。"
     ],
     [
      "アプリを接続",

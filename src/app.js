@@ -138,4 +138,15 @@
       setTimeout(() => { label.textContent = words.copy; copyBtn.classList.remove("done"); status.textContent = ""; }, 1800);
     });
   });
+  document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+    const label = btn.querySelector("[data-copy-label]");
+    const words = label.textContent;
+    btn.addEventListener("click", async () => {
+      let ok = true;
+      try { await navigator.clipboard.writeText(btn.dataset.copyText); } catch (e) { ok = false; }
+      label.textContent = ok ? btn.dataset.copied : btn.dataset.fail;
+      btn.classList.toggle("done", ok);
+      setTimeout(() => { label.textContent = words; btn.classList.remove("done"); }, 1800);
+    });
+  });
 })();
