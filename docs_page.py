@@ -19,7 +19,7 @@ DOCS = site.CONTENT / "docs.json"
 
 PAGE_CSS = """
 .docs-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
-.docs-group { margin-top: 44px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.docs-group { margin-top: 44px; }
 .docs-group h2 { font-size: 24px; line-height: 1.4; }
 .docs-links { margin-top: 12px; border-top: 1px solid var(--line); }
 .docs-links li { border-bottom: 1px solid var(--line); }

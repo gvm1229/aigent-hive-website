@@ -34,7 +34,7 @@ PAGE_CSS = """
 .help-case [hidden] { display: none; }
 .help-case a { display: inline-flex; margin-top: 10px; }
 .help-steps { margin-top: 40px; display: grid; }
-.help-steps > li { position: relative; padding: 0 0 48px 52px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.help-steps > li { position: relative; padding: 0 0 48px 52px; }
 .help-steps > li::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: 8px; width: 1px; background: var(--line-strong); }
 .help-steps > li:last-child::before { display: none; }
 .help-steps > li:last-child { padding-bottom: 0; }

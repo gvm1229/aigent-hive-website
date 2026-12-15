@@ -14,7 +14,8 @@ CSS = """
 /* Starlight-style guide layout. On wide screens the sidebar is fixed to the window from the
    header to the bottom edge, so it never scrolls away; the content and the footer sit to its
    right. On phones the sidebar is hidden and the header menu takes over. */
-:root { --side-w: 18.75rem; }
+:root { --side-w: 18.75rem; --pad-x: clamp(24px, 4vw, 64px); --title-h: 76px; }
+html:has(body.has-side) { scroll-padding-top: calc(var(--nav-h) + var(--title-h) + 16px); }
 .doc { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; min-height: calc(100vh - var(--nav-h)); padding-left: var(--side-w); }
 .doc.no-toc { grid-template-columns: minmax(0, 1fr); }
 .side { position: fixed; top: var(--nav-h); bottom: 0; left: 0; z-index: 10; width: var(--side-w); overflow-y: auto; overscroll-behavior: contain; padding: 24px 16px 40px; background: var(--surface); border-right: 1px solid var(--line); }
@@ -25,10 +26,11 @@ CSS = """
 .side a[aria-current="page"] { background: var(--well); color: var(--accent-text); }
 .side ol { display: none; margin: 4px 0 4px 18px; padding-left: 8px; border-left: 1px solid var(--line); }
 .side ol a { font-size: 14px; font-weight: 500; padding: 5px 10px; color: var(--muted); }
-.doc-main { min-width: 0; padding: 48px clamp(24px, 4vw, 64px) 56px; }
+.doc-main { min-width: 0; padding: 24px var(--pad-x) 56px; }
 .doc.no-toc .doc-main { max-width: 64rem; }
-.doc-main > h1 { font-size: 35px; line-height: 1.2; }
-.doc-main > .lead { margin-top: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+/* The page title stays pinned under the header while the page scrolls. */
+.doc-main > h1 { position: sticky; top: var(--nav-h); z-index: 5; margin: 0 calc(-1 * var(--pad-x)); padding: 16px var(--pad-x); background: var(--bg); border-bottom: 1px solid var(--line); font-size: 35px; line-height: 1.2; }
+.doc-main > .lead { margin-top: 20px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .toc { position: sticky; top: var(--nav-h); align-self: start; max-height: calc(100vh - var(--nav-h)); overflow-y: auto; padding: 32px 16px 40px; border-left: 1px solid var(--line); }
 .toc h2 { font-size: 16px; margin-bottom: 10px; }
 .toc a { display: block; padding: 5px 0; font-size: 14px; color: var(--muted); text-decoration: none; line-height: 1.5; }
@@ -45,7 +47,9 @@ CSS = """
   .doc, .doc.no-toc { padding-left: 0; }
   .side { display: none; }
   .has-side .foot { margin-left: 0; }
-  .doc-main { padding: 32px 16px 48px; }
+  :root { --pad-x: 16px; --title-h: 64px; }
+  .doc-main { padding: 16px var(--pad-x) 48px; }
+  .doc-main > h1 { font-size: 26px; padding: 12px var(--pad-x); }
 }
 """
 
