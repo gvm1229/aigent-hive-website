@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "note": "Canonical text of the update help page (/update/ in ko, en, ja) and of /update.md (generated from the en text). Section ids must include every anchor in content/update-help-codes.json, which is copied from aigent-hive.",
+  "prompt": "Help me safely update Aigent Hive on this computer to the latest stable release.\nLanguage: reply in the language set in my Hive settings. Check the `interface_language` value in `~/.hive/config/user-setup.yml` (or the language line in the Hive section of your instruction file such as CLAUDE.md or AGENTS.md). If you cannot find it, reply in the language I write to you in.\nFirst, check the current Hive version, how it was installed, and where the `hive` I actually run is located.\nUse https://aigent-hive-website.vercel.app/update.md as the official recovery reference, but only run commands that match my actual installation.\nBefore changing anything, confirm a backup exists and can be restored. Stop and ask me whenever my approval or a choice is needed. Never ask for passwords or API keys. Never delete or overwrite my settings, knowledge, or project files on your own.\nAfter the new Hive is installed, run `hive migration guide` and follow it. At the end, report the version, user settings, host connections, and any remaining migration work.",
+  "en": {
+    "skip": "Skip to content",
+    "htmlTitle": "When a Hive update does not finish · Aigent Hive",
+    "description": "Step-by-step recovery when `hive update` stops with an error or an unfinished notice. Your settings and knowledge are kept.",
+    "title": "When a Hive update does not finish",
+    "lead": "Go through the steps in order and stop as soon as `hive update` finishes. Your settings, knowledge and projects stay as they are. Reinstalling comes last.",
+    "yourCase": "Your update",
+    "caseLabels": {
+      "from": "From",
+      "to": "To",
+      "code": "Result code",
+      "os": "System"
+    },
+    "caseJump": "Go to the step for this result",
+    "onThisPage": "Steps",
+    "os": {
+      "all": "Any system",
+      "windows": "Windows",
+      "unix": "macOS · Linux"
+    },
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFail": "Copy failed; select the text",
+    "home": "Aigent Hive home",
+    "markdown": "This page as Markdown (for AI agents)",
+    "footer": "Aigent Hive · update help",
+    "sections": [
+      {
+        "id": "check-version",
+        "title": "Check which `hive` runs and its version",
+        "body": [
+          "Open a new terminal window. These show the version and where the `hive` you actually run lives.",
+          "If the version is already the newest but the update printed an error or an unfinished notice, keep going. The program is updated; only your user settings are left."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive --version"
+          },
+          {
+            "os": "windows",
+            "cmd": "where.exe hive"
+          },
+          {
+            "os": "unix",
+            "cmd": "which -a hive"
+          }
+        ]
+      },
+      {
+        "id": "install-method",
+        "title": "Find out how Hive was installed",
+        "body": [
+          "If the path from step 1 contains `node_modules`, npm installed Hive. Otherwise the install script did: its folder has `share/aigent-hive/install-receipt.json` (Windows: `%LOCALAPPDATA%\\AigentHive`, macOS and Linux: `~/.local`).",
+          "If step 1 lists more than one `hive`, the first one runs. Fix that one and leave the others alone until the end."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "npm ls -g aigent-hive"
+          }
+        ]
+      },
+      {
+        "id": "unfinished",
+        "title": "The update stopped before it finished",
+        "body": [
+          "The new program is installed, but your user settings were not updated yet. Usually an older Hive stopped waiting, or a setup question needed a person.",
+          "Run the update again in your own terminal, not from inside an AI app, so Hive can ask its questions. If it says setup is pending, continue the setup."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive update"
+          },
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user --resume"
+          }
+        ]
+      },
+      {
+        "id": "settings-missing",
+        "title": "Hive has no saved settings yet",
+        "body": [
+          "This computer has the program but no Hive user settings. Run the setup once in a terminal; it asks a few questions."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user"
+          }
+        ]
+      },
+      {
+        "id": "conflict",
+        "title": "Saved settings or progress differ from what Hive expected",
+        "body": [
+          "Hive changed nothing it was unsure about. Check the saved progress, then run the update again.",
+          "Do not delete files in `~/.hive` by hand; that can lose settings Hive could still keep."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --progress status --scope user"
+          },
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "title": "Hive could not confirm the result",
+        "body": [
+          "Some steps may already be done. Run the check, then the update again: a second run finishes only what is left."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive doctor"
+          },
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "close-apps",
+        "title": "An app is holding Hive files open",
+        "body": [
+          "Close Claude, Codex and Antigravity completely (every window), then run the update again.",
+          "On Windows, a still-running older `hive.exe` can delay cleaning up the old program. The next `hive update` finishes that cleanup."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "backup",
+        "title": "Make sure a backup exists",
+        "body": [
+          "Hive makes a backup in `~/hive-backups` before each update. List the backups and check that a recent one is there.",
+          "Older Hive versions may not have made one. Before reinstalling, copy these yourself into a new folder: `~/.hive`, `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, the Hive Skills in your apps, and each registered project's `.hive` folder. Leave out passwords, API keys, caches and running state.",
+          "If the backup fails, stop here and ask for help with the prompt at the bottom."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive storage backup list"
+          }
+        ]
+      },
+      {
+        "id": "reinstall",
+        "title": "Reinstall the program (last resort)",
+        "body": [
+          "Only when the steps above did not help. Reinstall with the same method as before (step 2). Reinstalling keeps your settings and knowledge."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "npm install -g aigent-hive@latest",
+            "label": "npm"
+          },
+          {
+            "os": "unix",
+            "cmd": "curl --proto '=https' --tlsv1.2 -LsSf https://unpkg.com/aigent-hive@latest/install.sh | sh",
+            "label": "install script"
+          },
+          {
+            "os": "windows",
+            "cmd": "irm https://unpkg.com/aigent-hive@latest/install.ps1 | iex",
+            "label": "install script (PowerShell)"
+          }
+        ]
+      },
+      {
+        "id": "path",
+        "title": "Check the `hive` on your PATH again",
+        "body": [
+          "Open a new terminal window and repeat step 1. The version must be the newest.",
+          "If an older `hive` still comes first, another installation is ahead of it on PATH. Ask for help with the prompt below rather than deleting it."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive --version"
+          },
+          {
+            "os": "windows",
+            "cmd": "where.exe hive"
+          },
+          {
+            "os": "unix",
+            "cmd": "which -a hive"
+          }
+        ]
+      },
+      {
+        "id": "settings-check",
+        "title": "Check your settings and app connections",
+        "body": [
+          "Look at the saved settings, then follow the migration guide. It lists anything still to move to the new version."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user --show --summary"
+          },
+          {
+            "os": "all",
+            "cmd": "hive migration guide"
+          }
+        ]
+      },
+      {
+        "id": "ai-prompt",
+        "title": "Ask an AI to help",
+        "body": [
+          "Paste this into a Claude, Codex or other AI session. It replies in the language of your Hive settings, checks your installation first and stops whenever your approval or a choice is needed."
+        ],
+        "cmds": []
+      }
+    ],
+    "groupStart": "Start",
+    "groupGuides": "Guides"
+  },
+  "ko": {
+    "skip": "본문으로 건너뛰기",
+    "htmlTitle": "Hive 갱신이 끝나지 않았을 때 · Aigent Hive",
+    "description": "`hive update`가 오류나 미완료 안내로 멈췄을 때 차례대로 따라 하는 복구 안내. 설정과 지식은 그대로 보존됩니다.",
+    "title": "Hive 갱신이 끝나지 않았을 때",
+    "lead": "위에서부터 차례대로 따라 하고, `hive update`가 끝나면 거기서 멈추세요. 설정·지식·프로젝트는 그대로 남습니다. 다시 설치하기는 맨 마지막 방법입니다.",
+    "yourCase": "내 갱신 정보",
+    "caseLabels": {
+      "from": "이전 버전",
+      "to": "새 버전",
+      "code": "결과 코드",
+      "os": "운영체제"
+    },
+    "caseJump": "이 결과에 맞는 단계로 가기",
+    "onThisPage": "단계",
+    "os": {
+      "all": "모든 운영체제",
+      "windows": "Windows",
+      "unix": "macOS · Linux"
+    },
+    "copy": "복사",
+    "copied": "복사됨",
+    "copyFail": "복사 실패. 글자를 직접 선택하세요",
+    "home": "Aigent Hive 홈",
+    "markdown": "이 페이지의 Markdown 판(AI 에이전트용)",
+    "footer": "Aigent Hive · 갱신 도움말",
+    "sections": [
+      {
+        "id": "check-version",
+        "title": "실제로 실행되는 `hive`와 버전 확인",
+        "body": [
+          "새 터미널 창을 여세요. 아래 명령은 버전과, 실제로 실행되는 `hive`가 어디에 있는지 보여 줍니다.",
+          "버전이 이미 최신인데 갱신 중 오류나 미완료 안내가 나왔다면 계속 진행하세요. 프로그램은 바뀌었고 사용자 설정만 남은 상태입니다."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive --version"
+          },
+          {
+            "os": "windows",
+            "cmd": "where.exe hive"
+          },
+          {
+            "os": "unix",
+            "cmd": "which -a hive"
+          }
+        ]
+      },
+      {
+        "id": "install-method",
+        "title": "Hive를 어떻게 설치했는지 확인",
+        "body": [
+          "1단계에서 본 경로에 `node_modules`가 들어 있으면 npm으로 설치한 것입니다. 아니면 설치 스크립트로 설치한 것이고, 그 폴더에 `share/aigent-hive/install-receipt.json`이 있습니다(Windows는 `%LOCALAPPDATA%\\AigentHive`, macOS·Linux는 `~/.local`).",
+          "1단계에서 `hive`가 여러 개 보이면 맨 위의 것이 실행됩니다. 그것만 고치고 나머지는 마지막까지 그대로 두세요."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "npm ls -g aigent-hive"
+          }
+        ]
+      },
+      {
+        "id": "unfinished",
+        "title": "갱신이 끝나기 전에 멈춤",
+        "body": [
+          "새 프로그램은 설치됐지만 사용자 설정은 아직 갱신되지 않았습니다. 대개 옛 Hive가 기다리다 멈췄거나, 사람이 답해야 하는 설정 질문이 남은 경우입니다.",
+          "AI 앱 안이 아니라 직접 연 터미널에서 갱신을 다시 실행하세요. 그래야 Hive가 질문할 수 있습니다. 설정이 남았다고 나오면 설정을 이어서 진행하세요."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive update"
+          },
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user --resume"
+          }
+        ]
+      },
+      {
+        "id": "settings-missing",
+        "title": "저장된 Hive 설정이 아직 없음",
+        "body": [
+          "이 컴퓨터에 프로그램은 있지만 Hive 사용자 설정이 없습니다. 터미널에서 설정을 한 번 실행하세요. 질문 몇 개에 답하면 됩니다."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user"
+          }
+        ]
+      },
+      {
+        "id": "conflict",
+        "title": "저장된 설정이나 진행 기록이 예상과 다름",
+        "body": [
+          "Hive는 확실하지 않은 것은 바꾸지 않았습니다. 저장된 진행 상태를 확인한 뒤 갱신을 다시 실행하세요.",
+          "`~/.hive` 안의 파일을 손으로 지우지 마세요. Hive가 지킬 수 있는 설정까지 잃을 수 있습니다."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --progress status --scope user"
+          },
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "title": "Hive가 결과를 확인하지 못함",
+        "body": [
+          "일부 단계는 이미 끝났을 수 있습니다. 점검을 실행한 뒤 갱신을 다시 실행하세요. 두 번째 실행은 남은 일만 마칩니다."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive doctor"
+          },
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "close-apps",
+        "title": "다른 앱이 Hive 파일을 쓰고 있음",
+        "body": [
+          "Claude·Codex·Antigravity를 창까지 모두 닫은 뒤 갱신을 다시 실행하세요.",
+          "Windows에서는 아직 실행 중인 옛 `hive.exe` 때문에 옛 프로그램 정리가 늦어질 수 있습니다. 다음 `hive update`가 그 정리를 마칩니다."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "backup",
+        "title": "백업이 있는지 확인",
+        "body": [
+          "Hive는 갱신할 때마다 먼저 `~/hive-backups`에 백업을 만듭니다. 백업 목록을 보고 최근 백업이 있는지 확인하세요.",
+          "옛 Hive는 백업을 만들지 않았을 수 있습니다. 다시 설치하기 전에 새 폴더를 하나 만들어 다음을 직접 복사하세요: `~/.hive`, `~/.claude/settings.json`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, 앱에 설치된 Hive Skill, 등록한 프로젝트마다의 `.hive` 폴더. 비밀번호·API 키·캐시·실행 상태는 빼세요.",
+          "백업이 실패하면 여기서 멈추고 맨 아래 프롬프트로 도움을 받으세요."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive storage backup list"
+          }
+        ]
+      },
+      {
+        "id": "reinstall",
+        "title": "프로그램 다시 설치(마지막 방법)",
+        "body": [
+          "위 단계로 해결되지 않을 때만 하세요. 원래와 같은 방법(2단계)으로 다시 설치합니다. 다시 설치해도 설정과 지식은 남습니다."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "npm install -g aigent-hive@latest",
+            "label": "npm"
+          },
+          {
+            "os": "unix",
+            "cmd": "curl --proto '=https' --tlsv1.2 -LsSf https://unpkg.com/aigent-hive@latest/install.sh | sh",
+            "label": "설치 스크립트"
+          },
+          {
+            "os": "windows",
+            "cmd": "irm https://unpkg.com/aigent-hive@latest/install.ps1 | iex",
+            "label": "설치 스크립트(PowerShell)"
+          }
+        ]
+      },
+      {
+        "id": "path",
+        "title": "PATH의 `hive` 다시 확인",
+        "body": [
+          "새 터미널 창을 열고 1단계를 다시 하세요. 버전이 최신이어야 합니다.",
+          "옛 `hive`가 여전히 먼저 나오면 다른 설치가 PATH에서 앞에 있는 것입니다. 직접 지우지 말고 아래 프롬프트로 도움을 받으세요."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive --version"
+          },
+          {
+            "os": "windows",
+            "cmd": "where.exe hive"
+          },
+          {
+            "os": "unix",
+            "cmd": "which -a hive"
+          }
+        ]
+      },
+      {
+        "id": "settings-check",
+        "title": "사용자 설정과 앱 연결 확인",
+        "body": [
+          "저장된 설정을 확인한 뒤 이전 안내(migration guide)를 따르세요. 새 버전으로 옮길 일이 남아 있으면 그 목록이 나옵니다."
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user --show --summary"
+          },
+          {
+            "os": "all",
+            "cmd": "hive migration guide"
+          }
+        ]
+      },
+      {
+        "id": "ai-prompt",
+        "title": "AI에게 도움 받기",
+        "body": [
+          "아래 글을 Claude·Codex 같은 AI 세션에 붙여 넣으세요. 프롬프트는 영어지만 AI는 Hive 설정의 언어로 답하고, 설치 상태부터 확인하며, 승인이나 선택이 필요할 때마다 멈춥니다."
+        ],
+        "cmds": []
+      }
+    ],
+    "groupStart": "시작",
+    "groupGuides": "안내"
+  },
+  "ja": {
+    "skip": "本文へスキップ",
+    "htmlTitle": "Hive の更新が完了しないとき · Aigent Hive",
+    "description": "`hive update` がエラーや未完了の通知で止まったときに順番に進める復旧ガイド。設定とナレッジはそのまま残ります。",
+    "title": "Hive の更新が完了しないとき",
+    "lead": "上から順に進め、`hive update` が完了したらそこで終わりです。設定・ナレッジ・プロジェクトはそのまま残ります。再インストールは最後の手段です。",
+    "yourCase": "今回の更新",
+    "caseLabels": {
+      "from": "更新前",
+      "to": "更新後",
+      "code": "結果コード",
+      "os": "OS"
+    },
+    "caseJump": "この結果の手順へ移動",
+    "onThisPage": "手順",
+    "os": {
+      "all": "すべての OS",
+      "windows": "Windows",
+      "unix": "macOS · Linux"
+    },
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copyFail": "コピーできません。文字を選択してください",
+    "home": "Aigent Hive ホーム",
+    "markdown": "このページの Markdown 版(AI エージェント向け)",
+    "footer": "Aigent Hive · 更新ヘルプ",
+    "sections": [
+      {
+        "id": "check-version",
+        "title": "実際に動く `hive` とバージョンを確認",
+        "body": [
+          "新しいターミナルを開きます。次のコマンドで、バージョンと実際に動く `hive` の場所がわかります。",
+          "すでに最新バージョンなのに更新中にエラーや未完了の通知が出た場合は、そのまま続けてください。プログラムは更新済みで、ユーザー設定だけが残っています。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive --version"
+          },
+          {
+            "os": "windows",
+            "cmd": "where.exe hive"
+          },
+          {
+            "os": "unix",
+            "cmd": "which -a hive"
+          }
+        ]
+      },
+      {
+        "id": "install-method",
+        "title": "Hive のインストール方法を確認",
+        "body": [
+          "手順 1 のパスに `node_modules` が含まれていれば npm でインストールされています。そうでなければインストールスクリプトで、そのフォルダーに `share/aigent-hive/install-receipt.json` があります(Windows は `%LOCALAPPDATA%\\AigentHive`、macOS・Linux は `~/.local`)。",
+          "手順 1 で `hive` が複数表示されたら、いちばん上のものが動きます。それだけを直し、ほかは最後までそのままにします。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "npm ls -g aigent-hive"
+          }
+        ]
+      },
+      {
+        "id": "unfinished",
+        "title": "更新が完了する前に止まった",
+        "body": [
+          "新しいプログラムはインストールされましたが、ユーザー設定はまだ更新されていません。多くの場合、古い Hive が待ちきれずに止まったか、人が答える設定の質問が残っています。",
+          "AI アプリの中ではなく、自分で開いたターミナルで更新をもう一度実行してください。そうすると Hive が質問できます。設定が残っていると表示されたら、設定を続けます。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive update"
+          },
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user --resume"
+          }
+        ]
+      },
+      {
+        "id": "settings-missing",
+        "title": "保存された Hive 設定がまだない",
+        "body": [
+          "このコンピューターにはプログラムがありますが、Hive のユーザー設定がありません。ターミナルで設定を一度実行してください。いくつかの質問に答えるだけです。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user"
+          }
+        ]
+      },
+      {
+        "id": "conflict",
+        "title": "保存された設定や進行記録が想定と違う",
+        "body": [
+          "Hive は確信のないものは変更していません。保存された進行状況を確認してから、更新をもう一度実行してください。",
+          "`~/.hive` の中のファイルを手で削除しないでください。Hive が残せる設定まで失うことがあります。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --progress status --scope user"
+          },
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "verification",
+        "title": "Hive が結果を確認できなかった",
+        "body": [
+          "一部の手順はすでに終わっているかもしれません。点検を実行してから、更新をもう一度実行してください。2 回目は残りだけを終わらせます。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive doctor"
+          },
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "close-apps",
+        "title": "ほかのアプリが Hive のファイルを使っている",
+        "body": [
+          "Claude・Codex・Antigravity をウィンドウまですべて閉じてから、更新をもう一度実行してください。",
+          "Windows では、まだ動いている古い `hive.exe` のせいで古いプログラムの片付けが遅れることがあります。次の `hive update` がその片付けを終えます。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive update"
+          }
+        ]
+      },
+      {
+        "id": "backup",
+        "title": "バックアップがあるか確認",
+        "body": [
+          "Hive は更新のたびに、先に `~/hive-backups` へバックアップを作ります。一覧を表示して、最近のバックアップがあるか確認してください。",
+          "古い Hive はバックアップを作っていないことがあります。再インストールの前に新しいフォルダーを作り、次を自分でコピーしてください: `~/.hive`、`~/.claude/settings.json`、`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、アプリに入っている Hive の Skill、登録した各プロジェクトの `.hive` フォルダー。パスワード・API キー・キャッシュ・実行中の状態は除きます。",
+          "バックアップに失敗したら、ここで止めて、いちばん下のプロンプトで助けを求めてください。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive storage backup list"
+          }
+        ]
+      },
+      {
+        "id": "reinstall",
+        "title": "プログラムを再インストール(最後の手段)",
+        "body": [
+          "上の手順で解決しないときだけ行います。前と同じ方法(手順 2)で再インストールします。再インストールしても設定とナレッジは残ります。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "npm install -g aigent-hive@latest",
+            "label": "npm"
+          },
+          {
+            "os": "unix",
+            "cmd": "curl --proto '=https' --tlsv1.2 -LsSf https://unpkg.com/aigent-hive@latest/install.sh | sh",
+            "label": "インストールスクリプト"
+          },
+          {
+            "os": "windows",
+            "cmd": "irm https://unpkg.com/aigent-hive@latest/install.ps1 | iex",
+            "label": "インストールスクリプト(PowerShell)"
+          }
+        ]
+      },
+      {
+        "id": "path",
+        "title": "PATH の `hive` をもう一度確認",
+        "body": [
+          "新しいターミナルを開いて手順 1 をもう一度行います。バージョンが最新でなければなりません。",
+          "古い `hive` がまだ先に出る場合は、別のインストールが PATH の前にあります。自分で削除せず、下のプロンプトで助けを求めてください。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive --version"
+          },
+          {
+            "os": "windows",
+            "cmd": "where.exe hive"
+          },
+          {
+            "os": "unix",
+            "cmd": "which -a hive"
+          }
+        ]
+      },
+      {
+        "id": "settings-check",
+        "title": "ユーザー設定とアプリの接続を確認",
+        "body": [
+          "保存された設定を確認してから、移行ガイド(migration guide)に従ってください。新しいバージョンへ移すものが残っていれば一覧が出ます。"
+        ],
+        "cmds": [
+          {
+            "os": "all",
+            "cmd": "hive setup --scope user --show --summary"
+          },
+          {
+            "os": "all",
+            "cmd": "hive migration guide"
+          }
+        ]
+      },
+      {
+        "id": "ai-prompt",
+        "title": "AI に手伝ってもらう",
+        "body": [
+          "次の文を Claude・Codex などの AI セッションに貼り付けてください。プロンプトは英語ですが、AI は Hive 設定の言語で答え、まずインストール状態を確認し、承認や選択が必要なたびに止まります。"
+        ],
+        "cmds": []
+      }
+    ],
+    "groupStart": "はじめに",
+    "groupGuides": "ガイド"
+  }
+}
