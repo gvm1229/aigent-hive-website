@@ -1600,15 +1600,11 @@
    },
    {
     "f": "요청마다 지식 자동 전달",
-    "c": [
-     "unsupported"
-    ],
+    "c": ["unsupported", "Codex 훅 지원이 확인되지 않아 넣지 않음. 대신 에이전트가 Hive 지침에 따라 직접 조회"],
     "cl": [
      "works"
     ],
-    "a": [
-     "unsupported"
-    ]
+    "a": ["unsupported", "Antigravity 훅 지원이 확인되지 않아 넣지 않음. 대신 에이전트가 Hive 지침에 따라 직접 조회"]
    },
    {
     "f": "사용량 보호",
@@ -1631,12 +1627,8 @@
      "works",
      "Windows 11 x64 Codex 앱만, 직접 켜야 함"
     ],
-    "cl": [
-     "unsupported"
-    ],
-    "a": [
-     "unsupported"
-    ]
+    "cl": ["unsupported", "실행 중 작업에 멈춤 요청을 보내는 연결은 Codex 앱에만 구현됨"],
+    "a": ["unsupported", "실행 중 작업에 멈춤 요청을 보내는 연결은 Codex 앱에만 구현됨"]
    },
    {
     "f": "새 프로젝트 Skill을 모든 앱에",
@@ -1696,15 +1688,11 @@
    },
    {
     "f": "Knowledge passed with every request",
-    "c": [
-     "unsupported"
-    ],
+    "c": ["unsupported", "Codex hook support is not confirmed, so no hook is added; the agent looks knowledge up itself as the Hive directives say"],
     "cl": [
      "works"
     ],
-    "a": [
-     "unsupported"
-    ]
+    "a": ["unsupported", "Antigravity hook support is not confirmed, so no hook is added; the agent looks knowledge up itself as the Hive directives say"]
    },
    {
     "f": "Usage protection",
@@ -1727,12 +1715,8 @@
      "works",
      "Windows 11 x64 Codex app only, opt-in"
     ],
-    "cl": [
-     "unsupported"
-    ],
-    "a": [
-     "unsupported"
-    ]
+    "cl": ["unsupported", "the connection that sends a stop request to running work is built only for the Codex app"],
+    "a": ["unsupported", "the connection that sends a stop request to running work is built only for the Codex app"]
    },
    {
     "f": "New project Skills in every app",
@@ -1792,15 +1776,11 @@
    },
    {
     "f": "依頼ごとに知識を自動で渡す",
-    "c": [
-     "unsupported"
-    ],
+    "c": ["unsupported", "Codex のフック対応が確認できていないため入れていない。代わりにエージェントが Hive の指示に従って自分で調べる"],
     "cl": [
      "works"
     ],
-    "a": [
-     "unsupported"
-    ]
+    "a": ["unsupported", "Antigravity のフック対応が確認できていないため入れていない。代わりにエージェントが Hive の指示に従って自分で調べる"]
    },
    {
     "f": "使用量の保護",
@@ -1823,12 +1803,8 @@
      "works",
      "Windows 11 x64 の Codex アプリのみ、任意"
     ],
-    "cl": [
-     "unsupported"
-    ],
-    "a": [
-     "unsupported"
-    ]
+    "cl": ["unsupported", "実行中の作業に停止要求を送る接続は Codex アプリにだけ実装"],
+    "a": ["unsupported", "実行中の作業に停止要求を送る接続は Codex アプリにだけ実装"]
    },
    {
     "f": "新しいプロジェクト Skill をすべてのアプリに",
@@ -1892,9 +1868,7 @@
         },
         {
           "f": "요청마다 지식 자동 전달",
-          "c": [
-            "unsupported"
-          ],
+          "c": ["unsupported", "Codex 훅 지원이 확인되지 않아 넣지 않음. 대신 에이전트가 Hive 지침에 따라 직접 조회"],
           "cl": [
             "works"
           ],
@@ -1924,9 +1898,7 @@
             "works",
             "Windows 11 x64 Codex 앱만, 직접 켜야 함"
           ],
-          "cl": [
-            "unsupported"
-          ],
+          "cl": ["unsupported", "실행 중 작업에 멈춤 요청을 보내는 연결은 Codex 앱에만 구현됨"],
           "a": [
             "unverified",
             "플러그인 훅으로 멈춤, 실제 앱에서 동작 미확인"
@@ -1987,9 +1959,7 @@
         },
         {
           "f": "Knowledge passed with every request",
-          "c": [
-            "unsupported"
-          ],
+          "c": ["unsupported", "Codex hook support is not confirmed, so no hook is added; the agent looks knowledge up itself as the Hive directives say"],
           "cl": [
             "works"
           ],
@@ -2019,9 +1989,7 @@
             "works",
             "Windows 11 x64 Codex app only, opt-in"
           ],
-          "cl": [
-            "unsupported"
-          ],
+          "cl": ["unsupported", "the connection that sends a stop request to running work is built only for the Codex app"],
           "a": [
             "unverified",
             "stops through the plugin hook; not yet seen working in the real app"
@@ -2082,9 +2050,7 @@
         },
         {
           "f": "依頼ごとに知識を自動で渡す",
-          "c": [
-            "unsupported"
-          ],
+          "c": ["unsupported", "Codex のフック対応が確認できていないため入れていない。代わりにエージェントが Hive の指示に従って自分で調べる"],
           "cl": [
             "works"
           ],
@@ -2114,9 +2080,7 @@
             "works",
             "Windows 11 x64 の Codex アプリのみ、任意"
           ],
-          "cl": [
-            "unsupported"
-          ],
+          "cl": ["unsupported", "実行中の作業に停止要求を送る接続は Codex アプリにだけ実装"],
           "a": [
             "unverified",
             "プラグインフックで停止、実際のアプリでの動作は未確認"

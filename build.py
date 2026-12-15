@@ -83,6 +83,15 @@ def top_nav(lang: str, ui: dict, icon, current: str | None = None) -> str:
     return items + f'<li><a href="{REPO}/releases">{esc(ui["navReleases"])}{icon("external-link")}</a></li>'
 
 
+def check_reasons(table: dict, where: str) -> None:
+    """Every "unsupported" cell says why; a bare red badge tells the reader nothing."""
+    for lang in LANGS:
+        for row in table[lang]:
+            for key in ("c", "cl", "a"):
+                if row[key][0] == "unsupported" and len(row[key]) < 2:
+                    raise ContentError(f"{where}.{lang}: {row['f']!r} / {key} is unsupported with no reason")
+
+
 def apps_table(apps: dict, version: str) -> dict:
     """The apps table for a site version: the newest entry in apps["versions"] at or below it.
 
@@ -648,7 +657,9 @@ def main() -> int:
         for key in ("ui", "faq", "intro"):
             need_langs(site.get(key), f"content/site.json.{key}")
         need_langs(site["apps"], "content/site.json.apps")
+        check_reasons(site["apps"], "content/site.json.apps")
         for ver, table in site["apps"].get("versions", {}).items():
+            check_reasons(table, f"content/site.json.apps.versions.{ver}")
             need_langs(table, f"content/site.json.apps.versions.{ver}")
             need_langs(table["note"], f"content/site.json.apps.versions.{ver}.note")
             for lang in LANGS:
