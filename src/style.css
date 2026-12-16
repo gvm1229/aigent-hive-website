@@ -324,7 +324,7 @@ h3.sub { font-size: 22px; margin: 64px 0 20px; }
 }
 
 /* ------------------------------------------------------------------ "Hive does that": feature cards */
-.faq { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.faq { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
 .qa { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
 .qa[open] { border-color: var(--line-strong); }
