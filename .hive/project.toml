@@ -1,0 +1,33 @@
+# Aigent Hive project settings. People edit this file.
+# [hive] range: Hive versions that may update this project's Hive files automatically.
+# Raise it by hand (for example to the next MAJOR.MINOR) to accept a larger update.
+schema_version = 1
+
+[hive]
+range = "0.17"
+
+# AIGENT-HIVE:SECTIONS (Hive rewrites from this line to the end of the file; edit values only)
+# Each section holds the exact text of the file named by path; that file no longer
+# exists. It keeps that file's protection class: Hive changes an answer- or
+# consent-protected section only with your approval.
+
+[sections.setup]
+path = ".hive/setup-answers.yml"
+protection = "user-answer-protected"
+# Kept in its own file: Copier reads it as its answers file.
+
+[sections.roles]
+path = ".hive/config/role-seeds.yml"
+protection = "user-answer-protected"
+
+[sections.knowledge]
+path = ".hive/config/knowledge-scope.yml"
+protection = "user-answer-protected"
+
+[sections.skills]
+path = ".hive/config/approved-skills.yml"
+protection = "user-consent-protected"
+
+[sections.hooks]
+path = ".hive/config/approved-hooks.yml"
+protection = "user-consent-protected"
